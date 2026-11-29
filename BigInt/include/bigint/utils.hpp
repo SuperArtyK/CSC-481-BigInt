@@ -32,7 +32,7 @@
 /// @brief Macro for the check **(dividend % divisor) == 0**.
 /// @param dividend The dividend of the operation
 /// @param divisor The divisor of the operation
-#define mod0(dividend, divisor) (!(dividend % divisor))
+#define mod0(dividend, divisor) (!( (dividend) % (divisor) ))
 
 /// @brief Converts a boolean to its lowercase text representation.
 /// @param val Boolean value to convert.
