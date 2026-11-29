@@ -296,14 +296,6 @@ inline StrValidation strIsNum(std::string_view str) noexcept {
 
 
 #if DEBUGMODE
-/// @brief Macro for the **debug printf()** printing, use the same way as you have used printf before.
-/// Prints "[DEBUG] [filename] [function name that called it::invoked line] -> stuff that you wanted the printf to print"
-/// @note Prints additional newline with each print
-/// @note Only works in debug mode. Does nothing if #DEBUGMODE is not set to 1
-/// @see #DEBUGMODE
-#define dprintf(...) std::printf("[DEBUG] [%s] [%s()::%llu] -> ", __FILE__, __func__, static_cast<unsigned long long>(__LINE__)); \
-	std::printf(__VA_ARGS__); \
-	std::printf("\n");
 
 /// @brief Macro for the **debug cout** printing, use the same way as you have used cout for simple printing before.
 /// Prints "[DEBUG] [filename] [function name that called it::invoked line] -> stuff that you wanted the printf to print"
@@ -312,7 +304,6 @@ inline StrValidation strIsNum(std::string_view str) noexcept {
 /// @see #DEBUGMODE
 #define cdbg std::cout << "[DEBUG] [" __FILE__ "] [" <<__func__<<"()::" << __LINE__ <<"] -> "
 #else
-#define dprintf(...)
 
 #define cdbg if constexpr(false) std::cout
 #endif // DEBUGMODE 
