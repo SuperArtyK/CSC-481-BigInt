@@ -294,19 +294,22 @@ inline StrValidation strIsNum(std::string_view str) noexcept {
 	return result;
 }
 
+namespace bigint {
+	inline std::ostream& debugStream(
+		const char* file,
+		const char* function,
+		int line
+	) {
+		return std::cout
+			<< "[DEBUG] [" << file << "] ["
+			<< function << "()::" << line
+			<< "] -> ";
+	}
+}
 
-#if DEBUGMODE
-
-/// @brief Macro for the **debug cout** printing, use the same way as you have used cout for simple printing before.
-/// Prints "[DEBUG] [filename] [function name that called it::invoked line] -> stuff that you wanted the printf to print"
-/// @note Use it without the `std` namespace before it
-/// @note Only works in debug mode. Does nothing if #DEBUGMODE is not set to 1
-/// @see #DEBUGMODE
-#define cdbg std::cout << "[DEBUG] [" __FILE__ "] [" <<__func__<<"()::" << __LINE__ <<"] -> "
-#else
-
-#define cdbg if constexpr(false) std::cout
-#endif // DEBUGMODE 
+#define cdbg \
+	if constexpr (DEBUGMODE == 0) {} \
+	else ::bigint::debugStream(__FILE__, __func__, __LINE__)
 
 
 #endif //CSC_481_BIGINT_UTILS_HPP
