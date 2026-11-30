@@ -2,7 +2,6 @@
 // Created by artyk on 10/30/26.
 //
 
-#include <cstdio>
 #include <string>
 #include <iostream>
 
@@ -16,17 +15,46 @@
 TEST(UtilsTest, Cout_DebugOutDisabled) {
 	testing::internal::CaptureStdout();
 
-	//DO NOT SEPARATE THESE 2 LINES
-	//THEY MUST STAY TOGETHER or test will always fail.
-	//because of the silly line check
-	const int call_line = __LINE__ + 1;
 	cdbg << "Answer to life, universe, and everything: 42\n";
 
-
-	std::fflush(stdout);
+	std::cout.flush();
 	const std::string actual = testing::internal::GetCapturedStdout();
 
-	const std::string expected = "";
+	EXPECT_EQ(actual, "");
+}
 
-	EXPECT_EQ(actual, expected);
+TEST(UtilsTest, Cout_DebugOutDisabled_DoesNotEvaluateExpressions) {
+	int evaluations = 0;
+	testing::internal::CaptureStdout();
+
+	cdbg << ++evaluations << NLC;
+
+	std::cout.flush();
+	const std::string actual = testing::internal::GetCapturedStdout();
+
+	EXPECT_EQ(evaluations, 0);
+	EXPECT_EQ(actual, "");
+}
+
+TEST(UtilsTest, Cout_DebugOutDisabled_IfElseSafety) {
+	int unexpectedElse = 0;
+	int expectedElse = 0;
+	testing::internal::CaptureStdout();
+
+	if (true)
+		cdbg << "Not printed" << NLC;
+	else
+		++unexpectedElse;
+
+	if (false)
+		cdbg << "Not printed either" << NLC;
+	else
+		++expectedElse;
+
+	std::cout.flush();
+	const std::string actual = testing::internal::GetCapturedStdout();
+
+	EXPECT_EQ(unexpectedElse, 0);
+	EXPECT_EQ(expectedElse, 1);
+	EXPECT_EQ(actual, "");
 }
