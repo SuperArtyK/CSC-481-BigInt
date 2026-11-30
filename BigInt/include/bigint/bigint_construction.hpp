@@ -93,7 +93,7 @@ void BigInt::copyFromFloat(const T num) {
 	}
 
 	// float is below magnitude 1, so round down
-	if (isInRange<false, T, T>(-1, 1, num)) {
+	if (bigint::isInRange<false, T, T>(-1, 1, num)) {
 		this->setToZero();
 		return;
 	}
@@ -104,10 +104,10 @@ void BigInt::copyFromFloat(const T num) {
 
 	// to the next one digging this code
 	// Do not forget the formatting rules and precision!!
-	StrValidation result{
+	bigint::StrValidation result{
 		.intPart = std::string_view(fltnum, std::to_chars(fltnum, fltnum + sizeof( fltnum ) - 1,
 		                                                  std::trunc(std::abs(num)), std::chars_format::fixed, 0).ptr),
-		.status = StrValidation::ValStatus::Valid,
+		.status = bigint::StrValidation::ValStatus::Valid,
 		.negative = ( num < 0 )
 	};
 

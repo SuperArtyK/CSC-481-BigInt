@@ -10,7 +10,7 @@
 
 inline void BigInt::setToZero(const bool shrink) {
 	this->clear(shrink);
-	cdbg << "Setting to 0: limb 0 is now 0; negative = " << boolToString(this->m_bNegative) << NLC;
+	cdbg << "Setting to 0: limb 0 is now 0; negative = " << bigint::boolToString(this->m_bNegative) << NLC;
 	this->m_lstDigits.push_back(0);
 }
 
@@ -22,7 +22,7 @@ inline std::uintmax_t BigInt::getDigitCount() const noexcept {
 	if (this->getLimbCount() > LIMB_DIGITCOUNT_MAX) {
 		return 0;
 	}
-	return ( this->getLimbCount() - 1 ) * LIMB_DIGITS + digitCount(this->getLastLimb());
+	return ( this->getLimbCount() - 1 ) * LIMB_DIGITS + bigint::digitCount(this->getLastLimb());
 }
 
 inline limb_t BigInt::getLimb(const std::size_t index) const noexcept {
@@ -49,7 +49,7 @@ inline bool BigInt::isZero() const noexcept {
 }
 
 inline void BigInt::setNegative(const bool neg) {
-	cdbg << "Setting negative to " << boolToString(neg);
+	cdbg << "Setting negative to " << bigint::boolToString(neg);
 	this->m_bNegative = neg;
 }
 
@@ -110,7 +110,7 @@ inline std::istream& operator>>(std::istream& is, BigInt& value) {
 }
 
 inline void BigInt::clear(const bool shrink) {
-	cdbg << "Clearing the bigint; shrinking = " << boolToString(shrink) << NLC;
+	cdbg << "Clearing the bigint; shrinking = " << bigint::boolToString(shrink) << NLC;
 	this->m_lstDigits.clear();
 	if (shrink) {
 		this->m_lstDigits.shrink_to_fit();
