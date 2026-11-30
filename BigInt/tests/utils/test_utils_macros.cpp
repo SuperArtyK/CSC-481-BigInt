@@ -50,10 +50,10 @@ TEST(UtilsTest, Mod0_EvaluatesArgumentsOnce) {
 	EXPECT_EQ(divisorEvaluations, 1);
 }
 
-TEST(UtilsTest, BoolToString) {
-	EXPECT_EQ(boolToString(true), "true");
-	EXPECT_EQ(boolToString(123), "true");
-	EXPECT_EQ(boolToString(false), "false");
-	EXPECT_EQ(boolToString(0), "false");
+TEST(UtilsTest, boolToString) {
+	EXPECT_EQ(bigint::boolToString(true), "true");
+	EXPECT_EQ(bigint::boolToString(123), "true");
+	EXPECT_EQ(bigint::boolToString(false), "false");
+	EXPECT_EQ(bigint::boolToString(0), "false");
 	
 }

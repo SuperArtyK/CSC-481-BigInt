@@ -8,7 +8,7 @@
 
 namespace {
 
-using Status = StrValidation::ValStatus;
+using Status = bigint::StrValidation::ValStatus;
 
 struct ValidCase {
     std::string_view input;
@@ -37,7 +37,7 @@ TEST(StringValidation, ValidDecimalComponents) {
 
     for (const auto& testCase : cases) {
         SCOPED_TRACE(::testing::PrintToString(testCase.input));
-        const auto result = strIsNum(testCase.input);
+        const auto result = bigint::strIsNum(testCase.input);
         EXPECT_EQ(result.status, Status::Valid);
         EXPECT_EQ(result.intPart, testCase.integer);
         EXPECT_EQ(result.decPart, testCase.fraction);
@@ -53,7 +53,7 @@ TEST(StringValidation, EmptyInputIsDistinctFromInvalidInput) {
 
     for (const auto input : cases) {
         SCOPED_TRACE(::testing::PrintToString(input));
-        const auto result = strIsNum(input);
+        const auto result = bigint::strIsNum(input);
         EXPECT_EQ(result.status, Status::Empty);
         EXPECT_TRUE(result.intPart.empty());
         EXPECT_TRUE(result.decPart.empty());
@@ -71,7 +71,7 @@ TEST(StringValidation, MalformedTextResetsAllResultFields) {
 
     for (const auto input : cases) {
         SCOPED_TRACE(::testing::PrintToString(input));
-        const auto result = strIsNum(input);
+        const auto result = bigint::strIsNum(input);
         EXPECT_EQ(result.status, Status::Invalid);
         EXPECT_TRUE(result.intPart.empty());
         EXPECT_TRUE(result.decPart.empty());
@@ -84,13 +84,13 @@ TEST(StringValidation, RejectsEmbeddedNullAndNonAsciiBytes) {
     const std::string embeddedNull{"12\0.3", 5};
     const std::string nonAscii{"1\xC2\xA0", 3};
 
-    EXPECT_EQ(strIsNum(std::string_view{embeddedNull}).status, Status::Invalid);
-    EXPECT_EQ(strIsNum(std::string_view{nonAscii}).status, Status::Invalid);
+    EXPECT_EQ(bigint::strIsNum(std::string_view{embeddedNull}).status, Status::Invalid);
+    EXPECT_EQ(bigint::strIsNum(std::string_view{nonAscii}).status, Status::Invalid);
 }
 
 TEST(StringValidation, ReturnedViewsReferToTheOriginalStorage) {
     const std::string input = " \t-0012.034 \t";
-    const auto result = strIsNum(input);
+    const auto result = bigint::strIsNum(input);
 
     ASSERT_EQ(result.status, Status::Valid);
     EXPECT_EQ(result.intPart, "0012");
@@ -102,7 +102,7 @@ TEST(StringValidation, ReturnedViewsReferToTheOriginalStorage) {
 TEST(StringValidation, RespectsStringViewLengthWithoutNullTermination) {
     const std::string backing = "x-12.75z";
     const std::string_view slice{backing.data() + 1, 6};
-    const auto result = strIsNum(slice);
+    const auto result = bigint::strIsNum(slice);
 
     ASSERT_EQ(result.status, Status::Valid);
     EXPECT_EQ(result.intPart, "12");
