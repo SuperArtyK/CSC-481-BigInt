@@ -105,8 +105,8 @@ std::string BigInt::toStringSci(const std::size_t maxSigDig, const bool pad) con
 		throw std::invalid_argument("Precision must be positive");
 	}
 
-	const std::size_t digitCount = static_cast<std::size_t>(this->getDigitCount());
-	const bool needsRounding = digitCount > maxSigDig;
+	const std::size_t digCount = static_cast<std::size_t>(this->getDigitCount());
+	const bool needsRounding = digCount > maxSigDig;
 	std::string result;
 
 	if (this->isZero() || !needsRounding) {
@@ -154,7 +154,7 @@ std::string BigInt::toStringSci(const std::size_t maxSigDig, const bool pad) con
 	}
 
 	const std::size_t signOffset = this->isNegative() ? 1 : 0;
-	std::size_t exponent = digitCount - 1;
+	std::size_t exponent = digCount - 1;
 
 	if (needsRounding) {
 		// Save the first discarded digit before truncating.
@@ -186,7 +186,7 @@ std::string BigInt::toStringSci(const std::size_t maxSigDig, const bool pad) con
 		}
 	}
 	else if (pad) {
-		result.append(maxSigDig - digitCount, '0');
+		result.append(maxSigDig - digCount, '0');
 	}
 
 	if (result.size() > signOffset + 1) {
