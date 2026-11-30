@@ -295,6 +295,14 @@ inline StrValidation strIsNum(std::string_view str) noexcept {
 }
 
 namespace bigint {
+	/// @brief Writes a diagnostic prefix and returns the standard output stream.
+	/// @param file Source file containing the diagnostic statement.
+	/// @param function Name of the calling function.
+	/// @param line Source line containing the diagnostic statement.
+	/// @return Reference to std::cout after writing the prefix.
+	/// @note Always writes the prefix when called; debug-mode control is handled by cdbg.
+	/// @note Does not append a newline.
+	/// @see cdbg
 	inline std::ostream& debugStream(
 		const char* file,
 		const char* function,
@@ -307,6 +315,14 @@ namespace bigint {
 	}
 }
 
+/// @brief Writes diagnostic messages to std::cout when debugging is enabled.
+/// @note Use with stream insertion syntax, as a standalone statement.
+/// @note Prefixes enabled messages with the source file, function, and line.
+/// @note When DEBUGMODE is 0, streamed expressions are not evaluated at runtime.
+/// @note Streamed expressions must still be valid C++ even when debugging is disabled.
+/// @note Does not append a newline; the caller must provide one if needed.
+/// @see DEBUGMODE
+/// @see bigint::debugStream()
 #define cdbg \
 	if constexpr (DEBUGMODE == 0) {} \
 	else ::bigint::debugStream(__FILE__, __func__, __LINE__)
