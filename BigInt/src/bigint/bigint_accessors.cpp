@@ -27,7 +27,7 @@ bool BigInt::setLimbRaw(const std::size_t index, const limb_t value) {
 	cdbg << "Setting limb at index " << index << " to value " << value << NLC;
 	// value is more than what can be stored
 	if constexpr (std::is_signed<limb_t>::value) {
-		if (value < 0) {
+		if (std::cmp_less(value, 0)) {
 			cdbg << "Value is less than 0 (signed limb_t), failed" << NLC;
 			return false;
 		}
