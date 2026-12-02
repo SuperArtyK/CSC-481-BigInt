@@ -323,7 +323,7 @@ private:
 	/// @pre The validation status is Valid or Empty.
 	/// @note The fractional part is discarded, and the result is normalized.
 	/// @note Empty input or a zero integer portion produces canonical zero.
-	void copyFromValidString(const StrValidation& result);
+	void copyFromValidString(const bigint::StrValidation& result);
 
 	/// @brief Completely clear the underlying bigint: clear containers and remove negativity
 	/// @param shrink Flag whether to shrink the underlying containers to fit (reallocate to size)

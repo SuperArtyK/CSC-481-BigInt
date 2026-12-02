@@ -14,12 +14,12 @@ BigInt::BigInt() :
 BigInt::BigInt(const BigInt& bint) :
 	m_lstDigits(bint.m_lstDigits), m_bNegative(bint.m_bNegative) {
 	cdbg << "Constructing from another bigint, limbs: " << bint.m_lstDigits.size() << ", is negative:" <<
-		boolToString(bint.m_bNegative) << NLC;
+		bigint::boolToString(bint.m_bNegative) << NLC;
 }
 
 BigInt::BigInt(BigInt&& bint) noexcept {
 	cdbg << "Moving from another bigint, limbs: " << bint.m_lstDigits.size() << ", is negative:" <<
-		boolToString(bint.m_bNegative) << NLC;
+		bigint::boolToString(bint.m_bNegative) << NLC;
 	this->m_lstDigits = std::move(bint.m_lstDigits);
 	this->m_bNegative = bint.m_bNegative;
 }
@@ -31,7 +31,7 @@ BigInt::BigInt(const std::string_view str) {
 
 BigInt& BigInt::operator=(const BigInt& bint) {
 	cdbg << "Assigning from another bigint, limbs: " << bint.m_lstDigits.size() << ", is negative:" <<
-		boolToString(bint.m_bNegative) << NLC;
+		bigint::boolToString(bint.m_bNegative) << NLC;
 	if (this == &bint) {
 		cdbg << "WARNING: Self assignment detected! Returning early..." << NLC;
 		return *this;
@@ -43,7 +43,7 @@ BigInt& BigInt::operator=(const BigInt& bint) {
 
 BigInt& BigInt::operator=(BigInt&& bint) noexcept {
 	cdbg << "Move-assignment from another bigint, limbs: " << bint.m_lstDigits.size() << ", is negative:" <<
-		boolToString(bint.m_bNegative) << NLC;
+		bigint::boolToString(bint.m_bNegative) << NLC;
 	if (this == &bint) {
 		cdbg << "WARNING: Self assignment detected! Returning early..." << NLC;
 		return *this;
@@ -60,9 +60,9 @@ BigInt& BigInt::operator=(const std::string_view str) {
 }
 
 void BigInt::copyFromString(const std::string_view str) {
-	StrValidation result = strIsNum(str);
+	bigint::StrValidation result = bigint::strIsNum(str);
 
-	if (result.status == StrValidation::ValStatus::Invalid) {
+	if (result.status == bigint::StrValidation::ValStatus::Invalid) {
 		cdbg << "Passed string is sadly invalid" << NLC;
 		throw std::invalid_argument{"Passed string is not a number!"};
 	}
@@ -70,13 +70,13 @@ void BigInt::copyFromString(const std::string_view str) {
 	this->copyFromValidString(result);
 }
 
-void BigInt::copyFromValidString(const StrValidation& result) {
+void BigInt::copyFromValidString(const bigint::StrValidation& result) {
 	cdbg << "Copying values from the validated string." << NLC;
 	cdbg << "Integer part size: " << result.intPart.size() << "; Fraction part size:" << result.decPart.size()
-		<< "; Negative: " << boolToString(result.negative) << "; Fractional part is non-zero: " << boolToString(
+		<< "; Negative: " << bigint::boolToString(result.negative) << "; Fractional part is non-zero: " << bigint::boolToString(
 			result.hasNonZeroFraction) << NLC;
 
-	if (result.status == StrValidation::ValStatus::Empty) {
+	if (result.status == bigint::StrValidation::ValStatus::Empty) {
 		cdbg << "Passed string is empty. Setting bigint to 0 instead" << NLC;
 		this->setToZero();
 		return;
