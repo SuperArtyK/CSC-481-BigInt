@@ -11,9 +11,9 @@ BigInt &BigInt::operator*=(const BigInt &rhs) {
 
 BigInt BigInt::operator*(const BigInt &rhs) const {
     BigInt result;
-    std::size_t leftChunkCount = 2 * getLimbCount();
-    std::size_t rightChunkCount = 2 * rhs.getLimbCount();
-    std::size_t resultChunksCounter = leftChunkCount + rightChunkCount;
+    const std::size_t leftChunkCount = 2 * getLimbCount();
+    const std::size_t rightChunkCount = 2 * rhs.getLimbCount();
+    const std::size_t resultChunksCounter = leftChunkCount + rightChunkCount;
     //Storage for result chunks
     std::deque<limb_t> resultChunks(resultChunksCounter, 0);
     constexpr limb_t chunkBase = 1000000000;
@@ -31,23 +31,23 @@ BigInt BigInt::operator*(const BigInt &rhs) const {
         }
     };
     for (std::size_t i = 0; i < getLimbCount(); i++) {
-        limb_t leftLimb = getLimb(i);
+        const limb_t leftLimb = getLimb(i);
         //call me moses the way i split these BigInts
-        limb_t a_low = leftLimb % chunkBase;
-        limb_t a_high = leftLimb / chunkBase;
+        const limb_t a_low = leftLimb % chunkBase;
+        const limb_t a_high = leftLimb / chunkBase;
         for (std::size_t j = 0; j < rhs.getLimbCount(); j++) {
-            limb_t rightLimb = rhs.getLimb(j);
-            limb_t b_low = rightLimb % chunkBase;
-            limb_t b_high = rightLimb / chunkBase;
+            const limb_t rightLimb = rhs.getLimb(j);
+            const limb_t b_low = rightLimb % chunkBase;
+            const limb_t b_high = rightLimb / chunkBase;
 
-            limb_t front = a_low * b_low;
-            limb_t middle = (a_low * b_high) + (a_high * b_low);
-            limb_t end = a_high * b_high;
+            const limb_t front = a_low * b_low;
+            const limb_t middle = (a_low * b_high) + (a_high * b_low);
+            const limb_t end = a_high * b_high;
 
-            std::size_t baseOffset = 2 * (i + j);
-            std::size_t frontIndex = baseOffset;
-            std::size_t middleIndex = baseOffset + 1;
-            std::size_t endIndex = baseOffset + 2;
+            const std::size_t baseOffset = 2 * (i + j);
+            const std::size_t frontIndex = baseOffset;
+            const std::size_t middleIndex = baseOffset + 1;
+            const std::size_t endIndex = baseOffset + 2;
 
             addAt(frontIndex, front);
             addAt(middleIndex, middle);
