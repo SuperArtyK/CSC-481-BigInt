@@ -21,7 +21,7 @@
 #include <string>
 #include <string_view>
 #include <utility>
-
+#include <compare>
 
 /// @brief The underlying type used to store digits in a bigint
 /// @see BigInt
@@ -295,6 +295,9 @@ public:
 	/// @note The original BigInt and its magnitude are unchanged.
 	/// @see BigInt::negate()
 	[[nodiscard]] BigInt operator-() const;
+	
+	[[nodiscard]] bool operator==(const BigInt& b) const;
+	[[nodiscard]] std::strong_ordering operator<=>(const BigInt& b) const;
 
 private:
 	/// @brief Set the bigint to the passed integer value
