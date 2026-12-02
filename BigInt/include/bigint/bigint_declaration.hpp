@@ -148,6 +148,16 @@ public:
 	/// @see BigInt::copyFromString()
 	BigInt& operator=(const std::string_view str);
 
+	///@brief Performs addition arithmatic by splitting limbs into two to prevent potential overflow
+	///@param rhs refers to the right BigInt in the equation: left+right
+	///@return the sum in a new BigInt variable; neither left or right variable are modified
+	BigInt operator+(const BigInt& rhs) const;
+
+	///@brief allows for self multiplication a*=a and updates the BigInt in the lhs to the new value
+	///@param rhs refers to the right BigInt in the equation in the equation: left+=right
+	///@return the lhs BigInt variable; only the left variable is modified
+	BigInt& operator+=(const BigInt& rhs);
+
 	///@brief Performs multiplication arithmatic by Splitting limbs into two to prevent potential overflow
 	///@param rhs refers to the right BigInt in the equation: left*right
 	///@return the product in a new BigInt variable; neither left or right variable are modified
