@@ -1,8 +1,37 @@
 #include "bigint/bigint.hpp"
 #include <utility>
 #include <stdexcept>
+#include <algorithm>
+
+//-----------------------------Addition----------------------------------
+BigInt &BigInt::operator+=(const BigInt &rhs) {
+    BigInt sum = *this + rhs;
+    *this = std::move(sum);
+    return *this;
+}
+
+BigInt BigInt::operator+(const BigInt &rhs) const {
+    BigInt result;
+    constexpr limb_t chunkBase = 1000000000000000000;
+    limb_t carryOver = 0;
+    result.m_lstDigits.clear();
+    for (std::size_t i = 0; i< std::max(getLimbCount(),rhs.getLimbCount()); i++) {
+        const limb_t leftLimb = getLimb(i);
+        const limb_t rightLimb = rhs.getLimb(i);
+        const limb_t newSum = leftLimb + rightLimb + carryOver;
+        const limb_t addedLimb = newSum % chunkBase;
+        carryOver = newSum / chunkBase;
+        result.m_lstDigits.push_back(addedLimb);
+    }
+    if (carryOver != 0) {
+        result.m_lstDigits.push_back(carryOver);
+    }
+    result.normalise();
+    return result;
+}
 
 
+//--------------------------Multiplication-------------------------------
 BigInt &BigInt::operator*=(const BigInt &rhs) {
     BigInt product = *this * rhs;
     *this = std::move(product);
@@ -30,6 +59,7 @@ BigInt BigInt::operator*(const BigInt &rhs) const {
             ++index;
         }
     };
+
     for (std::size_t i = 0; i < getLimbCount(); i++) {
         const limb_t leftLimb = getLimb(i);
         //call me moses the way i split these BigInts
@@ -68,3 +98,4 @@ BigInt BigInt::operator*(const BigInt &rhs) const {
     result.normalise();
     return result;
 }
+//-----------------------------------------------------------------------
