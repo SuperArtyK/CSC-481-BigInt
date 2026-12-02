@@ -1,6 +1,6 @@
 #include "bigint/demo_accessors.hpp"
 #include <string>
-
+#include <iostream>
 
 Calculator::Calculator() : ans(0), hasAnswer(false) {}
 
@@ -17,6 +17,26 @@ bool showVar(const std::string& equation, std::string& varName) {
         return true;
     }
     return false;
+}
+
+bool dumpVars(const std::string& equation) {
+    static const std::regex dumpVars_pattern(R"(\s*@dumpvars\s*)", std::regex_constants::icase);
+    return std::regex_match(equation, dumpVars_pattern);
+}
+
+void Calculator::dumpVars() const {
+    //Prints ans first by checking if ans exist if not print ans = 0.
+    if (customVars.contains("ans")) {
+        std::cout << "ans = " << customVars.at("ans") << std::endl;
+    } else {
+        std::cout << "ans = " << ans << std::endl;
+    }
+    for (const std::pair<const std::string, int>& entry : customVars) {
+        //Prints other vars besides ans since that was printed first already.
+        if (entry.first != "ans") {
+            std::cout << entry.first << " = " << entry.second << std::endl;
+        }
+    }
 }
 
 //filter through allowed symbols

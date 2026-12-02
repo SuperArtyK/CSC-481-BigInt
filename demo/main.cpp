@@ -37,13 +37,10 @@ int main()
             continue;
         }
 
-        //This is a comment to showcase my version of the code. Please work on the version you feel more comfortable with.
-        /*
-        if (std::regex_match(equation, std::regex("@show[ \t]+ans", std ::regex_constants::icase))) {
-            std::cout << "ans = " << ans << std::endl;
+        if (dumpVars(equation)) {
+            calc.dumpVars();
             continue;
         }
-        */
 
         std::smatch parts;
         if (!std::regex_match(equation, parts, format))

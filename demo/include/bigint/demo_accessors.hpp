@@ -10,6 +10,7 @@ inline const std::regex format(R"(^\s*([+-]?(?:[a-zA-Z][a-zA-Z0-9]*|\d+))\s*([+*
 
 bool exitCommand(const std::string& equation);
 bool showVar(const std::string& equation, std::string& varName);
+bool dumpVars(const std::string& equation);
 
 class Calculator {
 private:
@@ -23,6 +24,7 @@ public:
     Calculator();
     int operationHandle(const std::string& num1, char op, const std::string& num2);
     int getVariable(const std::string& name) const;
+    void dumpVars() const;
 };
 
 #endif
