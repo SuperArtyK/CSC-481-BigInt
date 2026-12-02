@@ -11,13 +11,14 @@ using std::endl;
 using std::cin;
 
 int main() {
-	BigInt a("1234567890123456789012345678901234567890");
+	BigInt a("5734895734345795393489554667635657567856678675674565675675477567567734959346534734957349534589348957");
 
 	cout << "Decimal:    " << a.toStringDec() << NLC;
 	cout << "Scientific: " << a.toStringSci(20, true) << NLC;
 	cout << "Default:    " << a.toString() << NLC;
 	cout << "ostream<<:  " << a << NLC;
-
+	cout << "a*a: " << (a*a).toStringDec() << NLC;
+	cout << "a*=a: " << (a*=a).toStringDec() << NLC;
 	int repetitions = 5;
 	for (int i = 0; i < repetitions; i++) {
 		cout << "Enter the number (" << i + 1 << " out of " << repetitions << "): ";
