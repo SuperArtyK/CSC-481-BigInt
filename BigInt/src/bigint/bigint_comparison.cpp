@@ -3,7 +3,7 @@
 //
 
 #include "bigint/bigint.hpp"
-
+#include <stdexcept>
 
 bool BigInt::operator==(const BigInt& b) const {
 	// optimisation for self-comparisons.
