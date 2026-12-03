@@ -36,9 +36,13 @@ std::strong_ordering BigInt::operator<=>(const BigInt& b) const {
 	std::strong_ordering result = this->getLimbCount() <=> b.getLimbCount();
 	
 	if (result == std::strong_ordering::equal) {
-		for (std::size_t i = this->getLimbCount(); i-- > 0;) {
-			result = this->m_lstDigits[i] <=> b.m_lstDigits[i];
-			
+		auto lhs = this->m_lstDigits.crbegin();
+		auto rhs = b.m_lstDigits.crbegin();
+		const auto end = this->m_lstDigits.crend();
+
+		for (; lhs != end; ++lhs, ++rhs) {
+			result = *lhs <=> *rhs;
+
 			if (result != std::strong_ordering::equal) {
 				break;
 			}
