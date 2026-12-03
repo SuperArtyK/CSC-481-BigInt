@@ -363,6 +363,12 @@ public:
 		// Reverse magnitude ordering for negative operands.
 		return negative ? 0 <=> result : result;
 	}
+	
+	template <std::integral T>
+	[[nodiscard]]
+	inline bool operator==(const T num) const {
+		return this->template operator<=><T>(num) == std::strong_ordering::equal;
+	}
 
 private:
 	/// @brief Set the bigint to the passed integer value
