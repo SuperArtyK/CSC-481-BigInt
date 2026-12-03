@@ -299,6 +299,57 @@ public:
 	[[nodiscard]] bool operator==(const BigInt& b) const;
 	[[nodiscard]] std::strong_ordering operator<=>(const BigInt& b) const;
 
+	template<std::integral T>
+	[[nodiscard]] std::strong_ordering operator<=>(T num) const {
+		
+		// differing negativity
+		const bool negative = this->isNegative();
+		
+		if (negative != std::cmp_less(num, 0)) {
+			return (negative) ? std::strong_ordering::less : std::strong_ordering::greater;
+		}
+		
+		constexpr std::size_t limbCount = 1 + ( std::numeric_limits<T>::digits10 / LIMB_DIGITS );
+		
+		// bigint is larger than possible limb count to be occupied
+		if (this->getLimbCount() > limbCount ) {
+			// return based on negativity flag
+			return (negative) ? std::strong_ordering::less : std::strong_ordering::greater;
+		}
+		
+		//cool, same negativity and bigint is within the possible size of the int
+		
+		
+		using unsigned_t = std::common_type< limb_t, std::make_unsigned_t<decltype(+num)> >;
+		
+		unsigned_t unum;
+		
+		// just in case the value could be negative
+		if constexpr (std::is_signed<T>::value) {
+			unum = (negative) ? unsigned_t(0) - static_cast<unsigned_t>(num) : static_cast<unsigned_t>(num);
+		}
+		else {
+			unum = static_cast<unsigned_t>(num);
+		}
+		
+		//now iterate over the possible limbs. 
+		// Honestly, it could be at most 2, but maybe we'll get int1024? Anyway
+		std::strong_ordering result = std::strong_ordering::equal;
+		for (std::size_t i = 0; i < this->getLimbCount(); i++) {
+			const std::strong_ordering iterResult = this->m_lstDigits[i] <=> (unum % STORAGE_MASK);
+			unum /= STORAGE_MASK;
+			if (iterResult != std::strong_ordering::equal) {
+				result = iterResult;
+			}
+		}
+		
+		// the bigint has less limbs than a 
+		if (unum != 0) {
+			return (negative) ? std::strong_ordering::less : std::strong_ordering::greater;
+		}
+		return (negative) ? 0 <=> result : result;
+	}
+	
 private:
 	/// @brief Set the bigint to the passed integer value
 	/// @tparam T Any integer type, according to std::integral
