@@ -118,5 +118,16 @@ inline void BigInt::clear(const bool shrink) {
 	this->m_bNegative = false;
 }
 
+inline bool BigInt::isNormalised() const noexcept {
+	const auto count = this->getLimbCount();
+
+	if (count == 0) {
+		return false;
+	}
+
+	return this->getLastLimb() != 0
+		|| (count == 1 && !this->isNegative());
+}
 
 #endif //CSC_481_BIGINT_BIGINT_ACCESSORS_HPP
+
