@@ -20,6 +20,7 @@ int main() {
 	cout << "less:  " << ( a < b ) << NLC;
 	cout << "equal:  " << ( a == b ) << NLC;
 	cout << "greater:  " << ( a > b ) << NLC;
+	cout << "greater (self):  " << ( a > a ) << NLC;
 
 	int repetitions = 5;
 	for (int i = 0; i < repetitions; i++) {

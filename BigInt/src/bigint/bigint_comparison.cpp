@@ -6,17 +6,26 @@
 
 
 bool BigInt::operator==(const BigInt& b) const {
+	// optimisation for self-comparisons.
+	// Why? Uh..because developers
+	if (this == &b) {
+		return true; 
+	}	
 	return (this->m_bNegative == b.m_bNegative && this->m_lstDigits == b.m_lstDigits);
 }
 
 // Damn, Jimmy, are those spaceship operators?
 // Good eye, Tychus, we can use them to shorten the code we need to write
 std::strong_ordering BigInt::operator<=>(const BigInt& b) const {
-	
-	if (!this->isNormalised() || !b.isNormalised()) {
-		throw std::logic_error("Both BigInt's must be normalised");
+	if (this == &b) {
+		return std::strong_ordering::equal; 
 	}
 	
+	// Non-normalised numbers? Oh hell Jimmy, I don't care for that notion one bit
+	if (!this->isNormalised() || !b.isNormalised()) {
+		cdbg<<"Either of bigint's isn't normalised, ouch!"<<NLC;
+		throw std::logic_error("Both BigInt's must be normalised");
+	}
 	
 	//negativity first
 	if (this->isNegative() != b.isNegative()) {
@@ -26,11 +35,11 @@ std::strong_ordering BigInt::operator<=>(const BigInt& b) const {
 	//now digit length
 	std::strong_ordering result = this->getLimbCount() <=> b.getLimbCount();
 	
-	if (result == 0) {
+	if (result == std::strong_ordering::equal) {
 		for (std::size_t i = this->getLimbCount() - 1; i-- > 0;) {
 			result = this->m_lstDigits[i] <=> b.m_lstDigits[i];
 			
-			if (result != 0) {
+			if (result != std::strong_ordering::equal) {
 				break;
 			}
 		}
