@@ -48,37 +48,18 @@
 
 /// @brief Namespace that contains all mathematical and utility functions for the BigInt library and class
 namespace bigint {
-	/// @brief Struct to contain the results of the string validation performed by the function
-	/// @see strIsNum()
 	struct StrValidation {
-		/// @brief Enum to communicate the status of the validated string
 		enum class ValStatus : int {
-			/// String represents a valid number, conforms to all rules
 			Valid,
-			/// String is empty or full or whitespace characters
 			Empty,
-			/// String doesn't represent a valid number, some rules failed
 			Invalid,
 		};
 
-		/// @brief Integer part of the number
-		/// @remark Sign is excluded
-		/// @note It's empty if string failed the validation, or no integers were detected
 		std::string_view intPart{};
-		/// @brief Decimal fraction part of the number if provided
-		/// @remark Sign and the decimal dot are excluded
-		/// @note It's empty if string failed the validation, or no decimal fraction was detected
 		std::string_view decPart{};
 
-		/// @brief The result/status of the validation
 		ValStatus status = ValStatus::Invalid;
-
-		/// @brief Whether the validated input had a leading minus sign.
-		/// @note May be true even when the numeric value truncates to zero.
 		bool negative = false;
-		/// @brief Whether the fractional portion contains any nonzero digit.
-		/// @note Does not affect integer conversion, but can be used to determine exact numerical ordering in comparisons.
-		bool hasNonZeroFraction = false;
 	};
 
 	/// @brief Converts a boolean to its lowercase text representation.
@@ -171,64 +152,88 @@ namespace bigint {
 
 		str = trimWhitespace(str);
 
-		// empty string, for some reason
 		if (str.empty()) {
 			return {.status = StrValidation::ValStatus::Empty};
 		}
 
-		//assume that the string is at least 1 non-whitespace char 
-		std::size_t i = 0;
-
-		// sign work
-		bool metPeriod = false;
-
-		switch (str[i]) {
+		// Process the optional sign.
+		switch (str.front()) {
 		case '-':
 			result.negative = true;
 			[[fallthrough]];
 		case '+':
-			if (str.size() == 1) {
-				return {.status = StrValidation::ValStatus::Invalid};
-			}
-			str.remove_prefix(1); // move the starting char to the next, if it's a sign
+			str.remove_prefix(1);
 			break;
-
 		default:
 			break;
 		}
 
-		//integer part
-		for (; i < str.size(); i++) {
-			if (!charIsNum(str[i])) {
-				if (str[i] == '.') {
-					metPeriod = true;
-					break;
+		if (str.empty()) {
+			return {};
+		}
+
+		// Skip leading integer zeros.
+		std::size_t i = 0;
+
+		while (i < str.size() && str[i] == '0') {
+			++i;
+		}
+
+		const std::size_t intStart = i;
+
+		// Validate the remaining integer digits.
+		while (i < str.size() && charIsNum(str[i])) {
+			++i;
+		}
+
+		const std::size_t intEnd = i;
+
+		// Validate the fractional portion and determine its
+		// significant boundary.
+		std::size_t decStart = str.size();
+		std::size_t decEnd = decStart;
+
+		if (i < str.size()) {
+			if (str[i] != '.') {
+				return {};
+			}
+
+			decStart = ++i;
+			decEnd = decStart;
+
+			for (; i < str.size(); ++i) {
+				if (!charIsNum(str[i])) {
+					return {};
 				}
-				return {.status = StrValidation::ValStatus::Invalid};
-			}
-		}
 
-		result.intPart = str.substr(0, i);
-		if (metPeriod) {
-			result.decPart = str.substr(++i);
-		}
-
-		//decimal part
-		for (; i < str.size(); i++) {
-			if (!charIsNum(str[i])) {
-				return {.status = StrValidation::ValStatus::Invalid};
-			}
-			if (!result.hasNonZeroFraction) {
-				if (str[i] > '0') {
-					// literally if larger than 0 (now constrained to 0->9)
-					result.hasNonZeroFraction = true;
+				if (str[i] != '0') {
+					decEnd = i + 1;
 				}
 			}
 		}
 
-		// check if we even scanned any actual digits
-		if (result.intPart.empty() && result.decPart.empty()) {
-			return {.status = StrValidation::ValStatus::Invalid};
+		// At least one decimal digit must be present.
+		if (intEnd == 0 && decStart == str.size()) {
+			return {};
+		}
+
+		// Prepare the canonical integer portion.
+		if (intStart != intEnd) {
+			result.intPart = str.substr(intStart, intEnd - intStart);
+		}
+		else if (intEnd != 0) {
+			result.intPart = str.substr(intEnd - 1, 1);
+		}
+		else {
+			result.intPart = "0";
+		}
+
+		// Prepare the fractional portion without trailing zeros.
+		result.decPart = str.substr(decStart, decEnd - decStart);
+
+		// Canonicalise negative zero.
+		if (result.intPart == "0" && result.decPart.empty()) {
+			result.negative = false;
 		}
 
 		result.status = StrValidation::ValStatus::Valid;
@@ -329,8 +334,6 @@ namespace bigint {
 		}
 	}
 }
-
-
 
 
 #endif //CSC_481_BIGINT_UTILS_HPP
