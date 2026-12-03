@@ -9,6 +9,7 @@
 #include "bigint_declaration.hpp"
 #include "bigint_construction.hpp"
 #include "bigint_accessors.hpp"
+#include "bigint_comparison.hpp"
 
 
 
