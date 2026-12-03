@@ -320,7 +320,7 @@ public:
 		//cool, same negativity and bigint is within the possible size of the int
 		
 		
-		using unsigned_t = std::common_type< limb_t, std::make_unsigned_t<decltype(+num)> >;
+		using unsigned_t = std::common_type_t< limb_t, std::make_unsigned_t<decltype(+num)> >;
 		
 		unsigned_t unum;
 		
