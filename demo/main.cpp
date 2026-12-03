@@ -42,6 +42,8 @@ int main()
             continue;
         }
 
+        //ToDo: Finish showDigits here once BigInt has been completed.
+
         std::smatch parts;
         if (!std::regex_match(equation, parts, format))
         {

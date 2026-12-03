@@ -19,6 +19,13 @@ bool showVar(const std::string& equation, std::string& varName) {
     return false;
 }
 
+bool showDigits(const std::string& equation, std::string& varName) {
+    static const std::regex showDigits_pattern(R"(\s*@showdigits[ \t]+([a-zA-Z0-9]*)\s*)", std::regex_constants::icase);
+    std::smatch match;
+    //ToDo: Complete this section once BigInt has been completed.
+    return false;
+}
+
 bool dumpVars(const std::string& equation) {
     static const std::regex dumpVars_pattern(R"(\s*@dumpvars\s*)", std::regex_constants::icase);
     return std::regex_match(equation, dumpVars_pattern);
