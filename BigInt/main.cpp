@@ -12,12 +12,14 @@ using std::cin;
 
 int main() {
 	BigInt a("1234567890123456789012345678901234567890");
-	BigInt b(1234);
+	BigInt b("1234567890");
 	cout << "Decimal:    " << a.toStringDec() << NLC;
 	cout << "Scientific: " << a.toStringSci(20, true) << NLC;
 	cout << "Default:    " << a.toString() << NLC;
 	cout << "ostream<<:  " << a << NLC;
-	cout << "equal:  " << (a==b) << NLC;
+	cout << "less:  " << ( a < b ) << NLC;
+	cout << "equal:  " << ( a == b ) << NLC;
+	cout << "greater:  " << ( a > b ) << NLC;
 
 	int repetitions = 5;
 	for (int i = 0; i < repetitions; i++) {
