@@ -299,9 +299,8 @@ public:
 	[[nodiscard]] bool operator==(const BigInt& b) const;
 	[[nodiscard]] std::strong_ordering operator<=>(const BigInt& b) const;
 
-	template <std::integral T>
-	[[nodiscard]]
-	std::strong_ordering operator<=>(const T num) const {
+	template <std::integral T> 
+	[[nodiscard]] std::strong_ordering operator<=>(const T num) const {
 		if (!this->isNormalised()) {
 			throw std::logic_error("BigInt must be normalised");
 		}
@@ -340,30 +339,48 @@ public:
 			unum = unsigned_t(0) - unum;
 		}
 
-		// Compare limbs in ascending significance.
 		std::strong_ordering result = std::strong_ordering::equal;
 
-		for (std::size_t i = 0; i < count - 1; ++i) {
-			const auto iterResult = this->m_lstDigits[i] <=> ( unum % STORAGE_MASK );
+		// Specialisation for integral types occupying at most one limb.
+		if constexpr (maxLimbCount == 1) {
+			result = this->getLastLimb() <=> unum;
+		}
+		// Specialisation for integral types occupying at most two limbs.
+		else if constexpr (maxLimbCount == 2) {
+			if (count == 1) {
+				result = this->getLastLimb() <=> unum;
+			}
+			else {
+				result = this->getLastLimb() <=> ( unum / STORAGE_MASK );
 
-			unum /= STORAGE_MASK;
-
-			if (iterResult != 0) {
-				result = iterResult;
+				if (result == 0) {
+					result = this->getFirstLimb() <=> ( unum % STORAGE_MASK );
+				}
 			}
 		}
+		// General comparison for wider integral types.
+		else {
+			for (std::size_t i = 0; i < count - 1; ++i) {
+				const auto iterResult = this->m_lstDigits[i] <=> ( unum % STORAGE_MASK );
 
-		// Compare the final limb against the remaining magnitude.
-		const auto lastResult = this->getLastLimb() <=> unum;
+				unum /= STORAGE_MASK;
 
-		if (lastResult != 0) {
-			result = lastResult;
+				if (iterResult != 0) {
+					result = iterResult;
+				}
+			}
+
+			const auto lastResult = this->getLastLimb() <=> unum;
+
+			if (lastResult != 0) {
+				result = lastResult;
+			}
 		}
 
 		// Reverse magnitude ordering for negative operands.
 		return negative ? 0 <=> result : result;
 	}
-	
+
 	template <std::integral T>
 	[[nodiscard]]
 	inline bool operator==(const T num) const {
