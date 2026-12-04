@@ -342,6 +342,9 @@ private:
 	/// @param shrink Flag whether to shrink the underlying containers to fit (reallocate to size)
 	inline void clear(const bool shrink = false);
 
+	[[nodiscard]] static constexpr limb_t parseDecimalLimb(const std::string_view str) noexcept;
+
+
 	/// Storage for the limbs
 	/// @see limb_t
 	std::deque<limb_t> m_lstDigits;
