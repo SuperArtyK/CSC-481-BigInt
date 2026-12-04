@@ -58,95 +58,65 @@ std::strong_ordering BigInt::operator<=>(const BigInt& b) const {
 
 // I'll uh, just copy most of the code from constructions
 // :3
-std::partial_ordering BigInt::operator<=>(std::string_view str) const {
+std::partial_ordering BigInt::operator<=>(const std::string_view str) const {
 	if (!this->isNormalised()) {
-		cdbg << "BigInt needs to be normalised for this operation" << NLC;
 		throw std::logic_error("BigInt must be normalised");
 	}
 
-	// Validate the decimal representation.
 	const auto validation = bigint::strIsNum(str);
 
 	if (validation.status != bigint::StrValidation::ValStatus::Valid) {
 		return std::partial_ordering::unordered;
 	}
 
-	// Remove leading zeros from the integer portion.
-	std::string_view intPart = validation.intPart;
-
-	const auto first = intPart.find_first_not_of('0');
-
-	if (first == std::string_view::npos) {
-		intPart = {};
-	}
-	else {
-		intPart.remove_prefix(first);
-	}
-
-	// Compare numerical signs, accounting for negative zero.
+	// Compare signs.
 	const bool negative = this->isNegative();
 
-	const bool strNegative = validation.negative
-		&& ( !intPart.empty() || validation.hasNonZeroFraction );
-
-	if (negative != strNegative) {
-		return negative
-			       ? std::partial_ordering::less
-			       : std::partial_ordering::greater;
+	if (negative != validation.negative) {
+		return negative ? std::partial_ordering::less : std::partial_ordering::greater;
 	}
 
-	std::strong_ordering result = std::strong_ordering::equal;
+	// Compare magnitude lengths.
+	std::string_view digits = validation.intPart;
 
-	// The string has a zero integer magnitude.
-	if (intPart.empty()) {
-		result = this->isZero()
-			         ? std::strong_ordering::equal
-			         : std::strong_ordering::greater;
+	const std::size_t limbCount = 1 + ( digits.size() - 1 ) / LIMB_DIGITS;
+
+	std::strong_ordering result = this->getLimbCount() <=> limbCount;
+
+	if (result != 0) {
+		// moar goto's yeyyyyy
+		goto finish;
 	}
-	else {
-		// Compare magnitude limb counts.
-		const std::size_t strLimbCount =
-			1 + ( intPart.size() - 1 ) / LIMB_DIGITS;
 
-		result = this->getLimbCount() <=> strLimbCount;
+	// Compare integer magnitudes.
+	{
+		std::size_t groupSize = 1 + ( digits.size() - 1 ) % LIMB_DIGITS;
 
-		if (result == 0) {
-			// Size of the most significant decimal group.
-			std::size_t groupSize =
-				1 + ( intPart.size() - 1 ) % LIMB_DIGITS;
+		const auto end = this->m_lstDigits.crend();
 
-			const auto end = this->m_lstDigits.crend();
+		for (auto it = this->m_lstDigits.crbegin(); it != end; ++it) {
+			result = *it <=> parseDecimalLimb(digits.substr(0, groupSize));
 
-			// Compare groups in descending significance.
-			for (auto it = this->m_lstDigits.crbegin();
-			     it != end; ++it) {
-				limb_t value = 0;
-
-				for (std::size_t i = 0; i < groupSize; ++i) {
-					value = value * 10
-						+ static_cast<limb_t>(intPart[i] - '0');
-				}
-
-				result = *it <=> value;
-
-				if (result != 0) {
-					break;
-				}
-
-				intPart.remove_prefix(groupSize);
-				groupSize = LIMB_DIGITS;
+			if (result != 0) {
+				// these gotos give us whole 7% of performance boost. 
+				// though it makes the algo simpler to look at
+				goto finish;
 			}
+
+			digits.remove_prefix(groupSize);
+			groupSize = LIMB_DIGITS;
 		}
 	}
 
-	// Account for the fractional magnitude.
-	if (result == 0 && validation.hasNonZeroFraction) {
+	// Integer magnitudes are equal.
+	if (!validation.decPart.empty()) {
 		result = std::strong_ordering::less;
 	}
 
-	// Reverse magnitude ordering for negative operands.
+finish:
 	return negative ? 0 <=> result : result;
 }
+
 
 bool BigInt::operator==(std::string_view str) const {
 	return this->operator<=>(str) == 0;

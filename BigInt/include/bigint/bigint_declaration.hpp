@@ -305,9 +305,9 @@ public:
 	template <std::integral T>
 	[[nodiscard]] inline bool operator==(const T num) const;
 
-	[[nodiscard]] std::partial_ordering operator<=>(std::string_view str) const;
+	[[nodiscard]] std::partial_ordering operator<=>(const std::string_view str) const;
 
-	[[nodiscard]] bool operator==(std::string_view str) const;
+	[[nodiscard]] bool operator==(const std::string_view str) const;
 	
 private:
 	/// @brief Set the bigint to the passed integer value
