@@ -148,35 +148,35 @@ public:
 	/// @see BigInt::copyFromString()
 	BigInt& operator=(const std::string_view str);
 
-	///@brief allows for self subtraction a-=a and updates the BigInt in the lhs to the new value; returns 0
+	///@brief subtracts rhs from BigInt in place
 	/// @param rhs the left BigInt subtracts itself: left-=
 	///@return the lhs BigInt variable; only the left variable is modified
 	BigInt& operator-=(const BigInt& rhs);
 
-	///@brief Subtracts rhs from this BigInt and returns the difference.
+	///@brief Performs subtraction arithmetic and returns difference
 	///@param rhs refers to the right BigInt in the equation: left-right
 	///@return the subtraction in a new BigInt variable; neither left or right variable are modified
 	BigInt operator-(const BigInt& rhs) const;
 
-	///@brief Performs addition arithmatic by splitting limbs into two to prevent potential overflow
+	///@brief adds rhs to BigInt in place
+	///@param rhs the left BigInt adds itself: left+=
+	///@return the lhs BigInt variable; only the left variable is modified
+	BigInt& operator+=(const BigInt& rhs);
+
+	///@brief Performs addition arithmetic and returns sum
 	///@param rhs refers to the right BigInt in the equation: left+right
 	///@return the sum in a new BigInt variable; neither left or right variable are modified
 	BigInt operator+(const BigInt& rhs) const;
 
-	///@brief allows for self multiplication a*=a and updates the BigInt in the lhs to the new value
-	///@param rhs refers to the right BigInt in the equation in the equation: left+=right
+	///@brief multiplies rhs by BigInt in place
+	///@param rhs the left BigInt multiplies itself: left*=
 	///@return the lhs BigInt variable; only the left variable is modified
-	BigInt& operator+=(const BigInt& rhs);
+	BigInt& operator*=(const BigInt& rhs);
 
-	///@brief Performs multiplication arithmatic by Splitting limbs into two to prevent potential overflow
+	///@brief Performs multiplication arithmetic by Splitting limbs into two to prevent potential overflow and returns product
 	///@param rhs refers to the right BigInt in the equation: left*right
 	///@return the product in a new BigInt variable; neither left or right variable are modified
 	BigInt operator*(const BigInt& rhs) const;
-
-	///@brief allows for self multiplication a*=a and updates the BigInt in the lhs to the new value
-	///@param rhs refers to the right BigInt in the equation in the equation: left*=right
-	///@return the lhs BigInt variable; only the left variable is modified
-	BigInt& operator*=(const BigInt& rhs);
 
 	/// @brief Set the underlying bigint to 0
 	/// @param shrink Flag whether to shrink the underlying containers to fit (reallocate to size)
