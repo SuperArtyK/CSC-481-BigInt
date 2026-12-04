@@ -10,75 +10,75 @@ BigInt &BigInt::operator+=(const BigInt &rhs) {
     return *this;
 }
 
-BigInt BigInt::operator+(const BigInt &rhs) const {
-    BigInt result;
-    constexpr limb_t chunkBase = 1000000000000000000;
-    result.m_lstDigits.clear();
-    bool rhsGreater = false;
-    bool equal = false;
+    BigInt BigInt::operator+(const BigInt &rhs) const {
+        BigInt result;
+        constexpr limb_t chunkBase = 1000000000000000000;
+        result.m_lstDigits.clear();
+        bool rhsGreater = false;
+        bool equal = false;
 
-    if (getLimbCount() != rhs.getLimbCount()) {
-        rhsGreater = (getLimbCount() < rhs.getLimbCount());
-    } else {
-        bool foundDifference = false;
+        if (getLimbCount() != rhs.getLimbCount()) {
+            rhsGreater = (getLimbCount() < rhs.getLimbCount());
+        } else {
+            bool foundDifference = false;
 
-        for (std::size_t i = getLimbCount(); i > 0; --i) {
-            if (getLimb(i - 1) != rhs.getLimb(i - 1)) {
-                rhsGreater = (getLimb(i - 1) < rhs.getLimb(i - 1));
-                foundDifference = true;
-                break;
+            for (std::size_t i = getLimbCount(); i > 0; --i) {
+                if (getLimb(i - 1) != rhs.getLimb(i - 1)) {
+                    rhsGreater = (getLimb(i - 1) < rhs.getLimb(i - 1));
+                    foundDifference = true;
+                    break;
+                }
+            }
+            equal = !foundDifference;
+        }
+
+        //addition algo
+
+        if (m_bNegative == rhs.m_bNegative) {
+            limb_t carryOver = 0;
+
+            for (std::size_t i = 0; i < std::max(getLimbCount(), rhs.getLimbCount()); ++i) {
+                const limb_t newSum = getLimb(i) + rhs.getLimb(i) + carryOver;
+                result.m_lstDigits.push_back(newSum % chunkBase);
+                carryOver = newSum / chunkBase;
+            }
+
+            //catch the nonzero
+            if (carryOver != 0) {
+                result.m_lstDigits.push_back(carryOver);
+            }
+
+            //copy lhs sign
+            result.m_bNegative = m_bNegative;
+        }
+        //returns 0 since identical nums but different signs
+        else if (equal) {
+            result.m_lstDigits.push_back(0);
+            result.m_bNegative = false;
+        } else {
+            const BigInt &larger = rhsGreater ? rhs : *this;
+            const BigInt &smaller = rhsGreater ? *this : rhs;
+            limb_t borrowOver = 0;
+            result.m_bNegative = larger.m_bNegative;
+
+            for (std::size_t i = 0; i < larger.getLimbCount(); ++i) {
+                const limb_t smallerLimb = smaller.getLimb(i);
+                const limb_t largerLimb = larger.getLimb(i);
+
+                //largerLimb needs SmallerLimb to spot him
+                if (largerLimb < smallerLimb + borrowOver) {
+                    result.m_lstDigits.push_back(largerLimb - borrowOver);
+                    borrowOver = 1;
+                } else {
+                    result.m_lstDigits.push_back(largerLimb - smallerLimb - borrowOver);
+                    borrowOver = 0;
+                }
             }
         }
-        equal = !foundDifference;
+
+        result.normalise();
+        return result;
     }
-
-    //addition algo
-
-    if (m_bNegative == rhs.m_bNegative) {
-        limb_t carryOver = 0;
-
-        for (std::size_t i = 0; i < std::max(getLimbCount(), rhs.getLimbCount()); ++i) {
-            const limb_t newSum = getLimb(i) + rhs.getLimb(i) + carryOver;
-            result.m_lstDigits.push_back(newSum % chunkBase);
-            carryOver = newSum / chunkBase;
-        }
-
-        //catch the nonzero
-        if (carryOver != 0) {
-            result.m_lstDigits.push_back(carryOver);
-        }
-
-        //copy lhs sign
-        result.m_bNegative = m_bNegative;
-    }
-    //returns 0 since identical nums but different signs
-    else if (equal) {
-        result.m_lstDigits.push_back(0);
-        result.m_bNegative = false;
-    } else {
-        const BigInt &larger = rhsGreater ? rhs : *this;
-        const BigInt &smaller = rhsGreater ? *this : rhs;
-        limb_t borrowOver = 0;
-        result.m_bNegative = larger.m_bNegative;
-
-        for (std::size_t i = 0; i < larger.getLimbCount(); ++i) {
-            const limb_t smallerLimb = smaller.getLimb(i);
-            const limb_t largerLimb = larger.getLimb(i);
-
-            //largerLimb needs SmallerLimb to spot him
-            if (largerLimb < smallerLimb + borrowOver) {
-                result.m_lstDigits.push_back(largerLimb - borrowOver);
-                borrowOver = 1;
-            } else {
-                result.m_lstDigits.push_back(largerLimb - smallerLimb - borrowOver);
-                borrowOver = 0;
-            }
-        }
-    }
-
-    result.normalise();
-    return result;
-}
 
 
 //--------------------------Multiplication-------------------------------
@@ -149,4 +149,16 @@ BigInt BigInt::operator*(const BigInt &rhs) const {
     return result;
 }
 
-//-----------------------------------------------------------------------
+//-----------------------Subtraction----------------------------------
+
+//operator+, do this guy's job please
+
+BigInt &BigInt::operator-=(const BigInt &rhs) {
+    BigInt sub = *this - (rhs);
+    *this = std::move(sub);
+    return *this;
+}
+
+BigInt BigInt::operator-(const BigInt& rhs) const {
+    return *this + (-rhs);
+}
