@@ -129,5 +129,18 @@ inline bool BigInt::isNormalised() const noexcept {
 		|| (count == 1 && !this->isNegative());
 }
 
+constexpr limb_t BigInt::parseDecimalLimb(const std::string_view str) noexcept {
+	limb_t value = 0;
+
+	for (const char digit : str) {
+		value = value * 10 + static_cast<limb_t>(digit - '0');
+	}
+
+	return value;
+}
+
+
 #endif //CSC_481_BIGINT_BIGINT_ACCESSORS_HPP
+
+
 
