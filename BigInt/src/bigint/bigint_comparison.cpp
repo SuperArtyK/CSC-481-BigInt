@@ -117,7 +117,7 @@ finish:
 	return negative ? 0 <=> result : result;
 }
 
-
+/// @TODO Create a shared implementation for string comparison and add early exits for equality
 bool BigInt::operator==(std::string_view str) const {
 	return this->operator<=>(str) == 0;
 }
