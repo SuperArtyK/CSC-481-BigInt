@@ -19,8 +19,10 @@ int main() {
 	cout << "ostream<<:  " << a << NLC;
 	//cout << "a*a: " << (a*b).toStringDec() << NLC;
 	//cout << "a*=a: " << (a*=a).toStringDec() << NLC;
-	cout << "a+b: " << (a+b).toStringDec() << NLC;
-	cout << "b+=b: " << (b+=b).toStringDec() << NLC;
+	//cout << "a+b: " << (a+b).toStringDec() << NLC;
+	//cout << "b+=b: " << (b+=b).toStringDec() << NLC;
+	//cout << "a-b: " << (a-b).toStringDec() << NLC;
+	//cout << "a-=a: " << (a-=a).toStringDec() << NLC;
 	int repetitions = 5;
 	for (int i = 0; i < repetitions; i++) {
 		cout << "Enter the number (" << i + 1 << " out of " << repetitions << "): ";
