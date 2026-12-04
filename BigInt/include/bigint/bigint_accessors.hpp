@@ -79,8 +79,8 @@ inline std::string BigInt::toString() const {
 	if (!this->isNormalised()) {
 		throw std::logic_error("BigInt must be normalised");
 	}
-	
-	if (this->getDigitCount()>20) {
+
+	if (this->getDigitCount() > 20) {
 		return this->toStringSci();
 	}
 	return this->toStringDec();
@@ -94,7 +94,7 @@ inline std::ostream& operator<<(std::ostream& os, const BigInt& value) {
 inline std::istream& operator>>(std::istream& is, BigInt& value) {
 	std::string token;
 
-	if (!(is >> token)) {
+	if (!( is >> token )) {
 		return is;
 	}
 
@@ -126,10 +126,33 @@ inline bool BigInt::isNormalised() const noexcept {
 	}
 
 	return this->getLastLimb() != 0
-		|| (count == 1 && !this->isNegative());
+		|| ( count == 1 && !this->isNegative() );
 }
 
-constexpr limb_t BigInt::parseDecimalLimb(const std::string_view str) noexcept {
+template <unsigned K>
+constexpr limb_t BigInt::parseFixedDecimalDigits(const char* ptr) noexcept {
+	if constexpr (K == 1) {
+		return static_cast<limb_t>(ptr[0] - '0');
+	}
+	else {
+		return parseFixedDecimalDigits<K - 1>(ptr) * 10
+			+ static_cast<limb_t>(ptr[K - 1] - '0');
+	}
+}
+
+[[nodiscard]] constexpr limb_t BigInt::parseDecimalLimb(const std::string_view str) noexcept {
+	// Specialisation for full-width decimal limbs.
+	if constexpr (LIMB_DIGITS == 18) {
+		if (str.size() == LIMB_DIGITS) {
+			const char* ptr = str.data();
+
+			return parseFixedDecimalDigits<6>(ptr) * 1000000000000ULL
+				+ parseFixedDecimalDigits<6>(ptr + 6) * 1000000ULL
+				+ parseFixedDecimalDigits<6>(ptr + 12);
+		}
+	}
+
+	// General conversion for partial limbs.
 	limb_t value = 0;
 
 	for (const char digit : str) {
@@ -139,8 +162,4 @@ constexpr limb_t BigInt::parseDecimalLimb(const std::string_view str) noexcept {
 	return value;
 }
 
-
 #endif //CSC_481_BIGINT_BIGINT_ACCESSORS_HPP
-
-
-

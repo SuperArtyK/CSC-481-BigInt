@@ -343,7 +343,9 @@ private:
 	inline void clear(const bool shrink = false);
 
 	[[nodiscard]] static constexpr limb_t parseDecimalLimb(const std::string_view str) noexcept;
-
+	
+	template <unsigned K>
+[[nodiscard]] static constexpr limb_t parseFixedDecimalDigits(const char* ptr) noexcept;
 
 	/// Storage for the limbs
 	/// @see limb_t
@@ -377,6 +379,8 @@ private:
 	/// @see BigInt::BigInt(const std::string_view)
 	friend inline std::istream& operator>>(std::istream& is, BigInt& value);
 };
+
+
 
 
 #endif //CSC_481_BIGINT_BIGINT_DECLARATION_HPP
