@@ -345,8 +345,10 @@ private:
 	[[nodiscard]] static constexpr limb_t parseDecimalLimb(const std::string_view str) noexcept;
 	
 	template <unsigned K>
-[[nodiscard]] static constexpr limb_t parseFixedDecimalDigits(const char* ptr) noexcept;
+	[[nodiscard]] static constexpr limb_t parseFixedDecimalDigits(const char* ptr) noexcept;
 
+	[[nodiscard]] std::strong_ordering compareDecimalString(std::string_view intPart, bool negative, bool hasFraction) const noexcept;
+	
 	/// Storage for the limbs
 	/// @see limb_t
 	std::deque<limb_t> m_lstDigits;

@@ -69,55 +69,60 @@ std::partial_ordering BigInt::operator<=>(const std::string_view str) const {
 		return std::partial_ordering::unordered;
 	}
 
-	// Compare signs.
-	const bool negative = this->isNegative();
-
-	if (negative != validation.negative) {
-		return negative ? std::partial_ordering::less : std::partial_ordering::greater;
-	}
-
-	// Compare magnitude lengths.
-	std::string_view digits = validation.intPart;
-
-	const std::size_t limbCount = 1 + ( digits.size() - 1 ) / LIMB_DIGITS;
-
-	std::strong_ordering result = this->getLimbCount() <=> limbCount;
-
-	if (result != 0) {
-		// moar goto's yeyyyyy
-		goto finish;
-	}
-
-	// Compare integer magnitudes.
-	{
-		std::size_t groupSize = 1 + ( digits.size() - 1 ) % LIMB_DIGITS;
-
-		const auto end = this->m_lstDigits.crend();
-
-		for (auto it = this->m_lstDigits.crbegin(); it != end; ++it) {
-			result = *it <=> parseDecimalLimb(digits.substr(0, groupSize));
-
-			if (result != 0) {
-				// these gotos give us whole 7% of performance boost. 
-				// though it makes the algo simpler to look at
-				goto finish;
-			}
-
-			digits.remove_prefix(groupSize);
-			groupSize = LIMB_DIGITS;
-		}
-	}
-
-	// Integer magnitudes are equal.
-	if (!validation.decPart.empty()) {
-		result = std::strong_ordering::less;
-	}
-
-finish:
-	return negative ? 0 <=> result : result;
+	return this->compareDecimalString(
+		validation.intPart,
+		validation.negative,
+		!validation.decPart.empty()
+	);
 }
 
 /// @TODO Create a shared implementation for string comparison and add early exits for equality
 bool BigInt::operator==(std::string_view str) const {
 	return this->operator<=>(str) == 0;
+}
+
+std::strong_ordering BigInt::compareDecimalString( std::string_view intPart, const bool negative, const bool hasFraction) const noexcept {
+	// Compare signs.
+	if (this->isNegative() != negative) {
+		return negative
+			? std::strong_ordering::greater
+			: std::strong_ordering::less;
+	}
+
+	// Compare magnitude lengths.
+	const std::size_t limbCount =
+		1 + ( intPart.size() - 1 ) / LIMB_DIGITS;
+
+	std::strong_ordering result = this->getLimbCount() <=> limbCount;
+
+	if (result != 0) {
+		goto finish;
+	}
+
+	// Compare integer magnitudes.
+	{
+		std::size_t groupSize =
+			1 + ( intPart.size() - 1 ) % LIMB_DIGITS;
+
+		const auto end = this->m_lstDigits.crend();
+
+		for (auto it = this->m_lstDigits.crbegin(); it != end; ++it) {
+			result = *it <=> parseDecimalLimb(intPart.substr(0, groupSize));
+
+			if (result != 0) {
+				goto finish;
+			}
+
+			intPart.remove_prefix(groupSize);
+			groupSize = LIMB_DIGITS;
+		}
+	}
+
+	// Integer magnitudes are equal.
+	if (hasFraction) {
+		result = std::strong_ordering::less;
+	}
+
+	finish:
+		return negative ? 0 <=> result : result;
 }
