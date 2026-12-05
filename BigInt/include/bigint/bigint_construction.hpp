@@ -100,13 +100,13 @@ void BigInt::copyFromFloat(const T num) {
 
 	//alloc the stack space for char array
 	// YES, we just simply convert the float to a string lmao
-	char fltnum[std::numeric_limits<T>::max_exponent10 + 3]{};
+	char fltnum[std::numeric_limits<T>::max_exponent10 + 3];
 
 	// to the next one digging this code
 	// Do not forget the formatting rules and precision!!
 	const auto conversion = std::to_chars(
 		fltnum,
-		fltnum + sizeof( fltnum ) - 1,
+		fltnum + sizeof( fltnum ),
 		std::trunc(std::abs(num)),
 		std::chars_format::fixed,
 		0
