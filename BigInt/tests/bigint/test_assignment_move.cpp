@@ -143,7 +143,8 @@ TEST(BigintAssignment, MoveSelfAssignmentPreservesRepresentation) {
 	BigInt value;
 	tester::load(value, {}, true);
 
-	BigInt& result = (value = std::move(value));
+	BigInt& source = value; // Intentionally alias the destination.
+	BigInt& result = (value = std::move(source));
 
 	EXPECT_EQ(&result, &value);
 	expectRepresentation(value, {}, true);
@@ -153,7 +154,8 @@ TEST(BigintAssignment, MoveSelfAssignmentPreservesMultiLimbRepresentation) {
 	BigInt value;
 	tester::load(value, {123, 456, 789}, true);
 
-	BigInt& result = (value = std::move(value));
+	BigInt& source = value; // Intentionally alias the destination.
+	BigInt& result = (value = std::move(source));
 
 	EXPECT_EQ(&result, &value);
 	expectRepresentation(value, {123, 456, 789}, true);

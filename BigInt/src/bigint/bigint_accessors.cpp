@@ -2,6 +2,9 @@
 // Created by artyk on 11/1/26.
 //
 
+/// @file
+/// @brief BigInt limb modification, normalization and numeric formatting.
+
 #include "bigint/bigint.hpp"
 #include <limits>
 #include <stdexcept>
@@ -222,21 +225,3 @@ void BigInt::normalise() {
 	}
 }
 
-bool BigInt::isNormalised() const noexcept {
-	// empty deque
-	if (this->getLimbCount() == 0) {
-		return false;
-	}
-
-	// leading 0's
-	if (this->getLimbCount() > 1 && this->getLastLimb() == 0) {
-		return false;
-	}
-
-	//
-	if (this->isZero() && this->isNegative()) {
-		return false;
-	}
-
-	return true;
-}

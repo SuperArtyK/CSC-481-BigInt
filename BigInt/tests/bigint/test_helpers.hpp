@@ -6,15 +6,18 @@
 #define CSC_481_BIGINT_TEST_HELPERS_HPP
 
 #include <gtest/gtest.h>
+#include <compare>
+#include <concepts>
 #include <initializer_list>
+#include <type_traits>
 #include <utility>
 #include <vector>
 #include "bigint/bigint.hpp"
 
-/// @brief Test support utilities for validating BigInt internals and copy/move semantics.
+/// @brief Test support utilities for validating BigInt internals and numerical behavior.
 /// @details This namespace contains helpers used by unit tests to inspect private representation details,
 ///          assert expected storage layouts, and confirm that assignment operations preserve the value
-///          without changing internal sign or limb ordering.
+///          without changing internal sign or limb ordering. It also provides numerical comparison assertions.
 namespace bigint_test {
 
 	/// @brief Test helper for inspecting the private internal representation of a BigInt.
@@ -58,6 +61,62 @@ namespace bigint_test {
 	) {
 		EXPECT_EQ(Inspector::getLimbs(value), expectedLimbs);
 		EXPECT_EQ(Inspector::getNegative(value), expectedNegative);
+	}
+
+	/// @brief Checks all seven comparison operators in one operand order.
+	/// @tparam L Left operand type.
+	/// @tparam R Right operand type.
+	/// @tparam Ordering Expected comparison category.
+	/// @param lhs Left operand.
+	/// @param rhs Right operand.
+	/// @param expected Independently established ordering of lhs relative to rhs.
+	template <typename L, typename R, typename Ordering>
+	void expectComparisonDirection(const L& lhs, const R& rhs, const Ordering expected) {
+		static_assert(std::same_as<decltype(lhs <=> rhs), Ordering>);
+		static_assert(std::same_as<decltype(lhs == rhs), bool>);
+		EXPECT_EQ((lhs <=> rhs), expected);
+		EXPECT_EQ((lhs == rhs), expected == 0);
+		EXPECT_EQ((lhs != rhs), expected != 0);
+		EXPECT_EQ((lhs < rhs), expected < 0);
+		EXPECT_EQ((lhs <= rhs), expected <= 0);
+		EXPECT_EQ((lhs > rhs), expected > 0);
+		EXPECT_EQ((lhs >= rhs), expected >= 0);
+	}
+
+	/// @brief Checks every comparison in both operand orders and verifies unchanged BigInt storage.
+	/// @tparam R Right operand type.
+	/// @tparam Ordering Expected comparison category.
+	/// @param lhs Normalized BigInt operand.
+	/// @param rhs Operand to compare against.
+	/// @param expected Independently established ordering of lhs relative to rhs.
+	template <typename R, typename Ordering>
+	void expectComparisons(const BigInt& lhs, const R& rhs, const Ordering expected) {
+		ASSERT_TRUE(lhs.isNormalised());
+		const auto lhsLimbs = Inspector::getLimbs(lhs);
+		const bool lhsNegative = Inspector::getNegative(lhs);
+
+		const auto checkBothDirections = [&] {
+			{
+				SCOPED_TRACE("BigInt on the left");
+				expectComparisonDirection(lhs, rhs, expected);
+			}
+			{
+				SCOPED_TRACE("BigInt on the right");
+				expectComparisonDirection(rhs, lhs, 0 <=> expected);
+			}
+		};
+
+		if constexpr (std::same_as<std::remove_cvref_t<R>, BigInt>) {
+			ASSERT_TRUE(rhs.isNormalised());
+			const auto rhsLimbs = Inspector::getLimbs(rhs);
+			const bool rhsNegative = Inspector::getNegative(rhs);
+			checkBothDirections();
+			expectRepresentation(rhs, rhsLimbs, rhsNegative);
+		}
+		else {
+			checkBothDirections();
+		}
+		expectRepresentation(lhs, lhsLimbs, lhsNegative);
 	}
 
 	/// @brief Verifies that copy-assignment preserves the original internal representation.
