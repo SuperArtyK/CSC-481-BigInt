@@ -17,7 +17,7 @@ int main() {
 	cout << "Scientific: " << a.toStringSci(20, true) << NLC;
 	cout << "Default:    " << a.toString() << NLC;
 	cout << "ostream<<:  " << a << NLC;
-	cout << "less:  " << ( a < b ) << NLC;
+	cout << "less:  " << ( a < 1234567890.0f ) << NLC;
 	cout << "equal:  " << ( a == b ) << NLC;
 	cout << "greater:  " << ( a > b ) << NLC;
 	cout << "greater (self):  " << ( a > a ) << NLC;
