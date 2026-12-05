@@ -2,6 +2,9 @@
 // Created by artyk on 10/30/26.
 //
 
+/// @file
+/// @brief BigInt construction and assignment from BigInt objects and decimal text.
+
 #include "bigint/bigint.hpp"
 #include <stdexcept>
 #include <algorithm>

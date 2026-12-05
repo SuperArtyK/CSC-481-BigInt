@@ -2,6 +2,9 @@
 // Created by artyk on 11/1/26.
 //
 
+/// @file
+/// @brief BigInt limb modification, normalization and numeric formatting.
+
 #include "bigint/bigint.hpp"
 #include <limits>
 #include <stdexcept>

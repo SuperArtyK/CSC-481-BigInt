@@ -2,6 +2,9 @@
 // Created by artyk on 12/2/26.
 //
 
+/// @file
+/// @brief BigInt comparisons against BigInt objects and decimal text.
+
 #include "bigint/bigint.hpp"
 #include <stdexcept>
 
