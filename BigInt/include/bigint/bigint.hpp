@@ -2,6 +2,9 @@
 // Created by artyk on 10/30/26.
 //
 
+/// @file
+/// @brief Public umbrella header for the BigInt library.
+
 #ifndef CSC_481_BIGINT_BIGINT_HPP
 #define CSC_481_BIGINT_BIGINT_HPP
 
