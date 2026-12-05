@@ -2,6 +2,9 @@
 // Created by artyk on 10/30/26.
 //
 
+/// @file
+/// @brief General-purpose utilities and diagnostic macros provided by the BigInt library.
+
 #ifndef CSC_481_BIGINT_UTILS_HPP
 #define CSC_481_BIGINT_UTILS_HPP
 
@@ -23,19 +26,20 @@
 #define DEBUGMODE 0
 #endif
 
-/// @brief Macro for quick typing of the new character symbol
+/// @brief Newline character literal.
 #define NLC '\n'
 
-/// @brief Macro for quick typing of the new character c-string
+/// @brief Newline string literal.
 #define NLS "\n"
 
 /// @brief Macro for the check **(dividend % divisor) == 0**.
 /// @param dividend The dividend of the operation
-/// @param divisor The divisor of the operation
+/// @param divisor The divisor of the operation.
+/// @pre The remainder expression must be well-defined (in particular, the divisor must be nonzero).
 #define mod0(dividend, divisor) (!( (dividend) % (divisor) ))
 
 /// @brief Writes diagnostic messages to std::cout when debugging is enabled.
-/// @note Use with stream insertion syntax, as a standalone statement.
+/// @note Use with stream insertion syntax, as a standalone statement. Use braces around enclosing conditionals.
 /// @note Prefixes enabled messages with the source file, function, and line.
 /// @note When DEBUGMODE is 0, streamed expressions are not evaluated at runtime.
 /// @note Streamed expressions must still be valid C++ even when debugging is disabled.
@@ -46,19 +50,34 @@
 	if constexpr (DEBUGMODE == 0) {} \
 	else ::bigint::debugStream(__FILE__, __func__, __LINE__)
 
-/// @brief Namespace that contains all mathematical and utility functions for the BigInt library and class
+/// @brief Namespace for the BigInt library's free functions and supporting types.
+/// @details Provides general-purpose numeric, text-processing and diagnostic utilities, and serves as the
+/// namespace for mathematical functions associated with the library. Utilities can be used independently of BigInt objects.
+/// The BigInt class, limb-related types and constants are declared in the global namespace;
+/// preprocessor macros are not namespace members.
 namespace bigint {
+	/// @brief Result of validating and canonicalizing decimal numeric text.
+	/// @note Non-valid results contain empty digit views and a false sign.
+	/// @see strIsNum()
 	struct StrValidation {
+		/// @brief Classification of the supplied text.
 		enum class ValStatus : int {
-			Valid,
-			Empty,
-			Invalid,
+			Valid,   ///< Syntactically valid decimal number.
+			Empty,   ///< Empty or ASCII-space/tab-only input.
+			Invalid, ///< Malformed numeric text.
 		};
 
+		/// @brief Integer magnitude without redundant leading zeros.
+		/// @note Valid results always contain at least one digit; zero is represented as "0".
 		std::string_view intPart{};
+		/// @brief Fractional digits without trailing zeros; leading fractional zeros are retained.
+		/// @note Empty if the fractional magnitude is zero or the result is not valid.
 		std::string_view decPart{};
 
+		/// @brief Validation status.
 		ValStatus status = ValStatus::Invalid;
+		/// @brief True if the complete numeric value is strictly negative.
+		/// @note Negative zero is canonicalized; negative values between -1 and 0 retain their sign.
 		bool negative = false;
 	};
 
@@ -78,7 +97,8 @@ namespace bigint {
 	/// @param high Upper bound.
 	/// @param val Value to check.
 	/// @return True if the value satisfies the selected range condition.
-	/// @note Assumes the lower bound does not exceed the upper bound.
+	/// @pre The lower bound does not exceed the upper bound.
+	/// @note Unordered floating-point comparisons (such as NaN) are not rejected by this predicate.
 	template <bool inclusive = true, typename T, typename Y>
 	constexpr bool isInRange(const T& low, const T& high, const Y& val) {
 		if constexpr (inclusive) {
@@ -140,13 +160,16 @@ namespace bigint {
 			<< "] -> ";
 	}
 
-	/// @brief Validates a decimal numeric string and identifies its components.
-/// @param str String view to validate.
-/// @return Validation status, integer and fractional digit views, and sign metadata.
-/// @note Accepts an optional sign, decimal point, and surrounding ASCII spaces or tabs. At least one decimal digit is required.
-/// @note Empty or space/tab-only input returns ValStatus::Empty. Other malformed input returns ValStatus::Invalid.
-/// @note Returned digit views exclude the sign and decimal point. They retain leading zeroes and may individually be empty.
-/// @note The returned views reference the original input storage. They remain valid only while that storage remains valid.
+	/// @brief Validates decimal numeric text and returns canonical digit views.
+	/// @param str Text to validate.
+	/// @return Validation status, integer and fractional magnitude views, and numerical sign.
+	/// @note Accepts an optional leading sign, at most one decimal point, and surrounding ASCII spaces or tabs.
+	/// At least one decimal digit is required; exponent notation, grouping separators and embedded whitespace are rejected.
+	/// @note Empty or space/tab-only input returns ValStatus::Empty; other malformed input returns ValStatus::Invalid.
+	/// @note Valid results have no redundant leading integer zeros or trailing fractional zeros.
+	/// A zero integer magnitude is "0"; an empty fractional view denotes zero fractional magnitude.
+	/// @note Views borrow the input storage, except that a missing integer part uses the static literal "0".
+	/// Keep the input storage alive while using the returned views.
 	inline StrValidation strIsNum(std::string_view str) noexcept {
 		StrValidation result;
 
