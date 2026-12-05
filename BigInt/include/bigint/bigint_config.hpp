@@ -2,13 +2,17 @@
 // Created by artyk on 11/21/26.
 //
 
+/// @file
+/// @brief Compile-time configuration for the BigInt library.
+
 #ifndef CSC_481_BIGINT_BIGINT_CONFIG_HPP
 #define CSC_481_BIGINT_BIGINT_CONFIG_HPP
 
 #ifndef DEBUGMODE
 /// @brief Enables or disables BigInt diagnostic output.
-/// @note May be overridden by a compiler definition.
-/// @TODO Change debug mode to be off by default
+/// @note Defaults to 1 when this configuration header is included first; may be overridden by a compiler definition.
+/// @note Include this header before utils.hpp when using BigInt.
+/// @todo Change debug mode to be off by default.
 #define DEBUGMODE 1
 #endif
 
