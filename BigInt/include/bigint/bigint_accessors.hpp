@@ -2,6 +2,9 @@
 // Created by artyk on 10/31/26.
 //
 
+/// @file
+/// @brief Inline BigInt accessors, unary operators and internal decimal parsing.
+
 #ifndef CSC_481_BIGINT_BIGINT_ACCESSORS_HPP
 #define CSC_481_BIGINT_BIGINT_ACCESSORS_HPP
 

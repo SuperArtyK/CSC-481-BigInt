@@ -2,6 +2,9 @@
 // Created by artyk on 11/16/26.
 //
 
+/// @file
+/// @brief Template implementations of BigInt construction and assignment.
+
 #ifndef CSC_481_BIGINT_BIGINT_CONSTRUCTION_HPP
 #define CSC_481_BIGINT_BIGINT_CONSTRUCTION_HPP
 

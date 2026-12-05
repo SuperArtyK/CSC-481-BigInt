@@ -2,6 +2,9 @@
 // Created by artyk on 12/2/26.
 //
 
+/// @file
+/// @brief Template implementations of BigInt numerical comparisons.
+
 #ifndef CSC_481_BIGINT_BIGINT_COMPARISON_HPP
 #define CSC_481_BIGINT_BIGINT_COMPARISON_HPP
 
