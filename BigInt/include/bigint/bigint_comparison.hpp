@@ -107,7 +107,7 @@ std::partial_ordering BigInt::operator<=>(const T num) const {
 		throw std::logic_error("BigInt must be normalised");
 	}
 	
-	const bool negative = num < T{0};
+	
 	
 	// Handle non-finite values.
 	if (!std::isfinite(num)) {
@@ -120,6 +120,8 @@ std::partial_ordering BigInt::operator<=>(const T num) const {
 			? std::partial_ordering::greater
 			: std::partial_ordering::less;
 	}
+	
+	const bool negative = num < T{0};
 	
 	// Compare signs before performing decimal conversion.
 	// Aaand then reject magnitudes exceeding the floating-point type's capacity.
