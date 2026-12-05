@@ -309,6 +309,9 @@ public:
 
 	[[nodiscard]] bool operator==(const std::string_view str) const;
 	
+	template <std::floating_point T>
+	[[nodiscard]] std::partial_ordering operator<=>(const T num) const;
+	
 private:
 	/// @brief Set the bigint to the passed integer value
 	/// @tparam T Any integer type, according to std::integral

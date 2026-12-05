@@ -6,7 +6,12 @@
 #define CSC_481_BIGINT_BIGINT_COMPARISON_HPP
 
 #include "bigint_declaration.hpp"
+#include <charconv>
+#include <cmath>
+#include <limits>
+#include <stdexcept>
 
+// this is all just a big and hacky mess
 
 template <std::integral T>
 std::strong_ordering BigInt::operator<=>(const T num) const {
@@ -94,6 +99,73 @@ template <std::integral T>
 inline bool BigInt::operator==(const T num) const {
 	return this->template operator<=><T>(num) == std::strong_ordering::equal;
 }
+
+// yipeee, more concepts
+template <std::floating_point T>
+std::partial_ordering BigInt::operator<=>(const T num) const {
+	if (!this->isNormalised()) {
+		throw std::logic_error("BigInt must be normalised");
+	}
+
+	// Handle non-finite values.
+	if (std::isnan(num)) {
+		return std::partial_ordering::unordered;
+	}
+
+	const bool negative = num < T{0};
+	
+	// infinity is always larger than an ordinary integer, duh
+	if (std::isinf(num)) {
+		return negative
+			? std::partial_ordering::greater
+			: std::partial_ordering::less;
+	}
+
+	// Compare signs before performing decimal conversion.
+	if (this->isNegative() != negative) {
+		return negative
+			? std::partial_ordering::greater
+			: std::partial_ordering::less;
+	}
+
+	// Reject magnitudes exceeding the floating-point type's capacity.
+	constexpr std::size_t maxLimbCount =
+		1 + std::numeric_limits<T>::max_exponent10 / LIMB_DIGITS;
+
+	if (this->getLimbCount() > maxLimbCount) {
+		return negative
+			? std::partial_ordering::less
+			: std::partial_ordering::greater;
+	}
+
+	// Separate integer and fractional magnitudes.
+	const T magnitude = std::abs(num);
+	const T integerPart = std::trunc(magnitude);
+	const bool hasFraction = magnitude != integerPart;
+
+	// Convert the integer magnitude to decimal digits.
+	// yep ripped straight from copyFromFloat
+	char fltnum[std::numeric_limits<T>::max_exponent10 + 3];
+
+	const auto conversion = std::to_chars(
+		fltnum,
+		fltnum + sizeof(fltnum),
+		integerPart,
+		std::chars_format::fixed,
+		0
+	);
+
+	if (conversion.ec != std::errc{}) {
+		throw std::runtime_error("Failed to convert floating-point magnitude");
+	}
+	// hackhack :3 just paste it all into the string comparison function, lol
+	return this->compareDecimalString(
+		std::string_view(fltnum, conversion.ptr),
+		negative,
+		hasFraction
+	);
+}
+
 
 
 #endif //CSC_481_BIGINT_BIGINT_COMPARISON_HPP
