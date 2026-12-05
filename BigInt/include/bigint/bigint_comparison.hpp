@@ -170,6 +170,60 @@ std::partial_ordering BigInt::operator<=>(const T num) const {
 	);
 }
 
+template <std::floating_point T>
+bool BigInt::operator==(const T num) const {
+	if (!this->isNormalised()) {
+		throw std::logic_error("BigInt must be normalised");
+	}
+
+	// Reject non-finite values.
+	// we're 100% sure that we won't be NaN
+	// and 1000% sure that we won't ever be infinite. unless you have like 2terabytes of ram or something
+	if (!std::isfinite(num)) {
+		return false;
+	}
+
+	const bool negative = num < T{0};
+
+	constexpr std::size_t maxLimbCount = 1 + std::numeric_limits<T>::max_exponent10 / LIMB_DIGITS;
+
+	// Reject different signs and excessive BigInt magnitudes.
+	if (this->isNegative() != negative || this->getLimbCount() > maxLimbCount) {
+		return false;
+	}
+
+	// Reject nonzero fractional values.
+	const T magnitude = std::abs(num);
+
+	if (magnitude < T{1}) {
+		return magnitude == T{0} && this->isZero();
+	}
+
+	if (magnitude != std::trunc(magnitude)) {
+		return false;
+	}
+
+	// Convert the integer magnitude to decimal digits.
+	char fltnum[std::numeric_limits<T>::max_exponent10 + 3];
+
+	const auto conversion = std::to_chars(
+		fltnum,
+		fltnum + sizeof(fltnum),
+		magnitude,
+		std::chars_format::fixed,
+		0
+	);
+
+	if (conversion.ec != std::errc{}) {
+		throw std::runtime_error("Failed to convert floating-point magnitude");
+	}
+
+	return this->compareDecimalString(
+		std::string_view(fltnum, conversion.ptr),
+		negative,
+		false
+	) == 0;
+}
 
 
 #endif //CSC_481_BIGINT_BIGINT_COMPARISON_HPP
