@@ -100,9 +100,9 @@ TEST(BigintIntegralComparison, LimbBoundariesAndUnsignedExtremes) {
 TEST(BigintIntegralComparison, CheckedOperationsRejectNonNormalisedOperands) {
     BigInt invalid;
     tester::load(invalid, {0}, true);
-    EXPECT_THROW((invalid <=> 0), std::logic_error);
-    EXPECT_THROW((0 <=> invalid), std::logic_error);
-    EXPECT_THROW((invalid == 0), std::logic_error);
-    EXPECT_THROW((0 == invalid), std::logic_error);
+    EXPECT_THROW(static_cast<void>(invalid <=> 0), std::logic_error);
+    EXPECT_THROW(static_cast<void>(0 <=> invalid), std::logic_error);
+    EXPECT_THROW(static_cast<void>(invalid == 0), std::logic_error);
+    EXPECT_THROW(static_cast<void>(0 == invalid), std::logic_error);
     expectRepresentation(invalid, {0}, true);
 }

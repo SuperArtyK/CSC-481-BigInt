@@ -77,8 +77,8 @@ TEST(BigintComparison, CheckedOrderingRejectsNonNormalisedOperands) {
         BigInt invalid;
         tester::load(invalid, c.limbs, c.negative);
         ASSERT_FALSE(invalid.isNormalised());
-        EXPECT_THROW((valid <=> invalid), std::logic_error);
-        EXPECT_THROW((invalid <=> valid), std::logic_error);
+        EXPECT_THROW(static_cast<void>(valid <=> invalid), std::logic_error);
+        EXPECT_THROW(static_cast<void>(invalid <=> valid), std::logic_error);
         expectRepresentation(invalid, c.limbs, c.negative);
         expectRepresentation(valid, {42}, false);
     }

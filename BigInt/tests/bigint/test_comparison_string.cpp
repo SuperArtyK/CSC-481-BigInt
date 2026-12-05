@@ -111,10 +111,10 @@ TEST(BigintStringComparison, CheckedOperationsRejectNonNormalisedOperands) {
     BigInt invalid;
     tester::load(invalid, {42, 0}, false);
     for (const std::string_view rhs : {std::string_view{"42"}, std::string_view{"invalid"}}) {
-        EXPECT_THROW((invalid <=> rhs), std::logic_error);
-        EXPECT_THROW((rhs <=> invalid), std::logic_error);
-        EXPECT_THROW((invalid == rhs), std::logic_error);
-        EXPECT_THROW((rhs == invalid), std::logic_error);
+        EXPECT_THROW(static_cast<void>(invalid <=> rhs), std::logic_error);
+        EXPECT_THROW(static_cast<void>(rhs <=> invalid), std::logic_error);
+        EXPECT_THROW(static_cast<void>(invalid == rhs), std::logic_error);
+        EXPECT_THROW(static_cast<void>(rhs == invalid), std::logic_error);
         expectRepresentation(invalid, {42, 0}, false);
     }
 }

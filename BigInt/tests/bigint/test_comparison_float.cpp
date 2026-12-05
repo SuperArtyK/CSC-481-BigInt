@@ -189,10 +189,10 @@ TEST(BigintFloatComparison, CheckedOperationsRejectNonNormalisedOperands) {
     BigInt invalid;
     tester::load(invalid, {}, true);
     for (const double rhs : {42.0, 0.5, std::numeric_limits<double>::quiet_NaN()}) {
-        EXPECT_THROW((invalid <=> rhs), std::logic_error);
-        EXPECT_THROW((rhs <=> invalid), std::logic_error);
-        EXPECT_THROW((invalid == rhs), std::logic_error);
-        EXPECT_THROW((rhs == invalid), std::logic_error);
+        EXPECT_THROW(static_cast<void>(invalid <=> rhs), std::logic_error);
+        EXPECT_THROW(static_cast<void>(rhs <=> invalid), std::logic_error);
+        EXPECT_THROW(static_cast<void>(invalid == rhs), std::logic_error);
+        EXPECT_THROW(static_cast<void>(rhs == invalid), std::logic_error);
         expectRepresentation(invalid, {}, true);
     }
 }
