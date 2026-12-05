@@ -76,9 +76,23 @@ std::partial_ordering BigInt::operator<=>(const std::string_view str) const {
 	);
 }
 
-/// @TODO Create a shared implementation for string comparison and add early exits for equality
-bool BigInt::operator==(std::string_view str) const {
-	return this->operator<=>(str) == 0;
+bool BigInt::operator==(const std::string_view str) const {
+	if (!this->isNormalised()) {
+		throw std::logic_error("BigInt must be normalised");
+	}
+
+	const auto validation = bigint::strIsNum(str);
+
+	if (validation.status != bigint::StrValidation::ValStatus::Valid
+		|| !validation.decPart.empty()) {
+		return false;
+		}
+
+	return this->compareDecimalString(
+		validation.intPart,
+		validation.negative,
+		false
+	) == 0;
 }
 
 std::strong_ordering BigInt::compareDecimalString( std::string_view intPart, const bool negative, const bool hasFraction) const noexcept {
