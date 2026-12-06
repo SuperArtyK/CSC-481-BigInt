@@ -2,7 +2,11 @@
 #include <utility>
 #include <stdexcept>
 #include <algorithm>
-#include <stdexcept>
+#include <limits>
+
+// Addition, borrow handling and half-limb multiplication must fit in limb_t.
+static_assert(STORAGE_MAX <= (std::numeric_limits<limb_t>::max() - 1) / 2,
+              "Arithmetic requires room for two limbs and a carry");
 
 
 //-----------------------------Addition----------------------------------
@@ -14,7 +18,7 @@ BigInt &BigInt::operator+=(const BigInt &rhs) {
 
     BigInt BigInt::operator+(const BigInt &rhs) const {
         BigInt result;
-        constexpr limb_t chunkBase = 1000000000000000000;
+        constexpr limb_t chunkBase = STORAGE_MASK;
         result.m_lstDigits.clear();
         bool rhsGreater = false;
         bool equal = false;
@@ -110,8 +114,10 @@ BigInt BigInt::operator*(const BigInt &rhs) const {
     const std::size_t resultChunksCounter = leftChunkCount + rightChunkCount;
     //Storage for result chunks
     std::deque<limb_t> resultChunks(resultChunksCounter, 0);
-    constexpr limb_t chunkBase = 1000000000;
-    const auto addAt = [&resultChunks, chunkBase](std::size_t index, limb_t value) {
+    static_assert(LIMB_DIGITS % 2 == 0,
+                  "Multiplication requires an even number of decimal digits per limb");
+    constexpr limb_t chunkBase = powersOf10[LIMB_DIGITS / 2];
+    const auto addAt = [&resultChunks](std::size_t index, limb_t value) {
         //safety check
         while (value != 0) {
             if (index >= resultChunks.size()) {
