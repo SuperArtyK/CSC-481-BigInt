@@ -2,11 +2,16 @@
 // Created by artyk on 11/1/26.
 //
 
+/// @file
+/// @brief BigInt limb modification, normalization and numeric formatting.
+
 #include "bigint/bigint.hpp"
 #include <limits>
 #include <stdexcept>
 #include <algorithm>
 #include <charconv>
+#include <utility>
+
 
 bool BigInt::setLimb(const std::size_t index, const limb_t value) {
 	if (index >= this->getLimbCount() && value == 0) {
@@ -27,7 +32,7 @@ bool BigInt::setLimbRaw(const std::size_t index, const limb_t value) {
 	cdbg << "Setting limb at index " << index << " to value " << value << NLC;
 	// value is more than what can be stored
 	if constexpr (std::is_signed<limb_t>::value) {
-		if (value < 0) {
+		if (std::cmp_less(value, 0)) {
 			cdbg << "Value is less than 0 (signed limb_t), failed" << NLC;
 			return false;
 		}
@@ -103,8 +108,8 @@ std::string BigInt::toStringSci(const std::size_t maxSigDig, const bool pad) con
 		throw std::invalid_argument("Precision must be positive");
 	}
 
-	const std::size_t digitCount = static_cast<std::size_t>(this->getDigitCount());
-	const bool needsRounding = digitCount > maxSigDig;
+	const std::size_t digCount = static_cast<std::size_t>(this->getDigitCount());
+	const bool needsRounding = digCount > maxSigDig;
 	std::string result;
 
 	if (this->isZero() || !needsRounding) {
@@ -152,7 +157,7 @@ std::string BigInt::toStringSci(const std::size_t maxSigDig, const bool pad) con
 	}
 
 	const std::size_t signOffset = this->isNegative() ? 1 : 0;
-	std::size_t exponent = digitCount - 1;
+	std::size_t exponent = digCount - 1;
 
 	if (needsRounding) {
 		// Save the first discarded digit before truncating.
@@ -184,7 +189,7 @@ std::string BigInt::toStringSci(const std::size_t maxSigDig, const bool pad) con
 		}
 	}
 	else if (pad) {
-		result.append(maxSigDig - digitCount, '0');
+		result.append(maxSigDig - digCount, '0');
 	}
 
 	if (result.size() > signOffset + 1) {
@@ -220,21 +225,3 @@ void BigInt::normalise() {
 	}
 }
 
-bool BigInt::isNormalised() const noexcept {
-	// empty deque
-	if (this->getLimbCount() == 0) {
-		return false;
-	}
-
-	// leading 0's
-	if (this->getLimbCount() > 1 && this->getLastLimb() == 0) {
-		return false;
-	}
-
-	//
-	if (this->isZero() && this->isNegative()) {
-		return false;
-	}
-
-	return true;
-}

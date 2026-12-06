@@ -156,7 +156,7 @@ TEST(BigintStringConversion, ToStringDecRejectsNonNormalisedRepresentation) {
 		ASSERT_FALSE(value.isNormalised());
 
 		const BigInt& constantValue = value;
-		EXPECT_THROW(constantValue.toStringDec(), std::logic_error);
+		EXPECT_THROW(static_cast<void>(constantValue.toStringDec()), std::logic_error);
 		expectRepresentation(
 			value,
 			std::vector<limb_t>(testCase.limbs),
@@ -363,8 +363,8 @@ TEST(BigintStringConversion, ToStringSciRejectsZeroPrecision) {
 		const std::vector<limb_t> originalLimbs = tester::getLimbs(value);
 		const bool originalNegative = tester::getNegative(value);
 
-		EXPECT_THROW(value.toStringSci(0, false), std::invalid_argument);
-		EXPECT_THROW(value.toStringSci(0, true), std::invalid_argument);
+		EXPECT_THROW(static_cast<void>(value.toStringSci(0, false)), std::invalid_argument);
+		EXPECT_THROW(static_cast<void>(value.toStringSci(0, true)), std::invalid_argument);
 		expectRepresentation(value, originalLimbs, originalNegative);
 	}
 }
@@ -396,8 +396,8 @@ TEST(BigintStringConversion, ToStringSciRejectsNonNormalisedRepresentation) {
 		tester::load(value, testCase.limbs, testCase.negative);
 		ASSERT_FALSE(value.isNormalised());
 
-		EXPECT_THROW(value.toStringSci(4, false), std::logic_error);
-		EXPECT_THROW(value.toStringSci(4, true), std::logic_error);
+		EXPECT_THROW(static_cast<void>(value.toStringSci(4, false)), std::logic_error);
+		EXPECT_THROW(static_cast<void>(value.toStringSci(4, true)), std::logic_error);
 		expectRepresentation(value, std::vector<limb_t>(testCase.limbs), testCase.negative);
 	}
 }
@@ -506,7 +506,7 @@ TEST(BigintStringConversion, ToStringRejectsNonNormalisedRepresentation) {
 		tester::load(value, testCase.limbs, testCase.negative);
 		ASSERT_FALSE(value.isNormalised());
 
-		EXPECT_THROW(value.toString(), std::logic_error);
+		EXPECT_THROW(static_cast<void>(value.toString()), std::logic_error);
 		expectRepresentation(value, std::vector<limb_t>(testCase.limbs), testCase.negative);
 	}
 }

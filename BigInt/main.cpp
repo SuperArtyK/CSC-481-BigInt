@@ -17,12 +17,11 @@ int main() {
 	cout << "Scientific: " << a.toStringSci(20, true) << NLC;
 	cout << "Default:    " << a.toString() << NLC;
 	cout << "ostream<<:  " << a << NLC;
-	//cout << "a*a: " << (a*b).toStringDec() << NLC;
-	//cout << "a*=a: " << (a*=a).toStringDec() << NLC;
-	//cout << "a+b: " << (a+b).toStringDec() << NLC;
-	//cout << "b+=b: " << (b+=b).toStringDec() << NLC;
-	//cout << "a-b: " << (a-b).toStringDec() << NLC;
-	//cout << "a-=a: " << (a-=a).toStringDec() << NLC;
+	cout << "less:  " << ( a < 1234567890.0f ) << NLC;
+	cout << "equal:  " << ( a == b ) << NLC;
+	cout << "greater:  " << ( a > b ) << NLC;
+	cout << "greater (self):  " << ( a > a ) << NLC;
+
 	int repetitions = 5;
 	for (int i = 0; i < repetitions; i++) {
 		cout << "Enter the number (" << i + 1 << " out of " << repetitions << "): ";

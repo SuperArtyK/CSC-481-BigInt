@@ -2,6 +2,9 @@
 // Created by artyk on 10/31/26.
 //
 
+/// @file
+/// @brief BigInt class declaration, limb type and storage constants.
+
 #ifndef CSC_481_BIGINT_BIGINT_DECLARATION_HPP
 #define CSC_481_BIGINT_BIGINT_DECLARATION_HPP
 
@@ -21,13 +24,13 @@
 #include <string>
 #include <string_view>
 #include <utility>
+#include <compare>
 
-
-/// @brief The underlying type used to store digits in a bigint
+/// @brief Unsigned integer type used to store a decimal magnitude limb.
 /// @see BigInt
 typedef std::uint64_t limb_t;
 
-/// @brief Maximum allowed digits to store inside one limb
+/// @brief Number of decimal digits represented by a full magnitude limb.
 /// @see limb_t
 constexpr std::size_t LIMB_DIGITS = std::numeric_limits<limb_t>::digits10 - 1;
 
@@ -57,8 +60,8 @@ constexpr limb_t powersOf10[]{
 	10000000000000000000ull
 };
 
-/// @brief The base-10 mask for the maximum digits that can be stored in limb
-/// @note Usage example: value % STORAGE_MASK -> trimmed value that can fit in the limb
+/// @brief Radix of the magnitude representation (10 raised to LIMB_DIGITS).
+/// @note value % STORAGE_MASK extracts the least significant decimal limb.
 /// @see limb_t
 constexpr limb_t STORAGE_MASK = powersOf10[LIMB_DIGITS];
 
@@ -67,7 +70,7 @@ constexpr limb_t STORAGE_MASK = powersOf10[LIMB_DIGITS];
 /// @see STORAGE_MASK
 constexpr limb_t STORAGE_MAX = STORAGE_MASK - 1;
 
-/// @brief The maximum amount of limbs whose digits can be calculated precisely
+/// @brief Conservative limb-count limit used by getDigitCount() to avoid overflow.
 /// @see LIMB_DIGITS
 constexpr std::uintmax_t LIMB_DIGITCOUNT_MAX = std::numeric_limits<std::uintmax_t>::max() / LIMB_DIGITS;
 
@@ -76,33 +79,46 @@ namespace bigint_test {
 }
 
 
-/// @brief Big integer type class, copies the functionality of regular integers, but on arbitrary scale.
-/// @note Technical limit for the size of the BigInt is std::size_t*digits(limb_t)
+/// @brief Signed arbitrary-precision integer backed by decimal magnitude limbs.
+/// @details Limbs are stored least significant first in base STORAGE_MASK, with a separate sign flag.
+/// Each limb is in the range [0, STORAGE_MAX]. Normalized values have nonempty storage and no redundant
+/// most significant zero limbs; zero has one zero limb and a nonnegative sign.
+/// @note Raw storage operations may leave a non-normalized representation. Normalize before numerical operations
+/// that require it. Copying and moving preserve the stored representation.
+/// @note Magnitude is limited by available storage and container capacity, not a fixed decimal digit count.
+/// @note Numerical comparisons support either operand order for BigInt, integral, floating-point and decimal-text operands.
+/// An unordered comparison (NaN or invalid numeric text) makes equality and all relational operators false,
+/// and inequality true.
 /// @see limb_t
-/// @see limbDigits
+/// @see LIMB_DIGITS
+/// @see normalise()
 class BigInt {
 public:
-	/// @brief Default constructor for the class
+	/// @brief Constructs canonical zero.
 	BigInt();
 
-	/// @brief Copy-constructor for the class
-	/// @param bint the bigint to copy values from
+	/// @brief Copies the exact stored representation.
+	/// @param bint Source object; normalization is not required.
+	/// @note Copies the limbs and sign, including empty or non-normalized representations; storage is independent.
 	BigInt(const BigInt& bint);
 
-	/// @brief Move-constructor for the class
-	/// @param bint the bigint to move values from
+	/// @brief Moves the stored representation without normalization.
+	/// @param bint Source object.
+	/// @note The source remains valid but its remaining representation and value are unspecified.
 	BigInt(BigInt&& bint) noexcept;
 
-	/// @brief Construct the bigint from the passed integer
-	/// @tparam T Any integer type, according to std::integral
-	/// @param num The value of the passed integer
+	/// @brief Constructs a normalized BigInt from an integral value.
+	/// @tparam T Integral operand type.
+	/// @param num Value to convert exactly.
 	template <std::integral T>
 	BigInt(const T num);
 
-	/// @brief Construct the bigint from the passed floating point
-	/// @tparam T Any float type, according to std::floating_point
-	/// @param num The value of the passed float
-	/// @throw std::domain_error If the passed float is not finite
+	/// @brief Constructs a normalized BigInt from a floating-point value.
+	/// @tparam T Floating-point operand type.
+	/// @param num Value to convert by truncation toward zero.
+	/// @throws std::domain_error If num is NaN or infinity.
+	/// @throws std::runtime_error If decimal formatting fails.
+	/// @note Conversion uses the actual received floating-point value, not an idealized decimal value.
 	template <std::floating_point T>
 	BigInt(const T num);
 
@@ -115,37 +131,41 @@ public:
 	/// @see BigInt::copyFromString()
 	explicit BigInt(const std::string_view str);
 
-	/// @brief Copy-assignment for the class
-	/// @param bint the bigint to copy values from
-	/// @return Reference to the object after the assignment
+	/// @brief Copies the exact stored representation, without normalization.
+	/// @param bint Source object; normalization is not required.
+	/// @return Reference to this object.
+	/// @note Self-assignment is a no-op.
 	BigInt& operator=(const BigInt& bint);
 
-	/// @brief Move-assignment for the class
-	/// @param bint the bigint to move values from
-	/// @return Reference to the object after the assignment
+	/// @brief Moves the stored representation without normalization.
+	/// @param bint Source object.
+	/// @return Reference to this object.
+	/// @note Self-move assignment is a no-op; otherwise the source's remaining representation is unspecified.
 	BigInt& operator=(BigInt&& bint) noexcept;
 
-	/// @brief Assign the bigint to the passed integer value
-	/// @tparam T Any integer type, according to std::integral
-	/// @param num The value of the passed integer
-	/// @return Reference to the object after the assignment
+	/// @brief Replaces the value with a normalized integral value.
+	/// @tparam T Integral operand type.
+	/// @param num Value to assign exactly.
+	/// @return Reference to this object.
 	template <std::integral T>
 	BigInt& operator=(const T num);
 
-	/// @brief Assign the bigint to the passed floating point value
-	/// @tparam T Any float type, according to std::floating_point
-	/// @param num The value of the passed float
-	/// @throw std::domain_error If the passed float is not finite
-	/// @return Reference to the object after the assignment
+	/// @brief Replaces the value with the integer part of a floating-point value.
+	/// @tparam T Floating-point operand type.
+	/// @param num Value to convert by truncation toward zero.
+	/// @return Reference to this object.
+	/// @throws std::domain_error If num is NaN or infinity.
+	/// @throws std::runtime_error If decimal formatting fails.
+	/// @note Rejection of nonfinite values leaves the representation unchanged. Successful assignment normalizes it.
 	template <std::floating_point T>
 	BigInt& operator=(const T num);
 
-	/// @brief Assigns the value of the bigint to the passed string, if it's a valid number
-	/// @param str The string to copy the numbers from, after validating
-	/// @throw std::invalid_argument If the string is not a valid number
-	/// @note Invalid input preserves the previous stored representation.
-	/// @return Reference to the object after the assignment
-	/// @see BigInt::copyFromString()
+	/// @brief Replaces the value with the integer part of decimal numeric text.
+	/// @param str Text to convert.
+	/// @return Reference to this object.
+	/// @throws std::invalid_argument If nonempty text is malformed.
+	/// @note Fractional digits are truncated toward zero; empty or space/tab-only text produces canonical zero.
+	/// @note Invalid input preserves the previous representation; successful assignment normalizes it.
 	BigInt& operator=(const std::string_view str);
 
 	///@brief subtracts rhs from BigInt in place
@@ -191,16 +211,14 @@ public:
 	/// @param shrink Flag whether to shrink the underlying containers to fit (reallocate to size)
 	inline void setToZero(const bool shrink = false);
 
-	/// @brief Returns the limb count of the bigint
-	/// @return limb_t value of current total limb count
+	/// @brief Returns the number of stored limbs.
+	/// @return Stored limb count, including redundant leading zero limbs; may be zero.
 	[[nodiscard]] inline std::size_t getLimbCount() const noexcept;
 
-	/// @brief Retrieves the total current digit count of the bigint
+	/// @brief Counts the decimal digits of the magnitude, excluding the sign.
 	/// @pre The BigInt is normalized.
-	/// @attention If limbcount exceeds LIMB_DIGITCOUNT_MAX (overflows), it returns 0
-	/// @pre The BigInt is normalized.
-	/// @see BigInt::getLimbCount()
-	/// @return Calculated total digit count as limb_t
+	/// @return Digit count (one for zero), or zero if the limb count exceeds LIMB_DIGITCOUNT_MAX.
+	/// @see LIMB_DIGITCOUNT_MAX
 	[[nodiscard]] inline std::uintmax_t getDigitCount() const noexcept;
 
 	/// @brief Retrieves the limb value at the given index, 0-based
@@ -221,16 +239,14 @@ public:
 	/// @return limb_t value of the first limb
 	[[nodiscard]] inline limb_t getFirstLimb() const noexcept;
 
-	/// @brief Returns true if bigint is negative, false otherwise
-	/// @return bool value of the negativity status
+	/// @brief Inspects the stored sign flag, independently of normalization.
+	/// @return True if the sign flag is negative, including non-normalized negative zero.
 	[[nodiscard]] inline bool isNegative() const noexcept;
 
-	/// @brief Checks whether the bigint has magnitude of 0
+	/// @brief Checks whether a normalized BigInt represents zero.
 	/// @pre The BigInt is normalized.
-	/// @note It's evaluated to 0 only if it contains only 1 limb, and that limb is equal to 0
-	/// @see BigInt::getLimbCount()
-	/// @see BigInt::getFirstLimb()
-	/// @return True if magnitude is 0, false otherwise
+	/// @return True if exactly one zero limb is stored; false otherwise.
+	/// @note The underlying check does not inspect the sign flag.
 	[[nodiscard]] inline bool isZero() const noexcept;
 
 
@@ -264,9 +280,9 @@ public:
 	/// @see BigInt::toStringSci()
 	[[nodiscard]] std::string toString() const;
 
-	/// @brief Sets the negative flag of the bigint to the passed parameter
-	/// @param neg The negativity status value
-	/// @see BigInt::isNegative()
+	/// @brief Sets the stored sign flag without changing the magnitude.
+	/// @param neg New negative-sign flag.
+	/// @note Does not normalize the representation and may produce non-normalized negative zero.
 	inline void setNegative(const bool neg);
 
 	/// @brief Sets a magnitude limb and normalizes the result.
@@ -276,7 +292,7 @@ public:
 	/// @note An out-of-range zero write is a successful no-op, without resizing or normalization.
 	/// @note Successful writes preserve the sign unless the resulting magnitude is zero.
 	/// @warning Storage allocation and capacity failures may throw exceptions.
-	/// @throws std::length_error If index equals **std::numeric_limits<std::size_t>::max()**
+	/// @throws std::length_error If a valid write requires an unrepresentable storage size.
 	/// @see BigInt::setLimbRaw()
 	/// @see BigInt::normalise()
 	bool setLimb(const std::size_t index, const limb_t value);
@@ -288,31 +304,30 @@ public:
 	/// @note Out-of-range writes extend storage with zero-filled limbs, even when value is zero.
 	/// @attention The resulting representation may require normalization before numerical operations.
 	/// @warning Storage allocation and capacity failures may throw exceptions.
-	/// @throws std::length_error If index equals **std::numeric_limits<std::size_t>::max()**
+	/// @throws std::length_error If a valid write requires an unrepresentable storage size.
+	/// @note The stored sign is preserved, even when the resulting magnitude is zero.
 	/// @see BigInt::setLimb()
 	/// @see BigInt::normalise()
 	bool setLimbRaw(const std::size_t index, const limb_t value);
 
-	/// @brief Removes the most significant 0-limbs of the number, and removes negativity if number evaluates to 0
-	/// @note Helps to remove confusion from algorithms that expect the most significant limb to be non-zero. 
-	/// @note Remember to run this after each non-normalising operation that reduces the bigint size.
-	/// @see BigInt::isZero()
+	/// @brief Restores a canonical magnitude and sign representation.
+	/// @note Removes redundant most significant zero limbs, replaces empty storage with zero,
+	/// and clears the negative sign for zero.
 	void normalise();
 
-	/// @brief Checks whether bigint is normalised
-	/// @note By normalised it means: at least 1 limb, without leading 0's; and if it is zero, then it is not negative
-	/// @warning Most functions assume that the bigint is normalised!
-	/// @returns True if bigint is normalised, false otherwise
-	/// @see BigInt::isZero()
-	[[nodiscard]] bool isNormalised() const noexcept;
-	
+	/// @brief Checks whether the stored representation is normalized.
+	/// @return True for a nonempty representation without redundant most significant zero limbs,
+	/// with a nonnegative sign if the magnitude is zero.
+	/// @note Empty storage is not normalized. Does not modify the object.
+	[[nodiscard]] inline bool isNormalised() const noexcept;
+
 	/// @brief Converts the BigInt to its Boolean value.
 	/// @pre The BigInt is normalised.
 	/// @return False if the value is zero; true otherwise.
 	/// @note Conversion is explicit and does not modify the BigInt.
 	/// @see BigInt::isZero()
 	[[nodiscard]] explicit operator bool() const noexcept;
-	
+
 	/// @brief Reverses the sign of the BigInt in place.
 	/// @pre The BigInt is normalised.
 	/// @return Reference to the modified BigInt.
@@ -335,10 +350,81 @@ public:
 	/// @see BigInt::negate()
 	[[nodiscard]] BigInt operator-() const;
 
+	/// @brief Tests numerical equality with another BigInt.
+	/// @param b BigInt to compare against.
+	/// @pre Both operands are normalized.
+	/// @return True if both values are equal.
+	/// @note Compares the stored sign and limb sequence directly, without checking normalization.
+	[[nodiscard]] bool operator==(const BigInt& b) const;
+	/// @brief Compares the numerical value with another BigInt.
+	/// @param b BigInt to compare against.
+	/// @pre Both operands are normalized.
+	/// @return Strong ordering of this value relative to b.
+	/// @throws std::logic_error If either operand is not normalized, except for self-comparison.
+	[[nodiscard]] std::strong_ordering operator<=>(const BigInt& b) const;
+
+	/// @brief Compares the numerical value with an integral operand.
+	/// @tparam T Integral operand type.
+	/// @param num Value to compare against.
+	/// @pre The BigInt is normalized.
+	/// @return Exact strong ordering, without narrowing the BigInt.
+	/// @throws std::logic_error If the BigInt is not normalized.
+	template <std::integral T> 
+	[[nodiscard]] std::strong_ordering operator<=>(const T num) const;
+
+	/// @brief Tests exact numerical equality with an integral operand.
+	/// @tparam T Integral operand type.
+	/// @param num Value to compare against.
+	/// @pre The BigInt is normalized.
+	/// @return True if the values are equal.
+	/// @throws std::logic_error If the BigInt is not normalized.
+	template <std::integral T>
+	[[nodiscard]] inline bool operator==(const T num) const;
+
+	/// @brief Compares the numerical value with decimal numeric text.
+	/// @param str Decimal text to validate and compare against.
+	/// @pre The BigInt is normalized.
+	/// @return Partial ordering; unordered for malformed, empty or space/tab-only text.
+	/// @note Nonzero fractional digits participate in the comparison; no truncation is performed.
+	/// @throws std::logic_error If the BigInt is not normalized.
+	/// @see bigint::strIsNum()
+	[[nodiscard]] std::partial_ordering operator<=>(const std::string_view str) const;
+
+	/// @brief Tests exact numerical equality with decimal numeric text.
+	/// @param str Decimal text to validate and compare against.
+	/// @pre The BigInt is normalized.
+	/// @return True only for valid text representing the same integer value.
+	/// @note Malformed or empty text and nonzero fractional magnitudes compare unequal.
+	/// @throws std::logic_error If the BigInt is not normalized.
+	[[nodiscard]] bool operator==(const std::string_view str) const;
+	
+	/// @brief Compares the numerical value with a floating-point operand.
+	/// @tparam T Floating-point operand type.
+	/// @param num Value to compare against.
+	/// @pre The BigInt is normalized.
+	/// @return Partial ordering; unordered for NaN.
+	/// @note Negative infinity is less than every BigInt; positive infinity is greater.
+	/// @note Nonzero fractional magnitudes participate in ordering, and signed zeros compare equivalently.
+	/// @throws std::logic_error If the BigInt is not normalized.
+	/// @throws std::runtime_error If decimal formatting fails.
+	template <std::floating_point T>
+	[[nodiscard]] std::partial_ordering operator<=>(const T num) const;
+	
+	/// @brief Tests exact numerical equality with a floating-point operand.
+	/// @tparam T Floating-point operand type.
+	/// @param num Value to compare against.
+	/// @pre The BigInt is normalized.
+	/// @return True only if num is finite, integer-valued and numerically equal to this BigInt.
+	/// @note Both signed zeros compare equal to canonical BigInt zero.
+	/// @throws std::logic_error If the BigInt is not normalized.
+	/// @throws std::runtime_error If decimal formatting fails.
+	template <std::floating_point T>
+	[[nodiscard]] bool operator==(const T num) const;
+	
 private:
-	/// @brief Set the bigint to the passed integer value
-	/// @tparam T Any integer type, according to std::integral
-	/// @param num The value of the passed integer
+	/// @brief Replaces the value with a normalized integral value.
+	/// @tparam T Integral operand type.
+	/// @param num Value to convert exactly.
 	template <std::integral T>
 	void copyFromInt(const T num);
 
@@ -346,38 +432,67 @@ private:
 	/// @tparam T Floating-point type supported by std::floating_point.
 	/// @param num Floating-point value to convert.
 	/// @throws std::domain_error If the value is NaN or infinity.
+	/// @throws std::runtime_error If decimal formatting fails.
 	/// @note Truncates toward zero, preserving the exact integer part of the received floating-point value.
 	/// @note Successful conversion produces a normalized representation.
 	template <std::floating_point T>
 	void copyFromFloat(const T num);
 
-	/// @brief Sets the value of the bigint to the passed string, if it's a valid number
-	/// @param str The string to copy the numbers from, after validating
-	/// @throw std::invalid_argument If the string is not a valid number
-	/// @see strIsNum()
+	/// @brief Validates decimal text and replaces the value with its integer part.
+	/// @param str Text to convert.
+	/// @throws std::invalid_argument If nonempty text is malformed.
+	/// @note Empty or space/tab-only text produces canonical zero; invalid input does not modify the object.
+	/// @see bigint::strIsNum()
 	void copyFromString(const std::string_view str);
 
 	/// @brief Replaces the value using prevalidated decimal components.
 	/// @param result Validated numeric components or an Empty validation result.
-	/// @pre The validation status is Valid or Empty.
+	/// @pre The validation status is Valid or Empty. Valid results must contain a canonical nonempty integer digit view.
 	/// @note The fractional part is discarded, and the result is normalized.
 	/// @note Empty input or a zero integer portion produces canonical zero.
-	void copyFromValidString(const StrValidation& result);
+	void copyFromValidString(const bigint::StrValidation& result);
 
-	/// @brief Completely clear the underlying bigint: clear containers and remove negativity
-	/// @param shrink Flag whether to shrink the underlying containers to fit (reallocate to size)
+	/// @brief Clears all stored limbs and resets the sign flag.
+	/// @param shrink If true, requests release of unused storage.
+	/// @note Leaves an empty, non-normalized representation on successful completion.
 	inline void clear(const bool shrink = false);
 
-	/// Storage for the limbs
+	/// @brief Converts a validated decimal digit group into a magnitude limb.
+	/// @param str Decimal digits, possibly with leading zeros.
+	/// @pre str contains between one and LIMB_DIGITS decimal digits.
+	/// @return Exact limb value.
+	/// @note Does not validate digits or check overflow.
+	[[nodiscard]] static constexpr limb_t parseDecimalLimb(const std::string_view str) noexcept;
+	
+	/// @brief Converts a compile-time fixed-width decimal digit group into an integer.
+	/// @tparam K Number of digits; must be between one and LIMB_DIGITS.
+	/// @param ptr Pointer to at least K valid decimal digits.
+	/// @return Exact unsigned magnitude of the K digits.
+	/// @note No syntax or bounds checks are performed.
+	template <unsigned K>
+	[[nodiscard]] static constexpr limb_t parseFixedDecimalDigits(const char* ptr) noexcept;
+
+	/// @brief Compares this value with prepared decimal numeric components.
+	/// @param intPart Canonical integer magnitude digits, without sign or decimal point.
+	/// @param negative Numerical sign of the complete operand.
+	/// @param hasFraction True if the fractional magnitude is nonzero.
+	/// @pre This BigInt is normalized; intPart is nonempty, validated and has no redundant leading zeros.
+	/// @pre A zero operand (intPart == "0" and no fraction) must be nonnegative.
+	/// @return Exact strong ordering of this value relative to the prepared decimal operand.
+	/// @note Does not validate the supplied components or construct a temporary BigInt.
+	[[nodiscard]] std::strong_ordering compareDecimalString(std::string_view intPart, bool negative, bool hasFraction) const noexcept;
+	
+	/// Magnitude limbs stored least significant first.
 	/// @see limb_t
 	std::deque<limb_t> m_lstDigits;
 
-	/// Flag to indicate whether the bigint is negative
+	/// Stored negative-sign flag, independent of magnitude.
 	bool m_bNegative;
 
 	//friendzone :3
+	/// @brief Grants test-only inspection of the underlying representation.
 	friend bigint_test::Inspector;
-	
+
 	/// @brief Writes the BigInt using its default display representation.
 	/// @param os Output stream to write to.
 	/// @param value BigInt value to display.
@@ -387,7 +502,7 @@ private:
 	/// @throws std::logic_error If the BigInt is not normalised.
 	/// @see BigInt::toString()
 	friend inline std::ostream& operator<<(std::ostream& os, const BigInt& value);
-	
+
 	/// @brief Extracts a decimal numeric value from an input stream.
 	/// @param is Input stream to read from.
 	/// @param value BigInt to receive the extracted value.
@@ -397,9 +512,11 @@ private:
 	/// @note Missing or invalid tokens set failbit without modifying the BigInt.
 	/// @note Successful extraction produces a normalised BigInt.
 	/// @throws std::ios_base::failure If stream failure exceptions are enabled.
-	/// @see BigInt::BigInt(const std::string_view)
+	/// @see BigInt::copyFromString()
 	friend inline std::istream& operator>>(std::istream& is, BigInt& value);
 };
+
+
 
 
 #endif //CSC_481_BIGINT_BIGINT_DECLARATION_HPP

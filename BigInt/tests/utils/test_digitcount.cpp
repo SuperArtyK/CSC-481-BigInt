@@ -33,39 +33,39 @@ constexpr std::size_t referenceDigitCount(T value) {
 // -------------------------------------------------------
 
 TEST(DigitCountTest, KnownValues) {
-	EXPECT_EQ(digitCount(0), 1u);
-	EXPECT_EQ(digitCount(1), 1u);
-	EXPECT_EQ(digitCount(9), 1u);
-	EXPECT_EQ(digitCount(10), 2u);
-	EXPECT_EQ(digitCount(99), 2u);
-	EXPECT_EQ(digitCount(100), 3u);
-	EXPECT_EQ(digitCount(1000), 4u);
+	EXPECT_EQ(bigint::digitCount(0), 1u);
+	EXPECT_EQ(bigint::digitCount(1), 1u);
+	EXPECT_EQ(bigint::digitCount(9), 1u);
+	EXPECT_EQ(bigint::digitCount(10), 2u);
+	EXPECT_EQ(bigint::digitCount(99), 2u);
+	EXPECT_EQ(bigint::digitCount(100), 3u);
+	EXPECT_EQ(bigint::digitCount(1000), 4u);
 
-	EXPECT_EQ(digitCount(-1), 1u);
-	EXPECT_EQ(digitCount(-9), 1u);
-	EXPECT_EQ(digitCount(-10), 2u);
-	EXPECT_EQ(digitCount(-99), 2u);
-	EXPECT_EQ(digitCount(-100), 3u);
+	EXPECT_EQ(bigint::digitCount(-1), 1u);
+	EXPECT_EQ(bigint::digitCount(-9), 1u);
+	EXPECT_EQ(bigint::digitCount(-10), 2u);
+	EXPECT_EQ(bigint::digitCount(-99), 2u);
+	EXPECT_EQ(bigint::digitCount(-100), 3u);
 
-	EXPECT_EQ(digitCount(false), 1u);
-	EXPECT_EQ(digitCount(true), 1u);
+	EXPECT_EQ(bigint::digitCount(false), 1u);
+	EXPECT_EQ(bigint::digitCount(true), 1u);
 }
 
 // -------------------------------------------------------
 // Compile-time verification
 // -------------------------------------------------------
 
-static_assert(digitCount(0) == 1);
-static_assert(digitCount(999) == 3);
-static_assert(digitCount(-1000) == 4);
+static_assert(bigint::digitCount(0) == 1);
+static_assert(bigint::digitCount(999) == 3);
+static_assert(bigint::digitCount(-1000) == 4);
 
 static_assert(
-	digitCount(std::numeric_limits<std::int64_t>::lowest())
+	bigint::digitCount(std::numeric_limits<std::int64_t>::lowest())
 	== 19
 );
 
 static_assert(
-	digitCount(std::numeric_limits<std::uint64_t>::max())
+	bigint::digitCount(std::numeric_limits<std::uint64_t>::max())
 	== 20
 );
 
@@ -93,16 +93,16 @@ TYPED_TEST(DigitCountTypedTest, TypeLimits) {
 	using Limits = std::numeric_limits<T>;
 
 	EXPECT_EQ(
-		digitCount(Limits::lowest()),
+		bigint::digitCount(Limits::lowest()),
 		referenceDigitCount(Limits::lowest())
 	);
 
 	EXPECT_EQ(
-		digitCount(Limits::max()),
+		bigint::digitCount(Limits::max()),
 		referenceDigitCount(Limits::max())
 	);
 
-	EXPECT_EQ(digitCount(T{0}), 1u);
+	EXPECT_EQ(bigint::digitCount(T{0}), 1u);
 }
 
 // Test every representable power-of-ten boundary,
@@ -112,7 +112,7 @@ TYPED_TEST(DigitCountTypedTest, DecimalBoundaries) {
 	using Limits = std::numeric_limits<T>;
 
 	const auto check = [](T value) {
-		EXPECT_EQ(digitCount(value), referenceDigitCount(value))
+		EXPECT_EQ(bigint::digitCount(value), referenceDigitCount(value))
             << "Input: " << ::testing::PrintToString(value);
 	};
 
@@ -161,7 +161,7 @@ TYPED_TEST(DigitCountTypedTest, RandomSamples) {
 	for (int i = 0; i < sampleCount; ++i) {
 		const T value = static_cast<T>(rng());
 
-		ASSERT_EQ(digitCount(value), referenceDigitCount(value))
+		ASSERT_EQ(bigint::digitCount(value), referenceDigitCount(value))
 		<< "Sample: " << i
 		<< ", input: " << ::testing::PrintToString(value);
 	}
