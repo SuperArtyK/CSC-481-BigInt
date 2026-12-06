@@ -2,6 +2,8 @@
 #include <utility>
 #include <stdexcept>
 #include <algorithm>
+#include <stdexcept>
+
 
 //-----------------------------Addition----------------------------------
 BigInt &BigInt::operator+=(const BigInt &rhs) {
@@ -67,7 +69,7 @@ BigInt &BigInt::operator+=(const BigInt &rhs) {
 
                 //largerLimb needs SmallerLimb to spot him
                 if (largerLimb < smallerLimb + borrowOver) {
-                    result.m_lstDigits.push_back(largerLimb - borrowOver);
+                    result.m_lstDigits.push_back(largerLimb + chunkBase - smallerLimb - borrowOver);
                     borrowOver = 1;
                 } else {
                     result.m_lstDigits.push_back(largerLimb - smallerLimb - borrowOver);
@@ -80,6 +82,19 @@ BigInt &BigInt::operator+=(const BigInt &rhs) {
         return result;
     }
 
+//-----------------------Subtraction----------------------------------
+
+//operator+, do this guy's job please
+
+BigInt &BigInt::operator-=(const BigInt &rhs) {
+    BigInt sub = *this - (rhs);
+    *this = std::move(sub);
+    return *this;
+}
+
+BigInt BigInt::operator-(const BigInt& rhs) const {
+    return *this + (-rhs);
+}
 
 //--------------------------Multiplication-------------------------------
 BigInt &BigInt::operator*=(const BigInt &rhs) {
@@ -148,17 +163,121 @@ BigInt BigInt::operator*(const BigInt &rhs) const {
     result.normalise();
     return result;
 }
+//------------------------Division------------------------------------
 
-//-----------------------Subtraction----------------------------------
 
-//operator+, do this guy's job please
+BigInt BigInt::operator/(const BigInt& rhs) const {
+    if (rhs.isZero()) {
+        throw std::domain_error("Cannot divide by zero");
+    }
 
-BigInt &BigInt::operator-=(const BigInt &rhs) {
-    BigInt sub = *this - (rhs);
-    *this = std::move(sub);
-    return *this;
+    BigInt dividend = *this;
+    BigInt divisor = rhs;
+    dividend.setNegative(false);
+    divisor.setNegative(false);
+
+    const auto compareMag = [](const BigInt& left, const BigInt& right) {
+        if (left.getLimbCount() < right.getLimbCount()) {
+            return -1;
+        }
+        if (left.getLimbCount() > right.getLimbCount()) {
+            return 1;
+        }
+
+        for (std::size_t i = left.getLimbCount(); i > 0; --i) {
+            if (left.getLimb(i - 1) < right.getLimb(i - 1)) {
+                return -1;
+            }
+            if (left.getLimb(i - 1) > right.getLimb(i - 1)) {
+                return 1;
+            }
+        }
+
+        return 0;
+    };
+
+    const auto subtractMag = [](BigInt& larger, const BigInt& smaller) {
+        limb_t borrow = 0;
+
+        for (std::size_t i = 0; i < larger.getLimbCount(); ++i) {
+            const limb_t largeLimb = larger.getLimb(i);
+            const limb_t smallLimb = smaller.getLimb(i);
+            const limb_t minus = smallLimb + borrow;
+
+            if (largeLimb < minus) {
+                larger.m_lstDigits[i] =
+                    largeLimb + STORAGE_MASK - minus;
+                borrow = 1;
+            } else {
+                larger.m_lstDigits[i] = largeLimb - minus;
+                borrow = 0;
+            }
+        }
+
+        if (borrow != 0) {
+            throw std::logic_error("Magnitude subtraction underflow");
+        }
+
+        larger.normalise();
+    };
+
+    BigInt result;
+    result.m_lstDigits.assign(dividend.getLimbCount(), 0);
+
+    BigInt remainder;
+    const BigInt chunkBase(STORAGE_MASK);
+
+    for (std::size_t i = dividend.getLimbCount(); i > 0; --i) {
+        remainder =
+            remainder * chunkBase + BigInt(dividend.getLimb(i - 1));
+
+        limb_t lowerBound = 0;
+        limb_t higherBound = STORAGE_MAX;
+
+        while (lowerBound < higherBound) {
+            const limb_t middle = lowerBound + (higherBound - lowerBound) / 2 + 1;
+            const BigInt trialProduct = divisor * BigInt(middle);
+
+            if (compareMag(trialProduct, remainder) <= 0) {
+                lowerBound = middle;
+            } else {
+                higherBound = middle - 1;
+            }
+        }
+
+        result.m_lstDigits[i - 1] = lowerBound;
+
+        if (lowerBound != 0) {
+            const BigInt product = divisor * BigInt(lowerBound);
+            subtractMag(remainder, product);
+        }
+    }
+
+    result.m_bNegative = (m_bNegative != rhs.m_bNegative);
+    result.normalise();
+    return result;
 }
 
-BigInt BigInt::operator-(const BigInt& rhs) const {
-    return *this + (-rhs);
+BigInt& BigInt::operator/=(const BigInt& rhs) {
+    BigInt quotient = *this / rhs;
+    *this = std::move(quotient);
+    return *this;
+}
+//---------------------------MOD--------------------------------------
+
+BigInt BigInt::operator%(const BigInt& rhs) const {
+    if (rhs.isZero()) {
+        throw std::domain_error("Cannot divide by zero");
+    }
+
+    const BigInt quotient = *this / rhs;
+    BigInt remainder = *this - (quotient * rhs);
+    remainder.normalise();
+    return remainder;
+}
+
+BigInt& BigInt::operator%=(const BigInt& rhs) {
+    BigInt remainder = *this % rhs;
+    *this = std::move(remainder);
+    return *this;
 }
