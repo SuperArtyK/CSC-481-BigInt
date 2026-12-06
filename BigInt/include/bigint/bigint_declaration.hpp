@@ -178,6 +178,15 @@ public:
 	///@return the product in a new BigInt variable; neither left or right variable are modified
 	BigInt operator*(const BigInt& rhs) const;
 
+	BigInt& operator/=(const BigInt& rhs);
+
+	BigInt operator/(const BigInt& rhs) const;
+
+	BigInt& operator%=(const BigInt& rhs);
+
+	BigInt operator%(const BigInt& rhs) const;
+
+
 	/// @brief Set the underlying bigint to 0
 	/// @param shrink Flag whether to shrink the underlying containers to fit (reallocate to size)
 	inline void setToZero(const bool shrink = false);
