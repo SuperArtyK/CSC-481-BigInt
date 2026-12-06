@@ -1,18 +1,26 @@
 #include <iostream>
 #include "bigint/bigint.hpp"
 
+
 #include <cinttypes>
 #include <cstdint>
 #include <cstdlib>
 #include <float.h>
+#include <exception>
+#include <iostream>
+#include <map>
+#include <regex>
+#include <string>
+#include <string_view>
+
 
 using std::cout;
 using std::endl;
 using std::cin;
 
 int main() {
-	BigInt a("573489573434579539348955466763565757856678675674565675675477567567734959346534734957349534589348957");
-	BigInt b("874458734632648723643286748326487326478326478236487324623674326487236432784327846328746238746328764");
+	BigInt a("100");
+	BigInt b("3");
 	cout << "Decimal:    " << a.toStringDec() << NLC;
 	cout << "Scientific: " << a.toStringSci(20, true) << NLC;
 	cout << "Default:    " << a.toString() << NLC;
@@ -22,20 +30,66 @@ int main() {
 	cout << "greater:  " << ( a > b ) << NLC;
 	cout << "greater (self):  " << ( a > a ) << NLC;
 
-	int repetitions = 5;
-	for (int i = 0; i < repetitions; i++) {
-		cout << "Enter the number (" << i + 1 << " out of " << repetitions << "): ";
-		cin >> a;
-		if (cin.fail()) {
-			cout << "Wrong input, bigint could not be parsed" << NLC;
-			std::cin.clear();
-			std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-		}
-		else {
-			cout << "Inputted bigint: " << a << NLC;
+	while (true){
+		const BigInt ValueA = a;
+		const BigInt ValueB = b;
+
+		int choice;
+
+		//7 is buggy due to rapid long division triggering debug repeatedly
+		cout << "Choose an operation:\n"
+			 << "1. a + b\n"
+			 << "2. a += a\n"
+			 << "3. a - b\n"
+			 << "4. a -= a\n"
+			 << "5. a * b\n"
+			 << "6. a *= a\n"
+			 << "7. a / b\n"
+			 << "8. a /= a\n"
+			 << "Enter choice (1-8): ";
+
+		cin >> choice;
+
+		try {
+			switch (choice) {
+				case 1:
+					cout << "a+b: " << (ValueA + ValueB) << NLC;
+					break;
+				case 2: {
+					BigInt temp = ValueA;
+					cout << "a+=a (self): " << (temp += temp) << NLC;
+					break;
+				}
+				case 3:
+					cout << "a-b: " << (ValueA - ValueB) << NLC;
+					break;
+				case 4: {
+					BigInt temp = ValueA;
+					cout << "a-=a (self): " << (temp -= temp) << NLC;
+					break;
+				}
+				case 5:
+					cout << "a*b: " << (ValueA * ValueB) << NLC;
+					break;
+				case 6: {
+					BigInt temp = ValueA;
+					cout << "a*=a (self): " << (temp *= temp) << NLC;
+					break;
+				}
+				case 7:
+					cout << "a/b: " << (ValueA / ValueB) << NLC;
+					break;
+				case 8: {
+					BigInt temp = ValueA;
+					cout << "a/=a (self): " << (temp /= temp) << NLC;
+					break;
+				}
+				default:
+					cout << "Invalid choice." << NLC;
+					break;
+			}
+		} catch (const std::domain_error& error) {
+			cout << error.what() << NLC;
 		}
 	}
-
-
-	return 0;
 }
