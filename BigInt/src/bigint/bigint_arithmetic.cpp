@@ -109,10 +109,15 @@ BigInt &BigInt::operator*=(const BigInt &rhs) {
 
 BigInt BigInt::operator*(const BigInt &rhs) const {
     BigInt result;
-    const std::size_t leftChunkCount = 2 * getLimbCount();
-    const std::size_t rightChunkCount = 2 * rhs.getLimbCount();
-    const std::size_t resultChunksCounter = leftChunkCount + rightChunkCount;
-    //Storage for result chunks
+    const std::size_t leftLimbCount = getLimbCount();
+    const std::size_t rightLimbCount = rhs.getLimbCount();
+    // The chunk buffer uses the same container type as the limb storage.
+    const std::size_t maxCombinedLimbCount = result.m_lstDigits.max_size() / 2;
+    if (leftLimbCount > maxCombinedLimbCount || rightLimbCount > maxCombinedLimbCount - leftLimbCount) {
+        throw std::length_error("Product exceeds result chunk storage");
+    }
+
+    const std::size_t resultChunksCounter = 2 * (leftLimbCount + rightLimbCount);
     std::deque<limb_t> resultChunks(resultChunksCounter, 0);
     static_assert(LIMB_DIGITS % 2 == 0,
                   "Multiplication requires an even number of decimal digits per limb");
