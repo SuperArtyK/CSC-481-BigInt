@@ -14,7 +14,6 @@ bool showVar(const std::string& equation, std::string& varName);
 class Calculator {
 private:
     int ans, value, left, right;
-    bool hasAnswer;
     std::string varString;
     std::map<std::string, int> customVars;
 
@@ -22,6 +21,7 @@ private:
 public:
     Calculator();
     int operationHandle(const std::string& num1, char op, const std::string& num2);
+    int evaluate(const std::string& expression);
     int getVariable(const std::string& name) const;
 };
 
