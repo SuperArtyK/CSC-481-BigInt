@@ -1,0 +1,44 @@
+/// @file
+/// @brief Native-width arithmetic primitives for BigInt magnitude limbs.
+
+#ifndef CSC_481_BIGINT_LIMB_ARITHMETIC_HPP
+#define CSC_481_BIGINT_LIMB_ARITHMETIC_HPP
+
+#include "bigint_declaration.hpp"
+#include <limits>
+
+namespace bigint {
+	/// @brief Exact unsigned product represented as two base-STORAGE_MASK limbs.
+	struct LimbProduct {
+		limb_t low; ///< Least significant magnitude limb.
+		limb_t high; ///< Most significant magnitude limb.
+	};
+
+	/// @brief Multiplies two magnitude limbs without a wider native integer type.
+	/// @param lhs Left magnitude limb.
+	/// @param rhs Right magnitude limb.
+	/// @pre Both operands are in [0, STORAGE_MAX].
+	/// @return Two magnitude limbs, satisfying product = high * STORAGE_MASK + low mathematically.
+	/// @note Both result limbs are in [0, STORAGE_MAX]. No allocation or input validation is performed.
+	[[nodiscard]] constexpr LimbProduct multiplyLimbs(const limb_t lhs, const limb_t rhs) noexcept {
+		static_assert(LIMB_DIGITS % 2 == 0,
+		              "Multiplication requires an even number of decimal digits per limb");
+		constexpr limb_t halfBase = powersOf10[LIMB_DIGITS / 2];
+		static_assert(halfBase * halfBase == STORAGE_MASK);
+		static_assert(STORAGE_MAX <= std::numeric_limits<limb_t>::max() / 2,
+		              "Half-limb products must fit in limb_t");
+
+		const limb_t aLow = lhs % halfBase;
+		const limb_t aHigh = lhs / halfBase;
+		const limb_t bLow = rhs % halfBase;
+		const limb_t bHigh = rhs / halfBase;
+		const limb_t bottom = aLow * bLow;
+		const limb_t middle = aLow * bHigh + aHigh * bLow + bottom / halfBase;
+		return {
+			(middle % halfBase) * halfBase + bottom % halfBase,
+			aHigh * bHigh + middle / halfBase
+		};
+	}
+}
+
+#endif // CSC_481_BIGINT_LIMB_ARITHMETIC_HPP

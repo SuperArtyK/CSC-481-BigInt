@@ -2,10 +2,12 @@
 /// @brief BigInt binary arithmetic and compound arithmetic assignment.
 
 #include "bigint/bigint.hpp"
+#include "bigint/limb_arithmetic.hpp"
 #include <utility>
 #include <stdexcept>
 #include <algorithm>
 #include <limits>
+#include <vector>
 
 // Addition, borrow handling and half-limb multiplication must fit in limb_t.
 static_assert(STORAGE_MAX <= ( std::numeric_limits<limb_t>::max() - 1 ) / 2,
@@ -114,6 +116,9 @@ BigInt BigInt::operator-(const BigInt& rhs) const {
 }
 
 //--------------------------Multiplication-------------------------------
+static_assert(STORAGE_MAX <= std::numeric_limits<limb_t>::max() / 3,
+              "Multiplication requires room for three limbs");
+
 BigInt& BigInt::operator*=(const BigInt& rhs) {
 	if (isZero()) {
 		return *this;
@@ -154,67 +159,34 @@ BigInt BigInt::operator*(const BigInt& rhs) const {
 	}
 
 	BigInt result;
-	// The chunk buffer uses the same container type as the limb storage.
-	const std::size_t maxCombinedLimbCount = result.m_lstDigits.max_size() / 2;
+	std::vector<limb_t> product;
+	const std::size_t maxCombinedLimbCount =
+		std::min(product.max_size(), result.m_lstDigits.max_size());
 	if (leftLimbCount > maxCombinedLimbCount || rightLimbCount > maxCombinedLimbCount - leftLimbCount) {
-		throw std::length_error("Product exceeds result chunk storage");
+		throw std::length_error("Product exceeds result limb storage");
 	}
+	product.resize(leftLimbCount + rightLimbCount, 0);
 
-	const std::size_t resultChunksCounter = 2 * ( leftLimbCount + rightLimbCount );
-	std::deque<limb_t> resultChunks(resultChunksCounter, 0);
-	static_assert(LIMB_DIGITS % 2 == 0,
-	              "Multiplication requires an even number of decimal digits per limb");
-	constexpr limb_t chunkBase = powersOf10[LIMB_DIGITS / 2];
-	const auto addAt = [&resultChunks](std::size_t index, limb_t value) {
-		//safety check
-		while (value != 0) {
-			if (index >= resultChunks.size()) {
-				throw std::length_error("Product exceeds result chunk storage");
-			}
-
-			const limb_t total = resultChunks[index] + value;
-			resultChunks[index] = total % chunkBase;
-			value = total / chunkBase;
-			++index;
+	// Accumulate a full radix-B row at a time, retaining a single carry.
+	for (std::size_t i = 0; i < leftLimbCount; ++i) {
+		const limb_t left = m_lstDigits[i];
+		limb_t carry = 0;
+		for (std::size_t j = 0; j < rightLimbCount; ++j) {
+			const bigint::LimbProduct partial = bigint::multiplyLimbs(left, rhs.m_lstDigits[j]);
+			const limb_t sum = partial.low + product[i + j] + carry;
+			product[i + j] = sum % STORAGE_MASK;
+			carry = partial.high + sum / STORAGE_MASK;
 		}
-	};
-
-	for (std::size_t i = 0; i < getLimbCount(); i++) {
-		const limb_t leftLimb = getLimb(i);
-		//call me moses the way i split these BigInts
-		const limb_t a_low = leftLimb % chunkBase;
-		const limb_t a_high = leftLimb / chunkBase;
-		for (std::size_t j = 0; j < rhs.getLimbCount(); j++) {
-			const limb_t rightLimb = rhs.getLimb(j);
-			const limb_t b_low = rightLimb % chunkBase;
-			const limb_t b_high = rightLimb / chunkBase;
-
-			const limb_t front = a_low * b_low;
-			const limb_t middle = ( a_low * b_high ) + ( a_high * b_low );
-			const limb_t end = a_high * b_high;
-
-			const std::size_t baseOffset = 2 * ( i + j );
-			const std::size_t frontIndex = baseOffset;
-			const std::size_t middleIndex = baseOffset + 1;
-			const std::size_t endIndex = baseOffset + 2;
-
-			addAt(frontIndex, front);
-			addAt(middleIndex, middle);
-			addAt(endIndex, end);
-		}
+		// Earlier rows never reach this position.
+		product[i + rightLimbCount] = carry;
 	}
 
-	result.m_lstDigits.clear();
-
-	for (std::size_t i = 0; i < resultChunks.size(); i += 2) {
-		const limb_t low = resultChunks[i];
-		const limb_t high = ( i + 1 < resultChunks.size() ) ? resultChunks[i + 1] : 0;
-		result.m_lstDigits.push_back(low + high * chunkBase);
+	// Nonzero normalized operands require either n+m or n+m-1 limbs.
+	if (product.back() == 0) {
+		product.pop_back();
 	}
-
-	//negative flag check
+	result.m_lstDigits.assign(product.begin(), product.end());
 	result.m_bNegative = negative;
-	result.normalise();
 	return result;
 }
 
