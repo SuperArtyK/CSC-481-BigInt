@@ -475,3 +475,13 @@ BigInt& BigInt::operator>>=(const BigInt& count) {
 
 	return *this;
 }
+
+// nice and easy here
+BigInt BigInt::operator>>(const BigInt& count) const {
+	BigInt::validateShiftCount(count);
+
+	BigInt result = *this;
+	result >>= count;
+
+	return result;
+}
