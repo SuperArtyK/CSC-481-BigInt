@@ -367,13 +367,13 @@ bool BigInt::shiftMagnitudeRight(const unsigned int bits) {
 	limb_t carry = 0;
 
 	for (auto it = m_lstDigits.rbegin();
-		 it != m_lstDigits.rend(); ++it) {
+	     it != m_lstDigits.rend(); ++it) {
 		const auto result =
 			bigint::shiftLimbRight(*it, bits, carry);
 
 		*it = result.limb;
 		carry = result.carry;
-		 }
+	}
 
 	this->normalise();
 

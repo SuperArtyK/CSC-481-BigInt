@@ -201,7 +201,7 @@ public:
 	/// @return Reference to this BigInt containing the normalized incremented value.
 	/// @note Resource failures may leave this BigInt non-normalized or with a changed value.
 	inline BigInt& operator++();
-	
+
 	/// @brief Increments this BigInt by one, returning its previous value.
 	/// @pre The BigInt is normalized.
 	/// @return Independent, normalized copy of the original value.
@@ -483,7 +483,18 @@ public:
 	template <std::floating_point T>
 	[[nodiscard]] bool operator==(const T num) const;
 
+	//alright, time to work on all the magic :3
+
+	BigInt& operator<<=(const BigInt& count);
+
+	[[nodiscard]] BigInt operator<<(const BigInt& count) const;
+
+	BigInt& operator>>=(const BigInt& count);
+
+	[[nodiscard]] BigInt operator>>(const BigInt& count) const;
 	
+	
+
 private:
 	/// @brief Compares two magnitudes independently of their signs.
 	/// @param rhs Right-hand operand.
@@ -515,11 +526,11 @@ private:
 	/// @pre This BigInt is normalized and result does not alias this BigInt.
 	/// @note The result is normalized and nonnegative on success; scratch storage is reused.
 	void multiplyMagnitudeByLimb(limb_t multiplier, BigInt& result) const;
-	
+
 	void shiftMagnitudeLeft(unsigned int bits);
-	
+
 	[[nodiscard]] bool shiftMagnitudeRight(unsigned int bits);
-	
+
 	/// @brief Selects the result of the shared integer division algorithm.
 	enum class DivisionResult {
 		Quotient, ///< Integer quotient truncated toward zero.
