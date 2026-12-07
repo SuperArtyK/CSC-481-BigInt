@@ -13,79 +13,104 @@ static_assert(STORAGE_MAX <= (std::numeric_limits<limb_t>::max() - 1) / 2,
 
 
 //-----------------------------Addition----------------------------------
-BigInt &BigInt::operator+=(const BigInt &rhs) {
-    BigInt sum = *this + rhs;
-    *this = std::move(sum);
+void BigInt::addMagnitude(const BigInt& rhs) {
+    const std::size_t rhsCount = rhs.getLimbCount();
+    if (rhsCount > getLimbCount()) {
+        m_lstDigits.resize(rhsCount, 0);
+    }
+
+    limb_t carry = 0;
+    for (std::size_t i = 0; i < rhsCount; ++i) {
+        // Read both operands before writing, including when rhs aliases this.
+        const limb_t sum = m_lstDigits[i] + rhs.m_lstDigits[i] + carry;
+        carry = (sum >= STORAGE_MASK) ? 1 : 0;
+        m_lstDigits[i] = sum - carry * STORAGE_MASK;
+    }
+
+    // Higher limbs need no work once the carry is exhausted.
+    for (std::size_t i = rhsCount; carry != 0 && i < getLimbCount(); ++i) {
+        const limb_t sum = m_lstDigits[i] + carry;
+        carry = (sum >= STORAGE_MASK) ? 1 : 0;
+        m_lstDigits[i] = sum - carry * STORAGE_MASK;
+    }
+    if (carry != 0) {
+        m_lstDigits.push_back(carry);
+    }
+}
+
+void BigInt::subtractMagnitude(const BigInt& rhs, const bool rhsGreater) {
+    const std::size_t rhsCount = rhs.getLimbCount();
+    if (rhsGreater && rhsCount > getLimbCount()) {
+        m_lstDigits.resize(rhsCount, 0);
+    }
+
+    const std::size_t count = getLimbCount();
+    limb_t borrow = 0;
+    // When this has the larger magnitude, untouched high limbs need no work
+    // after the right operand and the borrow have both been exhausted.
+    for (std::size_t i = 0; i < count && (i < rhsCount || borrow != 0); ++i) {
+        const limb_t left = m_lstDigits[i];
+        const limb_t right = rhs.getLimb(i);
+        const limb_t larger = rhsGreater ? right : left;
+        const limb_t smaller = rhsGreater ? left : right;
+        const limb_t subtrahend = smaller + borrow;
+        borrow = (larger < subtrahend) ? 1 : 0;
+        m_lstDigits[i] = larger + borrow * STORAGE_MASK - subtrahend;
+    }
+    if (borrow != 0) {
+        throw std::logic_error("Magnitude subtraction underflow");
+    }
+    normalise();
+}
+
+void BigInt::addOrSubtract(const BigInt& rhs, const bool subtract) {
+    if (rhs.isZero()) {
+        return;
+    }
+
+    // Treat subtraction as addition with the effective right-hand sign flipped.
+    const bool rhsNegative = rhs.m_bNegative != subtract;
+    if (m_bNegative == rhsNegative) {
+        addMagnitude(rhs);
+        return;
+    }
+
+    const auto order = compareMagnitude(rhs);
+    if (order == 0) {
+        m_lstDigits.resize(1);
+        m_lstDigits.front() = 0;
+        m_bNegative = false;
+        return;
+    }
+
+    const bool rhsGreater = order < 0;
+    subtractMagnitude(rhs, rhsGreater);
+    if (rhsGreater) {
+        m_bNegative = rhsNegative;
+    }
+}
+
+BigInt& BigInt::operator+=(const BigInt& rhs) {
+    addOrSubtract(rhs, false);
     return *this;
 }
 
-    BigInt BigInt::operator+(const BigInt &rhs) const {
-        BigInt result;
-        constexpr limb_t chunkBase = STORAGE_MASK;
-        result.m_lstDigits.clear();
-        const auto magnitudeOrder = this->compareMagnitude(rhs);
-
-        //addition algo
-
-        if (m_bNegative == rhs.m_bNegative) {
-            limb_t carryOver = 0;
-
-            for (std::size_t i = 0; i < std::max(getLimbCount(), rhs.getLimbCount()); ++i) {
-                const limb_t newSum = getLimb(i) + rhs.getLimb(i) + carryOver;
-                result.m_lstDigits.push_back(newSum % chunkBase);
-                carryOver = newSum / chunkBase;
-            }
-
-            //catch the nonzero
-            if (carryOver != 0) {
-                result.m_lstDigits.push_back(carryOver);
-            }
-
-            //copy lhs sign
-            result.m_bNegative = m_bNegative;
-        }
-        //returns 0 since identical nums but different signs
-        else if (magnitudeOrder == 0) {
-            result.m_lstDigits.push_back(0);
-            result.m_bNegative = false;
-        } else {
-            const bool rhsGreater = magnitudeOrder < 0;
-            const BigInt &larger = rhsGreater ? rhs : *this;
-            const BigInt &smaller = rhsGreater ? *this : rhs;
-            limb_t borrowOver = 0;
-            result.m_bNegative = larger.m_bNegative;
-
-            for (std::size_t i = 0; i < larger.getLimbCount(); ++i) {
-                const limb_t smallerLimb = smaller.getLimb(i);
-                const limb_t largerLimb = larger.getLimb(i);
-
-                //largerLimb needs SmallerLimb to spot him
-                if (largerLimb < smallerLimb + borrowOver) {
-                    result.m_lstDigits.push_back(largerLimb + chunkBase - smallerLimb - borrowOver);
-                    borrowOver = 1;
-                } else {
-                    result.m_lstDigits.push_back(largerLimb - smallerLimb - borrowOver);
-                    borrowOver = 0;
-                }
-            }
-        }
-
-        result.normalise();
-        return result;
-    }
+BigInt BigInt::operator+(const BigInt& rhs) const {
+    BigInt result = *this;
+    result += rhs;
+    return result;
+}
 
 //-----------------------Subtraction----------------------------------
-
-//operator+, do this guy's job please
-
-BigInt &BigInt::operator-=(const BigInt &rhs) {
-    BigInt sub = *this - (rhs);
-    *this = std::move(sub);
+BigInt& BigInt::operator-=(const BigInt& rhs) {
+    addOrSubtract(rhs, true);
     return *this;
 }
 
 BigInt BigInt::operator-(const BigInt& rhs) const {
-    return *this + (-rhs);
+    BigInt result = *this;
+    result -= rhs;
+    return result;
 }
 
 //--------------------------Multiplication-------------------------------
@@ -204,31 +229,6 @@ BigInt BigInt::divide(const BigInt& rhs, const DivisionResult requestedResult) c
     dividend.setNegative(false);
     divisor.setNegative(false);
 
-    const auto subtractMag = [](BigInt& larger, const BigInt& smaller) {
-        limb_t borrow = 0;
-
-        for (std::size_t i = 0; i < larger.getLimbCount(); ++i) {
-            const limb_t largeLimb = larger.getLimb(i);
-            const limb_t smallLimb = smaller.getLimb(i);
-            const limb_t minus = smallLimb + borrow;
-
-            if (largeLimb < minus) {
-                larger.m_lstDigits[i] =
-                    largeLimb + STORAGE_MASK - minus;
-                borrow = 1;
-            } else {
-                larger.m_lstDigits[i] = largeLimb - minus;
-                borrow = 0;
-            }
-        }
-
-        if (borrow != 0) {
-            throw std::logic_error("Magnitude subtraction underflow");
-        }
-
-        larger.normalise();
-    };
-
     BigInt result;
     if (calculateQuotient) {
         result.m_lstDigits.assign(dividend.getLimbCount(), 0);
@@ -271,7 +271,7 @@ BigInt BigInt::divide(const BigInt& rhs, const DivisionResult requestedResult) c
 
         if (lowerBound != 0) {
             const BigInt product = divisor * BigInt(lowerBound);
-            subtractMag(remainder, product);
+            remainder.subtractMagnitude(product, false);
         }
     }
 

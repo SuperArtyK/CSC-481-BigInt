@@ -173,6 +173,7 @@ public:
 	/// @pre Both operands are normalized.
 	/// @return Reference to this BigInt containing the normalized sum.
 	/// @note Self-addition is supported.
+	/// @note Resource failures may leave this BigInt non-normalized or with a changed value.
 	BigInt& operator+=(const BigInt& rhs);
 
 	/// @brief Calculates the exact sum of two BigInt values.
@@ -186,6 +187,7 @@ public:
 	/// @pre Both operands are normalized.
 	/// @return Reference to this BigInt containing the normalized difference.
 	/// @note Self-subtraction produces canonical zero.
+	/// @note Resource failures may leave this BigInt non-normalized or with a changed value.
 	BigInt& operator-=(const BigInt& rhs);
 
 	/// @brief Calculates the exact difference of two BigInt values.
@@ -461,6 +463,24 @@ private:
 	/// @pre Both operands are normalized.
 	/// @return Strong ordering of the magnitude of this BigInt relative to rhs.
 	[[nodiscard]] std::strong_ordering compareMagnitude(const BigInt& rhs) const noexcept;
+
+	/// @brief Adds rhs's magnitude to this magnitude without changing the sign.
+	/// @param rhs Right-hand operand; may alias this BigInt.
+	/// @pre Both operands are normalized.
+	void addMagnitude(const BigInt& rhs);
+
+	/// @brief Replaces this magnitude with the absolute difference of the magnitudes.
+	/// @param rhs Right-hand operand.
+	/// @param rhsGreater True if rhs's magnitude is strictly greater than this magnitude.
+	/// @pre Both operands are normalized and rhsGreater correctly describes their magnitude ordering.
+	/// @note Preserves the original sign unless the result is canonical zero.
+	void subtractMagnitude(const BigInt& rhs, bool rhsGreater);
+
+	/// @brief Adds or subtracts rhs in place using signed magnitude arithmetic.
+	/// @param rhs Right-hand operand; may alias this BigInt.
+	/// @param subtract True for subtraction; false for addition.
+	/// @pre Both operands are normalized.
+	void addOrSubtract(const BigInt& rhs, bool subtract);
 
 	/// @brief Selects the result of the shared integer division algorithm.
 	enum class DivisionResult {
