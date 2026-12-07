@@ -467,6 +467,16 @@ public:
 		return prev;
 	}
 	
+	BigInt& operator--() {
+		return *this -= 1;
+	}
+	
+	BigInt operator--(int) {
+		BigInt prev = *this;
+		this->operator-=(1);
+		return prev;
+	}
+	
 	
 	
 	
