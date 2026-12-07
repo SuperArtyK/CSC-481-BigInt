@@ -402,3 +402,24 @@ unsigned int BigInt::consumeShiftChunk(BigInt& remaining) {
 	return maxBits;
 }
 
+BigInt& BigInt::operator<<=(const BigInt& count) {
+	BigInt::validateShiftCount(count);
+
+	if (this->isZero() || count.isZero()) {
+		return *this;
+	}
+	
+	// slap the user just in case
+	this->validateLeftShiftCapacity(count);
+	
+	//if it works, don't fix it
+	BigInt remaining = count;
+
+	while (!remaining.isZero()) {
+		const unsigned int bits = BigInt::consumeShiftChunk(remaining);
+
+		this->shiftMagnitudeLeft(bits);
+	}
+
+	return *this;
+}
