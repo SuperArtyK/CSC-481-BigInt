@@ -45,6 +45,10 @@ std::strong_ordering BigInt::operator<=>(const BigInt& b) const {
 
 
 std::strong_ordering BigInt::compareMagnitude(const BigInt& rhs) const noexcept {
+	if (this == &rhs) {
+		return std::strong_ordering::equal;
+	}
+
 	const auto countOrder = this->getLimbCount() <=> rhs.getLimbCount();
 	if (countOrder != 0) {
 		return countOrder;

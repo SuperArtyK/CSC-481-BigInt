@@ -115,15 +115,45 @@ BigInt BigInt::operator-(const BigInt& rhs) const {
 
 //--------------------------Multiplication-------------------------------
 BigInt& BigInt::operator*=(const BigInt& rhs) {
+	if (isZero()) {
+		return *this;
+	}
+	if (rhs.isZero()) {
+		m_lstDigits.resize(1);
+		m_lstDigits.front() = 0;
+		m_bNegative = false;
+		return *this;
+	}
+	if (rhs.getLimbCount() == 1 && rhs.getFirstLimb() == 1) {
+		m_bNegative = m_bNegative != rhs.m_bNegative;
+		return *this;
+	}
+
 	BigInt product = *this * rhs;
 	*this = std::move(product);
 	return *this;
 }
 
 BigInt BigInt::operator*(const BigInt& rhs) const {
-	BigInt result;
+	if (isZero() || rhs.isZero()) {
+		return BigInt();
+	}
+
 	const std::size_t leftLimbCount = getLimbCount();
 	const std::size_t rightLimbCount = rhs.getLimbCount();
+	const bool negative = m_bNegative != rhs.m_bNegative;
+	if (leftLimbCount == 1 && getFirstLimb() == 1) {
+		BigInt result = rhs;
+		result.m_bNegative = negative;
+		return result;
+	}
+	if (rightLimbCount == 1 && rhs.getFirstLimb() == 1) {
+		BigInt result = *this;
+		result.m_bNegative = negative;
+		return result;
+	}
+
+	BigInt result;
 	// The chunk buffer uses the same container type as the limb storage.
 	const std::size_t maxCombinedLimbCount = result.m_lstDigits.max_size() / 2;
 	if (leftLimbCount > maxCombinedLimbCount || rightLimbCount > maxCombinedLimbCount - leftLimbCount) {
@@ -183,7 +213,7 @@ BigInt BigInt::operator*(const BigInt& rhs) const {
 	}
 
 	//negative flag check
-	result.m_bNegative = ( m_bNegative != rhs.m_bNegative );
+	result.m_bNegative = negative;
 	result.normalise();
 	return result;
 }
