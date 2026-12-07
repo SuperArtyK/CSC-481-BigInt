@@ -562,6 +562,9 @@ public:
 	template <std::floating_point T>
 	[[nodiscard]] std::optional<T> toFloat() const;
 
+	template <std::floating_point T>
+	[[nodiscard]] inline std::optional<T> toFloatExact() const;
+	
 	
 private:
 	/// @brief Compares two magnitudes independently of their signs.

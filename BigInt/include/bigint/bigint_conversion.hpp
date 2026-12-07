@@ -174,6 +174,16 @@ std::optional<T> BigInt::toFloat() const {
     return result;
 }
 
+template <std::floating_point T>
+inline std::optional<T> BigInt::toFloatExact() const {
+	const auto result = this->toFloat<T>();
+
+	if (!result || !(*this == *result)) {
+		return std::nullopt;
+	}
+
+	return result;
+}
 
 
 #endif //CSC_481_BIGINT_BIGINT_CONVERSION_HPP
