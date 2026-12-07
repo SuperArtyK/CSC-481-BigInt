@@ -493,7 +493,19 @@ public:
 
 	[[nodiscard]] BigInt operator>>(const BigInt& count) const;
 	
+	// "You do not fit in here"
 	
+	template <std::floating_point T>
+	BigInt& operator<<=(T) = delete;
+
+	template <std::floating_point T>
+	BigInt operator<<(T) const = delete;
+
+	template <std::floating_point T>
+	BigInt& operator>>=(T) = delete;
+
+	template <std::floating_point T>
+	BigInt operator>>(T) const = delete;
 
 private:
 	/// @brief Compares two magnitudes independently of their signs.
