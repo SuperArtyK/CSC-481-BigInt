@@ -484,13 +484,42 @@ public:
 	[[nodiscard]] bool operator==(const T num) const;
 
 	//alright, time to work on all the magic :3
-
+	
+	/// @brief Multiplies this BigInt by 2 raised to count.
+	/// @param count Nonnegative shift count.
+	/// @pre Both operands are normalized.
+	/// @return Reference to this BigInt containing the normalized result.
+	/// @throws std::domain_error If count is negative; this BigInt remains unchanged.
+	/// @throws std::length_error If the result is determined to exceed storage capacity.
+	/// @note Self-aliasing is supported.
+	/// @note Zero remains zero for any nonnegative count.
+	/// @note Resource failures may leave this BigInt changed or non-normalized.
 	BigInt& operator<<=(const BigInt& count);
 
+	/// @brief Calculates the exact product of this BigInt and 2 raised to count.
+	/// @param count Nonnegative shift count.
+	/// @pre Both operands are normalized.
+	/// @return Independent, normalized result; neither operand is modified.
+	/// @throws std::domain_error If count is negative.
+	/// @throws std::length_error If the result is determined to exceed storage capacity.
 	[[nodiscard]] BigInt operator<<(const BigInt& count) const;
-
+	
+	/// @brief Divides this BigInt by 2 raised to count, rounding toward negative infinity.
+	/// @param count Nonnegative shift count.
+	/// @pre Both operands are normalized.
+	/// @return Reference to this BigInt containing the normalized result.
+	/// @throws std::domain_error If count is negative; this BigInt remains unchanged.
+	/// @note Self-aliasing is supported.
+	/// @note Sufficiently large counts produce zero or negative one, depending on the original sign.
+	/// @note Resource failures may leave this BigInt changed or non-normalized.	
 	BigInt& operator>>=(const BigInt& count);
-
+	
+	/// @brief Calculates floor division of this BigInt by 2 raised to count.
+	/// @param count Nonnegative shift count.
+	/// @pre Both operands are normalized.
+	/// @return Independent, normalized result; neither operand is modified.
+	/// @throws std::domain_error If count is negative.
+	/// @note Sufficiently large counts produce zero or negative one.
 	[[nodiscard]] BigInt operator>>(const BigInt& count) const;
 	
 	// "You do not fit in here"
