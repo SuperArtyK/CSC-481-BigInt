@@ -10,10 +10,9 @@
 
 #ifndef DEBUGMODE
 /// @brief Enables or disables BigInt diagnostic output.
-/// @note Defaults to 1 when this configuration header is included first; may be overridden by a compiler definition.
+/// @note Defaults to 0 when this configuration header is included first; may be overridden by a compiler definition.
 /// @note Include this header before utils.hpp when using BigInt.
-/// @todo Change debug mode to be off by default.
-#define DEBUGMODE 1
+#define DEBUGMODE 0
 #endif
 
 #ifdef CSC_481_BIGINT_UTILS_HPP
