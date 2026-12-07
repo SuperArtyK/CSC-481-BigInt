@@ -1,3 +1,6 @@
+/// @file
+/// @brief BigInt binary arithmetic and compound arithmetic assignment.
+
 #include "bigint/bigint.hpp"
 #include <utility>
 #include <stdexcept>

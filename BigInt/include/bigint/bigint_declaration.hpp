@@ -168,47 +168,81 @@ public:
 	/// @note Invalid input preserves the previous representation; successful assignment normalizes it.
 	BigInt& operator=(const std::string_view str);
 
-	///@brief subtracts rhs from BigInt in place
-	/// @param rhs the left BigInt subtracts itself: left-=
-	///@return the lhs BigInt variable; only the left variable is modified
-	BigInt& operator-=(const BigInt& rhs);
-
-	///@brief Performs subtraction arithmetic and returns difference
-	///@param rhs refers to the right BigInt in the equation: left-right
-	///@return the subtraction in a new BigInt variable; neither left or right variable are modified
-	BigInt operator-(const BigInt& rhs) const;
-
-	///@brief adds rhs to BigInt in place
-	///@param rhs the left BigInt adds itself: left+=
-	///@return the lhs BigInt variable; only the left variable is modified
+	/// @brief Adds rhs to this BigInt in place.
+	/// @param rhs Right-hand operand.
+	/// @pre Both operands are normalized.
+	/// @return Reference to this BigInt containing the normalized sum.
+	/// @note Self-addition is supported.
 	BigInt& operator+=(const BigInt& rhs);
 
-	///@brief Performs addition arithmetic and returns sum
-	///@param rhs refers to the right BigInt in the equation: left+right
-	///@return the sum in a new BigInt variable; neither left or right variable are modified
-	BigInt operator+(const BigInt& rhs) const;
+	/// @brief Calculates the exact sum of two BigInt values.
+	/// @param rhs Right-hand operand.
+	/// @pre Both operands are normalized.
+	/// @return Independent, normalized sum; neither operand is modified.
+	[[nodiscard]] BigInt operator+(const BigInt& rhs) const;
 
-	///@brief multiplies rhs by BigInt in place
-	///@param rhs the left BigInt multiplies itself: left*=
-	///@return the lhs BigInt variable; only the left variable is modified
+	/// @brief Subtracts rhs from this BigInt in place.
+	/// @param rhs Right-hand operand.
+	/// @pre Both operands are normalized.
+	/// @return Reference to this BigInt containing the normalized difference.
+	/// @note Self-subtraction produces canonical zero.
+	BigInt& operator-=(const BigInt& rhs);
+
+	/// @brief Calculates the exact difference of two BigInt values.
+	/// @param rhs Right-hand operand.
+	/// @pre Both operands are normalized.
+	/// @return Independent, normalized difference; neither operand is modified.
+	[[nodiscard]] BigInt operator-(const BigInt& rhs) const;
+
+	/// @brief Multiplies this BigInt by rhs in place.
+	/// @param rhs Right-hand operand.
+	/// @pre Both operands are normalized.
+	/// @return Reference to this BigInt containing the normalized product.
+	/// @throws std::length_error If intermediate product storage exceeds container capacity.
+	/// @note Self-multiplication is supported.
 	BigInt& operator*=(const BigInt& rhs);
 
-	///@brief Performs multiplication arithmetic by Splitting limbs into two to prevent potential overflow and returns product
-	///@param rhs refers to the right BigInt in the equation: left*right
-	///@return the product in a new BigInt variable; neither left or right variable are modified
-	BigInt operator*(const BigInt& rhs) const;
+	/// @brief Calculates the exact product of two BigInt values.
+	/// @param rhs Right-hand operand.
+	/// @pre Both operands are normalized.
+	/// @return Independent, normalized product; neither operand is modified.
+	/// @throws std::length_error If intermediate product storage exceeds container capacity.
+	[[nodiscard]] BigInt operator*(const BigInt& rhs) const;
 
+	/// @brief Divides this BigInt by rhs in place, truncating toward zero.
+	/// @param rhs Divisor.
+	/// @pre Both operands are normalized.
+	/// @return Reference to this BigInt containing the normalized quotient.
+	/// @throws std::domain_error If rhs is zero; this BigInt remains unchanged.
+	/// @note Self-division of a nonzero value produces one.
 	BigInt& operator/=(const BigInt& rhs);
 
-	BigInt operator/(const BigInt& rhs) const;
+	/// @brief Calculates the integer quotient of two BigInt values.
+	/// @param rhs Divisor.
+	/// @pre Both operands are normalized.
+	/// @return Independent, normalized quotient truncated toward zero; neither operand is modified.
+	/// @throws std::domain_error If rhs is zero.
+	[[nodiscard]] BigInt operator/(const BigInt& rhs) const;
 
+	/// @brief Replaces this BigInt with its remainder after division by rhs.
+	/// @param rhs Divisor.
+	/// @pre Both operands are normalized.
+	/// @return Reference to this BigInt containing the normalized remainder.
+	/// @throws std::domain_error If rhs is zero; this BigInt remains unchanged.
+	/// @note A nonzero remainder has the sign of the original dividend. Self-remainder of a nonzero value produces zero.
 	BigInt& operator%=(const BigInt& rhs);
 
-	BigInt operator%(const BigInt& rhs) const;
+	/// @brief Calculates the integer remainder after division by rhs.
+	/// @param rhs Divisor.
+	/// @pre Both operands are normalized.
+	/// @return Independent, normalized remainder; neither operand is modified.
+	/// @throws std::domain_error If rhs is zero.
+	/// @note A nonzero remainder has the sign of the dividend; the quotient truncates toward zero.
+	[[nodiscard]] BigInt operator%(const BigInt& rhs) const;
 
-
-	/// @brief Set the underlying bigint to 0
-	/// @param shrink Flag whether to shrink the underlying containers to fit (reallocate to size)
+	/// @brief Replaces the representation with canonical zero.
+	/// @param shrink If true, requests release of unused storage.
+	/// @note On allocation or capacity failure the object may be left non-normalized or empty.
 	inline void setToZero(const bool shrink = false);
 
 	/// @brief Returns the number of stored limbs.
