@@ -25,6 +25,7 @@
 #include <string_view>
 #include <utility>
 #include <compare>
+#include <optional>
 
 /// @brief Unsigned integer type used to store a decimal magnitude limb.
 /// @see BigInt
