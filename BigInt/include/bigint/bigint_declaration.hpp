@@ -580,10 +580,25 @@ private:
 
 	[[nodiscard]] bool shiftMagnitudeRight(unsigned int bits);
 	
+	/// @brief Consumes up to one chunk of an arbitrary-precision shift count.
+	/// @param remaining Remaining shift count, modified in place.
+	/// @pre remaining is normalized and nonnegative.
+	/// @return Number of consumed bits.
+	/// @note Preserves normalization and nonnegativity on success.
 	[[nodiscard]] static unsigned int consumeShiftChunk(BigInt& remaining);
 	
+	/// @brief Validates the mathematical domain of a shift count.
+	/// @param count Shift count to validate.
+	/// @pre count is normalized.
+	/// @throws std::domain_error If count is negative.
 	inline static void validateShiftCount(const BigInt& count);
 	
+	/// @brief Rejects left shifts that provably exceed container capacity.
+	/// @param count Nonnegative shift count.
+	/// @pre Both operands are normalized.
+	/// @throws std::length_error If the shifted magnitude cannot fit.
+	/// @note Uses a conservative integer bound rather than an exact capacity threshold.
+	/// @note Passing validation does not guarantee sufficient storage resources.
 	inline void validateLeftShiftCapacity(const BigInt& count) const;
 	
 	/// @brief Selects the result of the shared integer division algorithm.
