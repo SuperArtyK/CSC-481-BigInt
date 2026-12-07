@@ -556,6 +556,8 @@ public:
 	
 	[[nodiscard]] inline bool isPositive() const noexcept;
 
+	template <std::integral T>
+	std::optional<T> toInt() const noexcept;
 	
 private:
 	/// @brief Compares two magnitudes independently of their signs.
