@@ -9,9 +9,13 @@
 #define CSC_481_BIGINT_BIGINT_CONFIG_HPP
 
 #ifndef DEBUGMODE
-/// @brief Enables or disables BigInt diagnostic output.
-/// @note Defaults to 0 when this configuration header is included first; may be overridden by a compiler definition.
+/// @brief Enables or disables BigInt diagnostic output (0 disables it, 1 enables it).
+/// @note Defaults to 0. CMake's BIGINT_ENABLE_DIAGNOSTICS=ON supplies DEBUGMODE=1 through BigInt_sources;
+/// OFF supplies no definition. Manual builds may supply the macro consistently via compiler definitions.
+/// @warning All translation units compiling or consuming BigInt must use a consistent definition.
+/// Do not redefine the macro in conflict with the build configuration.
 /// @note Include this header before utils.hpp when using BigInt.
+/// @note Enabled diagnostic output may propagate stream exceptions and affect exception specifications.
 #define DEBUGMODE 0
 #endif
 

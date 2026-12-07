@@ -54,4 +54,20 @@ if(BUILD_TESTING)
 
     add_bigint_diagnostic_tests(disabled 0)
     add_bigint_diagnostic_tests(enabled 1)
+
+    # Exercise actual Core sources and two consumers under the selected mode.
+    add_executable(BigInt_diagnostics_core
+        diagnostic_tests/core_main.cpp
+        diagnostic_tests/core_peer.cpp
+    )
+    target_link_libraries(BigInt_diagnostics_core PRIVATE BigInt_sources)
+    add_test(NAME BigInt.Diagnostics.Core
+        COMMAND "${CMAKE_COMMAND}"
+            "-DPROGRAM=$<TARGET_FILE:BigInt_diagnostics_core>"
+            "-DEXPECT_DIAGNOSTICS=${BIGINT_ENABLE_DIAGNOSTICS}"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/diagnostic_tests/check_core_output.cmake"
+    )
+    set_tests_properties(BigInt.Diagnostics.Core PROPERTIES
+        LABELS "BigInt" TIMEOUT 60
+    )
 endif()
