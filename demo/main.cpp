@@ -37,13 +37,27 @@ int main()
             continue;
         }
 
-        if (dumpVars(equation)) {
+        if (dumpVars(equation))
+        {
             calc.dumpVars();
             continue;
         }
 
-        //ToDo: Finish showDigits here once BigInt has been completed.
+        //@showDigits uses the same code for @show because it essentially does the same thing but uses toSt
+        if (showDigits(equation, varName))
+        {
+            try
+            {
+                int value = calc.getVariable(varName);
+                std::cout << varName << "=" << value << std::endl; 
+                //std::cout << varName << "=" << calc.toStringDec() << std::endl;
 
+            }
+            catch (const std::exception& error)
+            {
+                std::cerr << "ERROR:" << error.what() << std::endl;
+            }
+        }
         std::smatch parts;
         if (!std::regex_match(equation, parts, format))
         {

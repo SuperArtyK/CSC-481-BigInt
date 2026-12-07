@@ -22,7 +22,11 @@ bool showVar(const std::string& equation, std::string& varName) {
 bool showDigits(const std::string& equation, std::string& varName) {
     static const std::regex showDigits_pattern(R"(\s*@showdigits[ \t]+([a-zA-Z0-9]*)\s*)", std::regex_constants::icase);
     std::smatch match;
-    //ToDo: Complete this section once BigInt has been completed.
+    // Uses the same code for @show because it essentially does the same thing but uses toStringDec() in main to display the variable in its unrounded exact decimal value.
+    if (std::regex_match(equation, match, showDigits_pattern)) {
+        varName = match[1].str();
+        return true;
+    }
     return false;
 }
 
