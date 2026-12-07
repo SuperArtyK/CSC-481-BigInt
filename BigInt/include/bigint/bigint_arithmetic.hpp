@@ -9,7 +9,8 @@
 #define CSC_481_BIGINT_BIGINT_ARITHMETIC_HPP
 
 #include "bigint_declaration.hpp"
-
+#include <bit>
+#include <stdexcept>
 
 inline BigInt& BigInt::operator++() {
 	return *this += 1;
