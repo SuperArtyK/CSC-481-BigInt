@@ -576,8 +576,17 @@ private:
 	/// @note The result is normalized and nonnegative on success; scratch storage is reused.
 	void multiplyMagnitudeByLimb(limb_t multiplier, BigInt& result) const;
 
+	/// @brief Shifts the magnitude left by a single chunk.
+	/// @param bits Shift count in [0, bigint::SHIFT_CHUNK_BITS].
+	/// @pre This BigInt is normalized.
+	/// @note Preserves the sign and normalization on success.
 	void shiftMagnitudeLeft(unsigned int bits);
 
+	/// @brief Shifts the magnitude right by a single chunk.
+	/// @param bits Shift count in [0, bigint::SHIFT_CHUNK_BITS].
+	/// @pre This BigInt is normalized.
+	/// @return True if the discarded remainder is nonzero.
+	/// @note Normalizes the result without performing signed floor rounding.
 	[[nodiscard]] bool shiftMagnitudeRight(unsigned int bits);
 	
 	/// @brief Consumes up to one chunk of an arbitrary-precision shift count.
