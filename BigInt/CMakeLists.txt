@@ -3,6 +3,16 @@
 # tests/ files build into a separate GoogleTest executable, never the playground.
 
 add_library(BigInt_sources INTERFACE)
+
+option(BIGINT_ENABLE_DIAGNOSTICS
+    "Enable BigInt diagnostic output" 
+    OFF
+)
+
+if (BIGINT_ENABLE_DIAGNOSTICS)
+    target_compile_definitions(BigInt_sources INTERFACE DEBUGMODE=1)
+endif ()
+
 target_include_directories(BigInt_sources INTERFACE
     "${CMAKE_CURRENT_SOURCE_DIR}/include"
 )
