@@ -457,6 +457,20 @@ public:
 	template <std::floating_point T>
 	[[nodiscard]] bool operator==(const T num) const;
 
+	BigInt& operator++() {
+		return *this += 1;
+	}
+	
+	BigInt operator++(int) {
+		BigInt prev = *this;
+		this->operator+=(1);
+		return prev;
+	}
+	
+	
+	
+	
+	
 private:
 	/// @brief Compares two magnitudes independently of their signs.
 	/// @param rhs Right-hand operand.
