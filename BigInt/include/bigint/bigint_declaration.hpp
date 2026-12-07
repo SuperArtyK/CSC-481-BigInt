@@ -554,6 +554,9 @@ public:
 	
 	inline void swap(BigInt& other) noexcept;
 	
+	[[nodiscard]] inline bool isPositive() const noexcept;
+
+	
 private:
 	/// @brief Compares two magnitudes independently of their signs.
 	/// @param rhs Right-hand operand.

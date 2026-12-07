@@ -79,6 +79,11 @@ inline void BigInt::swap(BigInt& other) noexcept {
 	std::swap(this->m_bNegative, other.m_bNegative);
 }
 
+//why not
+inline bool BigInt::isPositive() const noexcept {
+	return !this->isNegative();
+}
+
 inline void BigInt::setNegative(const bool neg) {
 	cdbg << "Setting negative to " << bigint::boolToString(neg);
 	this->m_bNegative = neg;
