@@ -483,6 +483,7 @@ public:
 	template <std::floating_point T>
 	[[nodiscard]] bool operator==(const T num) const;
 
+	
 private:
 	/// @brief Compares two magnitudes independently of their signs.
 	/// @param rhs Right-hand operand.
@@ -514,7 +515,9 @@ private:
 	/// @pre This BigInt is normalized and result does not alias this BigInt.
 	/// @note The result is normalized and nonnegative on success; scratch storage is reused.
 	void multiplyMagnitudeByLimb(limb_t multiplier, BigInt& result) const;
-
+	
+	void shiftMagnitudeLeft(unsigned int bits);
+	
 	/// @brief Selects the result of the shared integer division algorithm.
 	enum class DivisionResult {
 		Quotient, ///< Integer quotient truncated toward zero.

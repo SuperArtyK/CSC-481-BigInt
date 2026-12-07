@@ -343,3 +343,22 @@ BigInt& BigInt::operator%=(const BigInt& rhs) {
 	*this = std::move(remainder);
 	return *this;
 }
+
+
+//---------------------------Shifts-----------------------------------
+
+void BigInt::shiftMagnitudeLeft(const unsigned int bits) {
+	limb_t carry = 0;
+
+	for (limb_t& limb : m_lstDigits) {
+		const auto result =
+			bigint::shiftLimbLeft(limb, bits, carry);
+
+		limb = result.limb;
+		carry = result.carry;
+	}
+
+	if (carry != 0) {
+		m_lstDigits.push_back(carry);
+	}
+}
