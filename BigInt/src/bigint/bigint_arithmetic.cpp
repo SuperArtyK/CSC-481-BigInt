@@ -423,3 +423,13 @@ BigInt& BigInt::operator<<=(const BigInt& count) {
 
 	return *this;
 }
+
+BigInt BigInt::operator<<(const BigInt& count) const {
+	validateShiftCount(count);
+
+	BigInt result = *this;
+	// eh, this will double-check I know. But it will be after the costly allocation!
+	result <<= count;
+
+	return result;
+}
