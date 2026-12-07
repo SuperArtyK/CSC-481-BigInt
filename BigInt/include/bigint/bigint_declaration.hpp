@@ -456,6 +456,21 @@ public:
 	[[nodiscard]] bool operator==(const T num) const;
 	
 private:
+	/// @brief Selects the result of the shared integer division algorithm.
+	enum class DivisionResult {
+		Quotient, ///< Integer quotient truncated toward zero.
+		Remainder ///< Remainder with the dividend's sign when nonzero.
+	};
+
+	/// @brief Calculates either the quotient or remainder using shared long division.
+	/// @param rhs Divisor.
+	/// @param requestedResult Selects which result to return.
+	/// @pre Both operands are normalized.
+	/// @return Independent, normalized result; neither operand is modified.
+	/// @throws std::domain_error If rhs is zero.
+	/// @note The full quotient limb buffer is not allocated for a remainder-only calculation.
+	[[nodiscard]] BigInt divide(const BigInt& rhs, DivisionResult requestedResult) const;
+
 	/// @brief Replaces the value with a normalized integral value.
 	/// @tparam T Integral operand type.
 	/// @param num Value to convert exactly.

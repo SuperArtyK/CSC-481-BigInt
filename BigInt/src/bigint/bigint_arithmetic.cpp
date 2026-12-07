@@ -180,7 +180,7 @@ BigInt BigInt::operator*(const BigInt &rhs) const {
 //------------------------Division------------------------------------
 
 
-BigInt BigInt::operator/(const BigInt& rhs) const {
+BigInt BigInt::divide(const BigInt& rhs, const DivisionResult requestedResult) const {
     if (rhs.isZero()) {
         throw std::domain_error("Cannot divide by zero");
     }
@@ -235,8 +235,11 @@ BigInt BigInt::operator/(const BigInt& rhs) const {
         larger.normalise();
     };
 
+    const bool calculateQuotient = requestedResult == DivisionResult::Quotient;
     BigInt result;
-    result.m_lstDigits.assign(dividend.getLimbCount(), 0);
+    if (calculateQuotient) {
+        result.m_lstDigits.assign(dividend.getLimbCount(), 0);
+    }
 
     BigInt remainder;
 
@@ -250,7 +253,7 @@ BigInt BigInt::operator/(const BigInt& rhs) const {
         }
 
         // A smaller partial remainder gives a zero quotient limb.
-        // The quotient storage is already initialized to zero.
+        // If requested, the quotient storage is already initialized to zero.
         if (compareMag(remainder, divisor) < 0) {
             continue;
         }
@@ -269,7 +272,9 @@ BigInt BigInt::operator/(const BigInt& rhs) const {
             }
         }
 
-        result.m_lstDigits[i - 1] = lowerBound;
+        if (calculateQuotient) {
+            result.m_lstDigits[i - 1] = lowerBound;
+        }
 
         if (lowerBound != 0) {
             const BigInt product = divisor * BigInt(lowerBound);
@@ -277,9 +282,19 @@ BigInt BigInt::operator/(const BigInt& rhs) const {
         }
     }
 
+    if (!calculateQuotient) {
+        // The magnitude is already normalized; preserve canonical zero.
+        remainder.m_bNegative = m_bNegative && !remainder.isZero();
+        return remainder;
+    }
+
     result.m_bNegative = (m_bNegative != rhs.m_bNegative);
     result.normalise();
     return result;
+}
+
+BigInt BigInt::operator/(const BigInt& rhs) const {
+    return divide(rhs, DivisionResult::Quotient);
 }
 
 BigInt& BigInt::operator/=(const BigInt& rhs) {
@@ -290,14 +305,7 @@ BigInt& BigInt::operator/=(const BigInt& rhs) {
 //---------------------------MOD--------------------------------------
 
 BigInt BigInt::operator%(const BigInt& rhs) const {
-    if (rhs.isZero()) {
-        throw std::domain_error("Cannot divide by zero");
-    }
-
-    const BigInt quotient = *this / rhs;
-    BigInt remainder = *this - (quotient * rhs);
-    remainder.normalise();
-    return remainder;
+    return divide(rhs, DivisionResult::Remainder);
 }
 
 BigInt& BigInt::operator%=(const BigInt& rhs) {
