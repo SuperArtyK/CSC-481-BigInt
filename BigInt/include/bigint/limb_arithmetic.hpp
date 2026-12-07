@@ -6,6 +6,7 @@
 
 #include "bigint_declaration.hpp"
 #include <limits>
+#include <bit>
 
 namespace bigint {
 	/// @brief Exact unsigned product represented as two base-STORAGE_MASK limbs.
@@ -35,10 +36,24 @@ namespace bigint {
 		const limb_t bottom = aLow * bLow;
 		const limb_t middle = aLow * bHigh + aHigh * bLow + bottom / halfBase;
 		return {
-			(middle % halfBase) * halfBase + bottom % halfBase,
+			( middle % halfBase ) * halfBase + bottom % halfBase,
 			aHigh * bHigh + middle / halfBase
 		};
 	}
+
+
+	inline constexpr unsigned int SHIFT_CHUNK_BITS =
+		static_cast<unsigned int>(std::countr_zero(STORAGE_MASK));
+
+	static_assert(STORAGE_MASK > 1);
+	static_assert(SHIFT_CHUNK_BITS > 0);
+	static_assert(SHIFT_CHUNK_BITS < std::numeric_limits<limb_t>::digits);
+
+	struct LimbShiftResult {
+		limb_t limb;
+		limb_t carry;
+	};
+
 }
 
 #endif // CSC_481_BIGINT_LIMB_ARITHMETIC_HPP
