@@ -332,6 +332,8 @@ public:
 	/// @return Decimal text without rounding or scientific notation.
 	/// @note Zero is represented as "0".
 	/// @throws std::logic_error If the BigInt is not normalised.
+	/// @throws std::length_error If the digit count or output length exceeds supported capacity.
+	/// @throws std::runtime_error If internal limb formatting fails.
 	/// @see BigInt::toString()
 	[[nodiscard]] std::string toStringDec() const;
 
@@ -345,6 +347,8 @@ public:
 	/// @remark Zero is displayed with maxSigDig significant digits,  regardless of the padding setting.
 	/// @throws std::invalid_argument If maxSigDig is zero.
 	/// @throws std::logic_error If the BigInt is not normalised.
+	/// @throws std::length_error If the digit count or output length exceeds supported capacity.
+	/// @throws std::runtime_error If internal limb formatting fails.
 	/// @see BigInt::toString()
 	[[nodiscard]] std::string toStringSci(const std::size_t maxSigDig = 20, const bool pad = false) const;
 
@@ -353,6 +357,8 @@ public:
 	/// @return Exact decimal text for up to 20 digits; compact scientific notation with up to 20 significant digits otherwise.
 	/// @note Large values may be rounded for display. Use toStringDec() for an exact decimal representation.
 	/// @throws std::logic_error If the BigInt is not normalised.
+	/// @throws std::length_error If the digit count or output length exceeds supported capacity.
+	/// @throws std::runtime_error If internal limb formatting fails.
 	/// @see BigInt::toStringDec()
 	/// @see BigInt::toStringSci()
 	[[nodiscard]] std::string toString() const;
@@ -782,6 +788,15 @@ private:
 	/// @param shrink If true, requests release of unused storage.
 	/// @note Leaves an empty, non-normalized representation on successful completion.
 	inline void clear(const bool shrink = false);
+
+	/// @brief Writes leading decimal magnitude digits without sign or rounding.
+	/// @param destination Writable storage for count characters.
+	/// @param count Number of leading magnitude digits to write.
+	/// @pre This BigInt is normalized; count does not exceed the magnitude's digit count.
+	/// @pre destination points to at least count writable characters when count is nonzero.
+	/// @note Stops after count digits, without allocation or a null terminator.
+	/// @throws std::runtime_error If internal limb formatting fails.
+	void writeDecimalDigits(char* destination, std::size_t count) const;
 
 	/// @brief Converts a validated decimal digit group into a magnitude limb.
 	/// @param str Decimal digits, possibly with leading zeros.

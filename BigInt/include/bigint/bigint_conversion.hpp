@@ -10,7 +10,6 @@
 
 #include "bigint_declaration.hpp"
 #include <optional>
-#include <algorithm>
 #include <charconv>
 #include <cmath>
 #include <limits>
@@ -119,37 +118,14 @@ std::optional<T> BigInt::toFloat() const {
     // Maximum magnitude digits and an optional minus sign.
     char buffer[maxDigits + 1];
     char* out = buffer;
-    char* const end = buffer + sizeof(buffer);
 
     if (negative) {
         *out++ = '-';
     }
 
-    const auto limbCount = this->getLimbCount();
-
-    for (std::size_t i = limbCount; i > 0; --i) {
-        const limb_t limb = this->getLimb(i - 1);
-
-        // Every limb except the most significant must
-        // occupy exactly LIMB_DIGITS decimal characters.
-        if (i != limbCount) {
-            const auto padding =
-                LIMB_DIGITS - bigint::digitCount(limb);
-
-            std::fill_n(out, padding, '0');
-            out += padding;
-        }
-
-        const auto conversion = std::to_chars(out, end, limb);
-
-        if (conversion.ec != std::errc{}) {
-            throw std::runtime_error(
-                "Failed to format BigInt magnitude"
-            );
-        }
-
-        out = conversion.ptr;
-    }
+    const auto count = static_cast<std::size_t>(digitCount);
+    this->writeDecimalDigits(out, count);
+    out += count;
 
     U result{};
 

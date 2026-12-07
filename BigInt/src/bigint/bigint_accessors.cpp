@@ -58,6 +58,34 @@ bool BigInt::setLimbRaw(const std::size_t index, const limb_t value) {
 	return true; // succeeded
 }
 
+void BigInt::writeDecimalDigits(char* destination, std::size_t count) const {
+	char buffer[LIMB_DIGITS];
+	const std::size_t limbCount = this->getLimbCount();
+
+	for (std::size_t i = limbCount; i > 0 && count > 0; --i) {
+		const auto conversion = std::to_chars(
+			buffer, buffer + sizeof(buffer), this->getLimb(i - 1)
+		);
+		if (conversion.ec != std::errc{}) {
+			throw std::runtime_error("Failed to format BigInt limb");
+		}
+
+		const auto length = static_cast<std::size_t>(conversion.ptr - buffer);
+
+		if (i != limbCount) {
+			const auto padding = std::min(LIMB_DIGITS - length, count);
+			std::fill_n(destination, padding, '0');
+			destination += padding;
+			count -= padding;
+		}
+
+		const auto copied = std::min(length, count);
+		std::copy_n(buffer, copied, destination);
+		destination += copied;
+		count -= copied;
+	}
+}
+
 std::string BigInt::toStringDec() const {
 	if (!this->isNormalised()) {
 		throw std::logic_error("BigInt must be normalised");
@@ -69,33 +97,18 @@ std::string BigInt::toStringDec() const {
 
 	//idkman, I wish I could just specify the size withouth the char
 	std::string result;
-	result.reserve(this->isNegative() + this->getDigitCount());
-
-	if (this->isNegative()) {
-		result.push_back('-');
+	const auto digitCount = this->getDigitCount();
+	const std::size_t signOffset = this->isNegative() ? 1 : 0;
+	if (digitCount == 0 || digitCount > result.max_size() - signOffset) {
+		throw std::length_error("BigInt decimal representation exceeds string capacity");
 	}
 
-	char numBuf[LIMB_DIGITS + 1];
-	std::size_t len = 0;
-
-	//first time without zero-leading logic
-	result.append(
-		numBuf,
-		static_cast<std::size_t>(
-			std::to_chars(numBuf, numBuf + sizeof( numBuf ) - 1, this->getLastLimb()).ptr - numBuf
-		)
-	);
-
-	for (std::size_t i = this->getLimbCount() - 1; i-- > 0;) {
-		//format, get length
-		len = static_cast<std::size_t>(
-			std::to_chars(numBuf, numBuf + sizeof( numBuf ) - 1, this->getLimb(i)).ptr - numBuf
-		);
-
-		result.append(LIMB_DIGITS - len, '0');
-		result.append(numBuf, len);
+	const auto count = static_cast<std::size_t>(digitCount);
+	result.resize(signOffset + count);
+	if (signOffset != 0) {
+		result[0] = '-';
 	}
-
+	this->writeDecimalDigits(result.data() + signOffset, count);
 	return result;
 }
 
@@ -108,8 +121,12 @@ std::string BigInt::toStringSci(const std::size_t maxSigDig, const bool pad) con
 		throw std::invalid_argument("Precision must be positive");
 	}
 
-	const std::size_t digCount = static_cast<std::size_t>(this->getDigitCount());
+	const auto digCount = this->getDigitCount();
+	if (digCount == 0) {
+		throw std::length_error("BigInt digit count exceeds native range");
+	}
 	const bool needsRounding = digCount > maxSigDig;
+	const std::size_t signOffset = this->isNegative() ? 1 : 0;
 	std::string result;
 
 	if (this->isZero() || !needsRounding) {
@@ -118,32 +135,15 @@ std::string BigInt::toStringSci(const std::size_t maxSigDig, const bool pad) con
 	}
 	else {
 		// Only the first maxSigDig digits and one rounding digit are needed.
-		// Build that prefix directly from the most significant limbs.
-		if (this->isNegative()) {
-			result.push_back('-');
+		if (maxSigDig >= result.max_size() - signOffset) {
+			throw std::length_error("BigInt scientific mantissa exceeds string capacity");
 		}
-
-		std::size_t remaining = maxSigDig + 1;
-		char numBuf[LIMB_DIGITS + 1];
-		const std::size_t limbCount = this->getLimbCount();
-
-		for (std::size_t i = limbCount; i-- > 0 && remaining > 0;) {
-			const auto end = std::to_chars(
-				numBuf, numBuf + sizeof( numBuf ), this->getLimb(i)
-			).ptr;
-			const std::size_t len = static_cast<std::size_t>(end - numBuf);
-
-			if (i != limbCount - 1) {
-				// Every non-leading limb occupies exactly LIMB_DIGITS digits.
-				const std::size_t zeros = std::min(LIMB_DIGITS - len, remaining);
-				result.append(zeros, '0');
-				remaining -= zeros;
-			}
-
-			const std::size_t copied = std::min(len, remaining);
-			result.append(numBuf, copied);
-			remaining -= copied;
+		const std::size_t count = maxSigDig + 1;
+		result.resize(signOffset + count);
+		if (signOffset != 0) {
+			result[0] = '-';
 		}
+		this->writeDecimalDigits(result.data() + signOffset, count);
 	}
 
 	// Special handling for zero.
@@ -156,8 +156,7 @@ std::string BigInt::toStringSci(const std::size_t maxSigDig, const bool pad) con
 		return result + "e+0";
 	}
 
-	const std::size_t signOffset = this->isNegative() ? 1 : 0;
-	std::size_t exponent = digCount - 1;
+	std::uintmax_t exponent = digCount - 1;
 
 	if (needsRounding) {
 		// Save the first discarded digit before truncating.
@@ -189,7 +188,7 @@ std::string BigInt::toStringSci(const std::size_t maxSigDig, const bool pad) con
 		}
 	}
 	else if (pad) {
-		result.append(maxSigDig - digCount, '0');
+		result.append(maxSigDig - static_cast<std::size_t>(digCount), '0');
 	}
 
 	if (result.size() > signOffset + 1) {
