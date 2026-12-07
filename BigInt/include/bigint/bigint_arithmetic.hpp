@@ -14,7 +14,7 @@ inline BigInt& BigInt::operator++() {
 
 inline BigInt BigInt::operator++(int) {
 	BigInt prev = *this;
-	this->operator+=(1);
+	++(*this);
 	return prev;
 }
 
@@ -24,7 +24,7 @@ inline BigInt& BigInt::operator--() {
 
 inline BigInt BigInt::operator--(int) {
 	BigInt prev = *this;
-	this->operator-=(1);
+	--(*this);
 	return prev;
 }
 
