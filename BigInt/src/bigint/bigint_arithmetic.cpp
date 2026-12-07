@@ -9,6 +9,7 @@
 #include <limits>
 #include <vector>
 #include <bit>
+#include <optional>
 
 // Addition, borrow handling and half-limb multiplication must fit in limb_t.
 static_assert(STORAGE_MAX <= ( std::numeric_limits<limb_t>::max() - 1 ) / 2,
@@ -227,63 +228,88 @@ BigInt BigInt::operator*(const BigInt& rhs) const {
 
 //------------------------Division------------------------------------
 
-
-BigInt BigInt::divide(const BigInt& rhs, const DivisionResult requestedResult) const {
+void BigInt::validateDivisor(const BigInt& rhs) {
 	if (rhs.isZero()) {
 		throw std::domain_error("Cannot divide by zero");
 	}
+}
 
-	const bool calculateQuotient = requestedResult == DivisionResult::Quotient;
-	if (isZero()) {
-		return BigInt();
+
+void BigInt::divide(
+	const BigInt& rhs,
+	BigInt* quotient,
+	BigInt* remainder
+) const {
+	// The caller supplies normalized operands, a nonzero
+	// divisor, and independent, zero-initialized destinations.
+
+	if (this->isZero()) {
+		return;
 	}
 
-	// Division by a unit magnitude never requires long division.
+	// Division by a unit magnitude.
 	if (rhs.getLimbCount() == 1 && rhs.getFirstLimb() == 1) {
-		if (!calculateQuotient) {
-			return BigInt();
+		if (quotient != nullptr) {
+			*quotient = *this;
+			quotient->m_bNegative =
+				m_bNegative != rhs.m_bNegative;
 		}
-		BigInt result = *this;
-		result.m_bNegative = m_bNegative != rhs.m_bNegative;
-		return result;
+
+		return;
 	}
 
-	const auto magnitudeOrder = compareMagnitude(rhs);
+	const auto magnitudeOrder = this->compareMagnitude(rhs);
+
+	// Dividend magnitude is smaller than divisor magnitude.
 	if (magnitudeOrder < 0) {
-		if (calculateQuotient) {
-			return BigInt();
+		if (remainder != nullptr) {
+			*remainder = *this;
 		}
-		return *this;
+
+		return;
 	}
+
+	// Equal magnitudes produce a quotient of +1 or -1
+	// and a remainder of zero.
 	if (magnitudeOrder == 0) {
-		if (!calculateQuotient) {
-			return BigInt();
+		if (quotient != nullptr) {
+			*quotient =
+				( m_bNegative != rhs.m_bNegative ) ? -1 : 1;
 		}
-		return BigInt(m_bNegative != rhs.m_bNegative ? -1 : 1);
+
+		return;
 	}
 
-	BigInt result;
-	if (calculateQuotient) {
-		result.m_lstDigits.assign(getLimbCount(), 0);
+	// Allocate quotient storage only when requested.
+	if (quotient != nullptr) {
+		quotient->m_lstDigits.assign(getLimbCount(), 0);
 	}
 
-	BigInt remainder;
+	// Reuse the remainder destination when available.
+	// Otherwise construct an internal scratch remainder.
+	std::optional<BigInt> scratchRemainder;
+
+	BigInt& partialRemainder =
+		remainder != nullptr
+			? *remainder
+			: scratchRemainder.emplace();
+
 	BigInt trialProduct;
 
-	// The magnitude helpers ignore signs, so the original operands need no copies.
 	for (std::size_t i = getLimbCount(); i > 0; --i) {
-		// Multiply the remainder by the storage radix and append the next limb.
+		// Multiply the partial remainder by the storage radix
+		// and append the next dividend limb.
 		const limb_t nextLimb = getLimb(i - 1);
-		if (remainder.isZero()) {
-			remainder.m_lstDigits.front() = nextLimb;
+
+		if (partialRemainder.isZero()) {
+			partialRemainder.m_lstDigits.front() = nextLimb;
 		}
 		else {
-			remainder.m_lstDigits.push_front(nextLimb);
+			partialRemainder.m_lstDigits.push_front(nextLimb);
 		}
 
 		// A smaller partial remainder gives a zero quotient limb.
-		// If requested, the quotient storage is already initialized to zero.
-		if (remainder.compareMagnitude(rhs) < 0) {
+		if (partialRemainder.compareMagnitude(rhs) < 0) {
 			continue;
 		}
 
@@ -291,10 +317,12 @@ BigInt BigInt::divide(const BigInt& rhs, const DivisionResult requestedResult) c
 		limb_t higherBound = STORAGE_MAX;
 
 		while (lowerBound < higherBound) {
-			const limb_t middle = lowerBound + ( higherBound - lowerBound ) / 2 + 1;
+			const limb_t middle =
+				lowerBound + ( higherBound - lowerBound ) / 2 + 1;
+
 			rhs.multiplyMagnitudeByLimb(middle, trialProduct);
 
-			if (trialProduct.compareMagnitude(remainder) <= 0) {
+			if (trialProduct.compareMagnitude(partialRemainder) <= 0) {
 				lowerBound = middle;
 			}
 			else {
@@ -302,29 +330,44 @@ BigInt BigInt::divide(const BigInt& rhs, const DivisionResult requestedResult) c
 			}
 		}
 
-		if (calculateQuotient) {
-			result.m_lstDigits[i - 1] = lowerBound;
+		if (quotient != nullptr) {
+			quotient->m_lstDigits[i - 1] = lowerBound;
 		}
 
 		if (lowerBound != 0) {
 			rhs.multiplyMagnitudeByLimb(lowerBound, trialProduct);
-			remainder.subtractMagnitude(trialProduct, false);
+
+			partialRemainder.subtractMagnitude(
+				trialProduct,
+				false
+			);
 		}
 	}
 
-	if (!calculateQuotient) {
-		// The magnitude is already normalized; preserve canonical zero.
-		remainder.m_bNegative = m_bNegative && !remainder.isZero();
-		return remainder;
+	// Apply the quotient sign and remove redundant leading limbs.
+	if (quotient != nullptr) {
+		quotient->m_bNegative =
+			m_bNegative != rhs.m_bNegative;
+
+		quotient->normalise();
 	}
 
-	result.m_bNegative = ( m_bNegative != rhs.m_bNegative );
-	result.normalise();
-	return result;
+	// A nonzero remainder inherits the dividend's sign.
+	if (remainder != nullptr) {
+		remainder->m_bNegative =
+			m_bNegative && !remainder->isZero();
+	}
 }
 
+
 BigInt BigInt::operator/(const BigInt& rhs) const {
-	return divide(rhs, DivisionResult::Quotient);
+	BigInt::validateDivisor(rhs);
+
+	BigInt quotient;
+
+	this->divide(rhs, &quotient, nullptr);
+
+	return quotient;
 }
 
 BigInt& BigInt::operator/=(const BigInt& rhs) {
@@ -333,10 +376,27 @@ BigInt& BigInt::operator/=(const BigInt& rhs) {
 	return *this;
 }
 
+bigint::DivModResult BigInt::divmod(const BigInt& rhs) const {
+	BigInt::validateDivisor(rhs);
+
+	bigint::DivModResult result;
+
+	this->divide(rhs, &result.quotient, &result.remainder);
+
+	return result;
+}
+
 //---------------------------MOD--------------------------------------
 
+
 BigInt BigInt::operator%(const BigInt& rhs) const {
-	return divide(rhs, DivisionResult::Remainder);
+	BigInt::validateDivisor(rhs);
+
+	BigInt remainder;
+
+	this->divide(rhs, nullptr, &remainder);
+
+	return remainder;
 }
 
 BigInt& BigInt::operator%=(const BigInt& rhs) {
@@ -409,10 +469,10 @@ BigInt& BigInt::operator<<=(const BigInt& count) {
 	if (this->isZero() || count.isZero()) {
 		return *this;
 	}
-	
+
 	// slap the user just in case
 	this->validateLeftShiftCapacity(count);
-	
+
 	//if it works, don't fix it
 	BigInt remaining = count;
 
@@ -453,7 +513,7 @@ BigInt& BigInt::operator>>=(const BigInt& count) {
 
 	if (count >= saturationThreshold) {
 		// just return -1 or 0 at this point, lol
-		this->copyFromInt((negative) ? -1 : 0);
+		this->copyFromInt(( negative ) ? -1 : 0);
 		return *this;
 	}
 
@@ -471,7 +531,7 @@ BigInt& BigInt::operator>>=(const BigInt& count) {
 	}
 
 	if (negative && discardedNonzero) {
-		--(*this);
+		--( *this );
 	}
 
 	return *this;

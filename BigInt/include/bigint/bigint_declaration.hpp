@@ -78,6 +78,10 @@ namespace bigint_test {
 	struct Inspector;
 }
 
+namespace bigint {
+	struct DivModResult;
+}
+
 
 /// @brief Signed arbitrary-precision integer backed by decimal magnitude limbs.
 /// @details Limbs are stored least significant first in base STORAGE_MASK, with a separate sign flag.
@@ -566,6 +570,8 @@ public:
 	[[nodiscard]] inline std::optional<T> toFloatExact() const;
 	
 	
+	[[nodiscard]] bigint::DivModResult divmod(const BigInt& rhs) const;
+	
 private:
 	/// @brief Compares two magnitudes independently of their signs.
 	/// @param rhs Right-hand operand.
@@ -632,20 +638,9 @@ private:
 	/// @note Passing validation does not guarantee sufficient storage resources.
 	inline void validateLeftShiftCapacity(const BigInt& count) const;
 	
-	/// @brief Selects the result of the shared integer division algorithm.
-	enum class DivisionResult {
-		Quotient, ///< Integer quotient truncated toward zero.
-		Remainder ///< Remainder with the dividend's sign when nonzero.
-	};
+	static void validateDivisor(const BigInt& rhs);
 
-	/// @brief Calculates either the quotient or remainder using shared long division.
-	/// @param rhs Divisor.
-	/// @param requestedResult Selects which result to return.
-	/// @pre Both operands are normalized.
-	/// @return Independent, normalized result; neither operand is modified.
-	/// @throws std::domain_error If rhs is zero.
-	/// @note The full quotient limb buffer is not allocated for a remainder-only calculation.
-	[[nodiscard]] BigInt divide(const BigInt& rhs, DivisionResult requestedResult) const;
+	void divide(const BigInt& rhs,BigInt* quotient,BigInt* remainder) const;
 
 	/// @brief Replaces the value with a normalized integral value.
 	/// @tparam T Integral operand type.
@@ -742,5 +737,11 @@ private:
 	friend inline std::istream& operator>>(std::istream& is, BigInt& value);
 };
 
+namespace bigint {
+	struct DivModResult {
+		BigInt quotient;
+		BigInt remainder;
+	};
+}
 
 #endif //CSC_481_BIGINT_BIGINT_DECLARATION_HPP
