@@ -196,6 +196,14 @@ public:
 	/// @return Independent, normalized difference; neither operand is modified.
 	[[nodiscard]] BigInt operator-(const BigInt& rhs) const;
 
+	inline BigInt& operator++();
+
+	inline BigInt operator++(int);
+
+	inline BigInt& operator--();
+
+	inline BigInt operator--(int);
+
 	/// @brief Multiplies this BigInt by rhs in place.
 	/// @param rhs Right-hand operand.
 	/// @pre Both operands are normalized.
@@ -456,14 +464,6 @@ public:
 	/// @throws std::runtime_error If decimal formatting fails.
 	template <std::floating_point T>
 	[[nodiscard]] bool operator==(const T num) const;
-	
-	inline BigInt& operator++();
-
-	inline BigInt operator++(int);
-
-	inline BigInt& operator--();
-
-	inline BigInt operator--(int);
 
 private:
 	/// @brief Compares two magnitudes independently of their signs.
