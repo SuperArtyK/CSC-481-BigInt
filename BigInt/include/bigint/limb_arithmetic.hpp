@@ -54,6 +54,34 @@ namespace bigint {
 		limb_t carry;
 	};
 
+
+	[[nodiscard]] constexpr LimbShiftResult shiftLimbLeft(
+		const limb_t limb,
+		const unsigned int bits,
+		const limb_t carry
+	) noexcept {
+		const limb_t factor = limb_t{1} << bits;
+		const limb_t divisor = STORAGE_MASK / factor;
+
+		return {
+			( limb % divisor ) * factor + carry,
+			limb / divisor
+		};
+	}
+
+	[[nodiscard]] constexpr LimbShiftResult shiftLimbRight(
+		const limb_t limb,
+		const unsigned int bits,
+		const limb_t carry
+	) noexcept {
+		const limb_t factor = limb_t{1} << bits;
+		const limb_t multiplier = STORAGE_MASK / factor;
+
+		return {
+			carry * multiplier + limb / factor,
+			limb % factor
+		};
+	}
 }
 
 #endif // CSC_481_BIGINT_LIMB_ARITHMETIC_HPP
