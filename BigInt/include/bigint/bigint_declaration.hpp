@@ -559,6 +559,10 @@ public:
 	template <std::integral T>
 	[[nodiscard]] std::optional<T> toInt() const noexcept;
 	
+	template <std::floating_point T>
+	[[nodiscard]] std::optional<T> toFloat() const;
+
+	
 private:
 	/// @brief Compares two magnitudes independently of their signs.
 	/// @param rhs Right-hand operand.
