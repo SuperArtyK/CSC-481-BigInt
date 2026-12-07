@@ -35,27 +35,33 @@ std::strong_ordering BigInt::operator<=>(const BigInt& b) const {
 		return ( this->isNegative() ) ? std::strong_ordering::less : std::strong_ordering::greater;
 	}
 
-	//now digit length
-	std::strong_ordering result = this->getLimbCount() <=> b.getLimbCount();
-
-	if (result == std::strong_ordering::equal) {
-		auto lhs = this->m_lstDigits.crbegin();
-		auto rhs = b.m_lstDigits.crbegin();
-		const auto end = this->m_lstDigits.crend();
-
-		for (; lhs != end; ++lhs, ++rhs) {
-			result = *lhs <=> *rhs;
-
-			if (result != std::strong_ordering::equal) {
-				break;
-			}
-		}
-	}
+	const std::strong_ordering result = this->compareMagnitude(b);
 
 	if (this->isNegative()) {
 		return 0 <=> result;
 	}
 	return result;
+}
+
+
+std::strong_ordering BigInt::compareMagnitude(const BigInt& rhs) const noexcept {
+	const auto countOrder = this->getLimbCount() <=> rhs.getLimbCount();
+	if (countOrder != 0) {
+		return countOrder;
+	}
+
+	auto left = this->m_lstDigits.crbegin();
+	auto right = rhs.m_lstDigits.crbegin();
+	const auto end = this->m_lstDigits.crend();
+
+	for (; left != end; ++left, ++right) {
+		const auto limbOrder = *left <=> *right;
+		if (limbOrder != 0) {
+			return limbOrder;
+		}
+	}
+
+	return std::strong_ordering::equal;
 }
 
 
@@ -89,7 +95,7 @@ bool BigInt::operator==(const std::string_view str) const {
 	if (validation.status != bigint::StrValidation::ValStatus::Valid
 		|| !validation.decPart.empty()) {
 		return false;
-		}
+	}
 
 	return this->compareDecimalString(
 		validation.intPart,
@@ -98,12 +104,13 @@ bool BigInt::operator==(const std::string_view str) const {
 	) == 0;
 }
 
-std::strong_ordering BigInt::compareDecimalString( std::string_view intPart, const bool negative, const bool hasFraction) const noexcept {
+std::strong_ordering BigInt::compareDecimalString(std::string_view intPart, const bool negative,
+                                                  const bool hasFraction) const noexcept {
 	// Compare signs.
 	if (this->isNegative() != negative) {
 		return negative
-			? std::strong_ordering::greater
-			: std::strong_ordering::less;
+			       ? std::strong_ordering::greater
+			       : std::strong_ordering::less;
 	}
 
 	// Compare magnitude lengths.
@@ -140,6 +147,6 @@ std::strong_ordering BigInt::compareDecimalString( std::string_view intPart, con
 		result = std::strong_ordering::less;
 	}
 
-	finish:
-		return negative ? 0 <=> result : result;
+finish:
+	return negative ? 0 <=> result : result;
 }

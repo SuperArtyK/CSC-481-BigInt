@@ -168,6 +168,80 @@ public:
 	/// @note Invalid input preserves the previous representation; successful assignment normalizes it.
 	BigInt& operator=(const std::string_view str);
 
+	/// @brief Adds rhs to this BigInt in place.
+	/// @param rhs Right-hand operand.
+	/// @pre Both operands are normalized.
+	/// @return Reference to this BigInt containing the normalized sum.
+	/// @note Self-addition is supported.
+	/// @note Resource failures may leave this BigInt non-normalized or with a changed value.
+	BigInt& operator+=(const BigInt& rhs);
+
+	/// @brief Calculates the exact sum of two BigInt values.
+	/// @param rhs Right-hand operand.
+	/// @pre Both operands are normalized.
+	/// @return Independent, normalized sum; neither operand is modified.
+	[[nodiscard]] BigInt operator+(const BigInt& rhs) const;
+
+	/// @brief Subtracts rhs from this BigInt in place.
+	/// @param rhs Right-hand operand.
+	/// @pre Both operands are normalized.
+	/// @return Reference to this BigInt containing the normalized difference.
+	/// @note Self-subtraction produces canonical zero.
+	/// @note Resource failures may leave this BigInt non-normalized or with a changed value.
+	BigInt& operator-=(const BigInt& rhs);
+
+	/// @brief Calculates the exact difference of two BigInt values.
+	/// @param rhs Right-hand operand.
+	/// @pre Both operands are normalized.
+	/// @return Independent, normalized difference; neither operand is modified.
+	[[nodiscard]] BigInt operator-(const BigInt& rhs) const;
+
+	/// @brief Multiplies this BigInt by rhs in place.
+	/// @param rhs Right-hand operand.
+	/// @pre Both operands are normalized.
+	/// @return Reference to this BigInt containing the normalized product.
+	/// @throws std::length_error If intermediate product storage exceeds container capacity.
+	/// @note Self-multiplication is supported.
+	BigInt& operator*=(const BigInt& rhs);
+
+	/// @brief Calculates the exact product of two BigInt values.
+	/// @param rhs Right-hand operand.
+	/// @pre Both operands are normalized.
+	/// @return Independent, normalized product; neither operand is modified.
+	/// @throws std::length_error If intermediate product storage exceeds container capacity.
+	[[nodiscard]] BigInt operator*(const BigInt& rhs) const;
+
+	/// @brief Divides this BigInt by rhs in place, truncating toward zero.
+	/// @param rhs Divisor.
+	/// @pre Both operands are normalized.
+	/// @return Reference to this BigInt containing the normalized quotient.
+	/// @throws std::domain_error If rhs is zero; this BigInt remains unchanged.
+	/// @note Self-division of a nonzero value produces one.
+	BigInt& operator/=(const BigInt& rhs);
+
+	/// @brief Calculates the integer quotient of two BigInt values.
+	/// @param rhs Divisor.
+	/// @pre Both operands are normalized.
+	/// @return Independent, normalized quotient truncated toward zero; neither operand is modified.
+	/// @throws std::domain_error If rhs is zero.
+	[[nodiscard]] BigInt operator/(const BigInt& rhs) const;
+
+	/// @brief Replaces this BigInt with its remainder after division by rhs.
+	/// @param rhs Divisor.
+	/// @pre Both operands are normalized.
+	/// @return Reference to this BigInt containing the normalized remainder.
+	/// @throws std::domain_error If rhs is zero; this BigInt remains unchanged.
+	/// @note A nonzero remainder has the sign of the original dividend. Self-remainder of a nonzero value produces zero.
+	BigInt& operator%=(const BigInt& rhs);
+
+	/// @brief Calculates the integer remainder after division by rhs.
+	/// @param rhs Divisor.
+	/// @pre Both operands are normalized.
+	/// @return Independent, normalized remainder; neither operand is modified.
+	/// @throws std::domain_error If rhs is zero.
+	/// @note A nonzero remainder has the sign of the dividend; the quotient truncates toward zero.
+	[[nodiscard]] BigInt operator%(const BigInt& rhs) const;
+
 	/// @brief Replaces the representation with canonical zero.
 	/// @param shrink If true, requests release of unused storage.
 	/// @note On allocation or capacity failure the object may be left non-normalized or empty.
@@ -331,7 +405,7 @@ public:
 	/// @pre The BigInt is normalized.
 	/// @return Exact strong ordering, without narrowing the BigInt.
 	/// @throws std::logic_error If the BigInt is not normalized.
-	template <std::integral T> 
+	template <std::integral T>
 	[[nodiscard]] std::strong_ordering operator<=>(const T num) const;
 
 	/// @brief Tests exact numerical equality with an integral operand.
@@ -359,7 +433,7 @@ public:
 	/// @note Malformed or empty text and nonzero fractional magnitudes compare unequal.
 	/// @throws std::logic_error If the BigInt is not normalized.
 	[[nodiscard]] bool operator==(const std::string_view str) const;
-	
+
 	/// @brief Compares the numerical value with a floating-point operand.
 	/// @tparam T Floating-point operand type.
 	/// @param num Value to compare against.
@@ -371,7 +445,7 @@ public:
 	/// @throws std::runtime_error If decimal formatting fails.
 	template <std::floating_point T>
 	[[nodiscard]] std::partial_ordering operator<=>(const T num) const;
-	
+
 	/// @brief Tests exact numerical equality with a floating-point operand.
 	/// @tparam T Floating-point operand type.
 	/// @param num Value to compare against.
@@ -382,8 +456,47 @@ public:
 	/// @throws std::runtime_error If decimal formatting fails.
 	template <std::floating_point T>
 	[[nodiscard]] bool operator==(const T num) const;
-	
+
 private:
+	/// @brief Compares two magnitudes independently of their signs.
+	/// @param rhs Right-hand operand.
+	/// @pre Both operands are normalized.
+	/// @return Strong ordering of the magnitude of this BigInt relative to rhs.
+	[[nodiscard]] std::strong_ordering compareMagnitude(const BigInt& rhs) const noexcept;
+
+	/// @brief Adds rhs's magnitude to this magnitude without changing the sign.
+	/// @param rhs Right-hand operand; may alias this BigInt.
+	/// @pre Both operands are normalized.
+	void addMagnitude(const BigInt& rhs);
+
+	/// @brief Replaces this magnitude with the absolute difference of the magnitudes.
+	/// @param rhs Right-hand operand.
+	/// @param rhsGreater True if rhs's magnitude is strictly greater than this magnitude.
+	/// @pre Both operands are normalized and rhsGreater correctly describes their magnitude ordering.
+	/// @note Preserves the original sign unless the result is canonical zero.
+	void subtractMagnitude(const BigInt& rhs, bool rhsGreater);
+
+	/// @brief Adds or subtracts rhs in place using signed magnitude arithmetic.
+	/// @param rhs Right-hand operand; may alias this BigInt.
+	/// @param subtract True for subtraction; false for addition.
+	/// @pre Both operands are normalized.
+	void addOrSubtract(const BigInt& rhs, bool subtract);
+
+	/// @brief Selects the result of the shared integer division algorithm.
+	enum class DivisionResult {
+		Quotient, ///< Integer quotient truncated toward zero.
+		Remainder ///< Remainder with the dividend's sign when nonzero.
+	};
+
+	/// @brief Calculates either the quotient or remainder using shared long division.
+	/// @param rhs Divisor.
+	/// @param requestedResult Selects which result to return.
+	/// @pre Both operands are normalized.
+	/// @return Independent, normalized result; neither operand is modified.
+	/// @throws std::domain_error If rhs is zero.
+	/// @note The full quotient limb buffer is not allocated for a remainder-only calculation.
+	[[nodiscard]] BigInt divide(const BigInt& rhs, DivisionResult requestedResult) const;
+
 	/// @brief Replaces the value with a normalized integral value.
 	/// @tparam T Integral operand type.
 	/// @param num Value to convert exactly.
@@ -425,7 +538,7 @@ private:
 	/// @return Exact limb value.
 	/// @note Does not validate digits or check overflow.
 	[[nodiscard]] static constexpr limb_t parseDecimalLimb(const std::string_view str) noexcept;
-	
+
 	/// @brief Converts a compile-time fixed-width decimal digit group into an integer.
 	/// @tparam K Number of digits; must be between one and LIMB_DIGITS.
 	/// @param ptr Pointer to at least K valid decimal digits.
@@ -442,8 +555,9 @@ private:
 	/// @pre A zero operand (intPart == "0" and no fraction) must be nonnegative.
 	/// @return Exact strong ordering of this value relative to the prepared decimal operand.
 	/// @note Does not validate the supplied components or construct a temporary BigInt.
-	[[nodiscard]] std::strong_ordering compareDecimalString(std::string_view intPart, bool negative, bool hasFraction) const noexcept;
-	
+	[[nodiscard]] std::strong_ordering compareDecimalString(std::string_view intPart, bool negative,
+	                                                        bool hasFraction) const noexcept;
+
 	/// Magnitude limbs stored least significant first.
 	/// @see limb_t
 	std::deque<limb_t> m_lstDigits;
@@ -477,8 +591,6 @@ private:
 	/// @see BigInt::copyFromString()
 	friend inline std::istream& operator>>(std::istream& is, BigInt& value);
 };
-
-
 
 
 #endif //CSC_481_BIGINT_BIGINT_DECLARATION_HPP

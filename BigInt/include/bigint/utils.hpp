@@ -62,8 +62,8 @@ namespace bigint {
 	struct StrValidation {
 		/// @brief Classification of the supplied text.
 		enum class ValStatus : int {
-			Valid,   ///< Syntactically valid decimal number.
-			Empty,   ///< Empty or ASCII-space/tab-only input.
+			Valid, ///< Syntactically valid decimal number.
+			Empty, ///< Empty or ASCII-space/tab-only input.
 			Invalid, ///< Malformed numeric text.
 		};
 
