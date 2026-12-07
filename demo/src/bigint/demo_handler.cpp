@@ -30,6 +30,22 @@ bool showDigits(const std::string& equation, std::string& varName) {
     return false;
 }
 
+bool showScientific(const std::string& equation, std::string& varName, std::size_t&givenPrecision, bool& pad) {
+    static const std::regex showScientific_pattern(R"(^\s*@showScientific[ \t]+([a-zA-Z]_[a-zA-Z0-9_)*)(?:[0-9]+|pad))?(?:[ \t] +(pad))?[ \t]*$)", std::regex_constants::icase);
+    std::smatch match;
+    std::regex_match(equation, showScientific_pattern);
+    if (!std::regex_match(equation, match, showScientific_pattern)) {
+        return false;
+    }
+    //Implement variables (commented varName since it isn't used yet to pass test :p
+    //varName = match(1).str();
+    givenPrecision = 20;
+    pad = false;
+
+    //ToDo add the rest of the code
+    return false;
+}
+
 bool dumpVars(const std::string& equation) {
     static const std::regex dumpVars_pattern(R"(\s*@dumpvars\s*)", std::regex_constants::icase);
     return std::regex_match(equation, dumpVars_pattern);

@@ -49,7 +49,7 @@ int main()
             try
             {
                 int value = calc.getVariable(varName);
-                std::cout << varName << "=" << value << std::endl; 
+                std::cout << varName << "=" << value << std::endl;
                 //std::cout << varName << "=" << calc.toStringDec() << std::endl;
 
             }
@@ -58,6 +58,9 @@ int main()
                 std::cerr << "ERROR:" << error.what() << std::endl;
             }
         }
+
+        //ToDo: Do @showScientific here
+
         std::smatch parts;
         if (!std::regex_match(equation, parts, format))
         {
@@ -87,6 +90,5 @@ int main()
 
         std::cout << "ans = " << ans << std::endl;
     }
-
     return 0;
 }

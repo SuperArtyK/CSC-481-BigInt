@@ -12,6 +12,7 @@ bool exitCommand(const std::string& equation);
 bool showVar(const std::string& equation, std::string& varName);
 bool dumpVars(const std::string& equation);
 bool showDigits(const std::string& equation, std::string& varName);
+bool showScientific(const std::string& equation, std::string& varName, std::size_t& givenPrecision, bool& pad);
 
 class Calculator {
 private:
