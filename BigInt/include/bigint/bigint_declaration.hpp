@@ -546,6 +546,10 @@ public:
 	template <std::floating_point T>
 	BigInt operator>>(T) const = delete;
 
+	[[nodiscard]] bool isEven() const noexcept;
+	[[nodiscard]] bool isOdd() const noexcept;
+	
+	
 private:
 	/// @brief Compares two magnitudes independently of their signs.
 	/// @param rhs Right-hand operand.

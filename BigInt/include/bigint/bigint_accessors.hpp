@@ -61,6 +61,15 @@ inline bool BigInt::isZero() const noexcept {
 	return this->getLimbCount() == 1 && this->getFirstLimb() == 0;
 }
 
+
+inline bool BigInt::isEven() const noexcept {
+	return this->getFirstLimb() % 2 == 0;
+}
+
+inline bool BigInt::isOdd() const noexcept {
+	return !this->isEven();
+}
+
 inline void BigInt::setNegative(const bool neg) {
 	cdbg << "Setting negative to " << bigint::boolToString(neg);
 	this->m_bNegative = neg;
