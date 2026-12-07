@@ -35,27 +35,33 @@ std::strong_ordering BigInt::operator<=>(const BigInt& b) const {
 		return ( this->isNegative() ) ? std::strong_ordering::less : std::strong_ordering::greater;
 	}
 
-	//now digit length
-	std::strong_ordering result = this->getLimbCount() <=> b.getLimbCount();
-
-	if (result == std::strong_ordering::equal) {
-		auto lhs = this->m_lstDigits.crbegin();
-		auto rhs = b.m_lstDigits.crbegin();
-		const auto end = this->m_lstDigits.crend();
-
-		for (; lhs != end; ++lhs, ++rhs) {
-			result = *lhs <=> *rhs;
-
-			if (result != std::strong_ordering::equal) {
-				break;
-			}
-		}
-	}
+	const std::strong_ordering result = this->compareMagnitude(b);
 
 	if (this->isNegative()) {
 		return 0 <=> result;
 	}
 	return result;
+}
+
+
+std::strong_ordering BigInt::compareMagnitude(const BigInt& rhs) const noexcept {
+	const auto countOrder = this->getLimbCount() <=> rhs.getLimbCount();
+	if (countOrder != 0) {
+		return countOrder;
+	}
+
+	auto left = this->m_lstDigits.crbegin();
+	auto right = rhs.m_lstDigits.crbegin();
+	const auto end = this->m_lstDigits.crend();
+
+	for (; left != end; ++left, ++right) {
+		const auto limbOrder = *left <=> *right;
+		if (limbOrder != 0) {
+			return limbOrder;
+		}
+	}
+
+	return std::strong_ordering::equal;
 }
 
 

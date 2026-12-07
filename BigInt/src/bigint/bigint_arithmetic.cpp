@@ -23,23 +23,7 @@ BigInt &BigInt::operator+=(const BigInt &rhs) {
         BigInt result;
         constexpr limb_t chunkBase = STORAGE_MASK;
         result.m_lstDigits.clear();
-        bool rhsGreater = false;
-        bool equal = false;
-
-        if (getLimbCount() != rhs.getLimbCount()) {
-            rhsGreater = (getLimbCount() < rhs.getLimbCount());
-        } else {
-            bool foundDifference = false;
-
-            for (std::size_t i = getLimbCount(); i > 0; --i) {
-                if (getLimb(i - 1) != rhs.getLimb(i - 1)) {
-                    rhsGreater = (getLimb(i - 1) < rhs.getLimb(i - 1));
-                    foundDifference = true;
-                    break;
-                }
-            }
-            equal = !foundDifference;
-        }
+        const auto magnitudeOrder = this->compareMagnitude(rhs);
 
         //addition algo
 
@@ -61,10 +45,11 @@ BigInt &BigInt::operator+=(const BigInt &rhs) {
             result.m_bNegative = m_bNegative;
         }
         //returns 0 since identical nums but different signs
-        else if (equal) {
+        else if (magnitudeOrder == 0) {
             result.m_lstDigits.push_back(0);
             result.m_bNegative = false;
         } else {
+            const bool rhsGreater = magnitudeOrder < 0;
             const BigInt &larger = rhsGreater ? rhs : *this;
             const BigInt &smaller = rhsGreater ? *this : rhs;
             limb_t borrowOver = 0;
@@ -190,26 +175,6 @@ BigInt BigInt::divide(const BigInt& rhs, const DivisionResult requestedResult) c
     dividend.setNegative(false);
     divisor.setNegative(false);
 
-    const auto compareMag = [](const BigInt& left, const BigInt& right) {
-        if (left.getLimbCount() < right.getLimbCount()) {
-            return -1;
-        }
-        if (left.getLimbCount() > right.getLimbCount()) {
-            return 1;
-        }
-
-        for (std::size_t i = left.getLimbCount(); i > 0; --i) {
-            if (left.getLimb(i - 1) < right.getLimb(i - 1)) {
-                return -1;
-            }
-            if (left.getLimb(i - 1) > right.getLimb(i - 1)) {
-                return 1;
-            }
-        }
-
-        return 0;
-    };
-
     const auto subtractMag = [](BigInt& larger, const BigInt& smaller) {
         limb_t borrow = 0;
 
@@ -254,7 +219,7 @@ BigInt BigInt::divide(const BigInt& rhs, const DivisionResult requestedResult) c
 
         // A smaller partial remainder gives a zero quotient limb.
         // If requested, the quotient storage is already initialized to zero.
-        if (compareMag(remainder, divisor) < 0) {
+        if (remainder.compareMagnitude(divisor) < 0) {
             continue;
         }
 
@@ -265,7 +230,7 @@ BigInt BigInt::divide(const BigInt& rhs, const DivisionResult requestedResult) c
             const limb_t middle = lowerBound + (higherBound - lowerBound) / 2 + 1;
             const BigInt trialProduct = divisor * BigInt(middle);
 
-            if (compareMag(trialProduct, remainder) <= 0) {
+            if (trialProduct.compareMagnitude(remainder) <= 0) {
                 lowerBound = middle;
             } else {
                 higherBound = middle - 1;

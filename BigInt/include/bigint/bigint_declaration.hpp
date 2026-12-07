@@ -456,6 +456,12 @@ public:
 	[[nodiscard]] bool operator==(const T num) const;
 	
 private:
+	/// @brief Compares two magnitudes independently of their signs.
+	/// @param rhs Right-hand operand.
+	/// @pre Both operands are normalized.
+	/// @return Strong ordering of the magnitude of this BigInt relative to rhs.
+	[[nodiscard]] std::strong_ordering compareMagnitude(const BigInt& rhs) const noexcept;
+
 	/// @brief Selects the result of the shared integer division algorithm.
 	enum class DivisionResult {
 		Quotient, ///< Integer quotient truncated toward zero.
