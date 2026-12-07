@@ -546,8 +546,12 @@ public:
 	template <std::floating_point T>
 	BigInt operator>>(T) const = delete;
 
-	[[nodiscard]] bool isEven() const noexcept;
-	[[nodiscard]] bool isOdd() const noexcept;
+	[[nodiscard]] inline bool isEven() const noexcept;
+	
+	[[nodiscard]] inline bool isOdd() const noexcept;
+	
+	[[nodiscard]] inline int sign() const noexcept;
+	
 	
 	
 private:

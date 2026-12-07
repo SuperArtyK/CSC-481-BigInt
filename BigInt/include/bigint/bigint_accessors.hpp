@@ -70,6 +70,10 @@ inline bool BigInt::isOdd() const noexcept {
 	return !this->isEven();
 }
 
+inline int BigInt::sign() const noexcept {
+	return (this->isZero()) ? 0 : (this->isNegative()) ? -1 : 1;
+}
+
 inline void BigInt::setNegative(const bool neg) {
 	cdbg << "Setting negative to " << bigint::boolToString(neg);
 	this->m_bNegative = neg;
