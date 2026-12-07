@@ -22,10 +22,20 @@ inline std::size_t BigInt::getLimbCount() const noexcept {
 }
 
 inline std::uintmax_t BigInt::getDigitCount() const noexcept {
-	if (this->getLimbCount() > LIMB_DIGITCOUNT_MAX) {
+	const auto fullLimbs =
+		static_cast<std::uintmax_t>(this->getLimbCount() - 1);
+
+	const auto leadingDigits =
+		bigint::digitCount(this->getLastLimb());
+
+	constexpr auto maxCount =
+		std::numeric_limits<std::uintmax_t>::max();
+
+	if (fullLimbs > (maxCount - leadingDigits) / LIMB_DIGITS) {
 		return 0;
 	}
-	return ( this->getLimbCount() - 1 ) * LIMB_DIGITS + bigint::digitCount(this->getLastLimb());
+
+	return fullLimbs * LIMB_DIGITS + leadingDigits;
 }
 
 inline limb_t BigInt::getLimb(const std::size_t index) const noexcept {
@@ -163,6 +173,21 @@ constexpr limb_t BigInt::parseFixedDecimalDigits(const char* ptr) noexcept {
 	}
 
 	return value;
+}
+
+inline BigInt BigInt::getDigitCountExact() const {
+	const auto nativeCount = this->getDigitCount();
+
+	if (nativeCount != 0) {
+		return BigInt(nativeCount);
+	}
+
+	BigInt count = this->getLimbCount() - 1;
+
+	count *= LIMB_DIGITS;
+	count += bigint::digitCount(this->getLastLimb());
+
+	return count;
 }
 
 #endif //CSC_481_BIGINT_BIGINT_ACCESSORS_HPP

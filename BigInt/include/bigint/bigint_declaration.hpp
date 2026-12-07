@@ -282,6 +282,8 @@ public:
 	/// @return Digit count (one for zero), or zero if the limb count exceeds LIMB_DIGITCOUNT_MAX.
 	/// @see LIMB_DIGITCOUNT_MAX
 	[[nodiscard]] inline std::uintmax_t getDigitCount() const noexcept;
+	
+	[[nodiscard]] inline BigInt getDigitCountExact() const;
 
 	/// @brief Retrieves the limb value at the given index, 0-based
 	/// @param index Zero-based limb index, least significant first.
