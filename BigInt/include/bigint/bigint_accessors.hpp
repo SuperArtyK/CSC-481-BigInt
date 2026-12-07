@@ -81,7 +81,7 @@ inline void BigInt::swap(BigInt& other) noexcept {
 
 //why not
 inline bool BigInt::isPositive() const noexcept {
-	return !this->isNegative();
+	return !this->isNegative() && !this->isZero();
 }
 
 inline void BigInt::setNegative(const bool neg) {
