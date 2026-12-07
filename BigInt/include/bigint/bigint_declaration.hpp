@@ -456,15 +456,14 @@ public:
 	/// @throws std::runtime_error If decimal formatting fails.
 	template <std::floating_point T>
 	[[nodiscard]] bool operator==(const T num) const;
-
 	
-	BigInt& operator++();
+	inline BigInt& operator++();
 
-	BigInt operator++(int);
+	inline BigInt operator++(int);
 
-	BigInt& operator--();
+	inline BigInt& operator--();
 
-	BigInt operator--(int);
+	inline BigInt operator--(int);
 
 private:
 	/// @brief Compares two magnitudes independently of their signs.
