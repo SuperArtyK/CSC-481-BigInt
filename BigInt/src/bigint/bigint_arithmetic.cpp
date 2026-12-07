@@ -239,11 +239,21 @@ BigInt BigInt::operator/(const BigInt& rhs) const {
     result.m_lstDigits.assign(dividend.getLimbCount(), 0);
 
     BigInt remainder;
-    const BigInt chunkBase(STORAGE_MASK);
 
     for (std::size_t i = dividend.getLimbCount(); i > 0; --i) {
-        remainder =
-            remainder * chunkBase + BigInt(dividend.getLimb(i - 1));
+        // Multiply the remainder by the storage radix and append the next limb.
+        const limb_t nextLimb = dividend.getLimb(i - 1);
+        if (remainder.isZero()) {
+            remainder.m_lstDigits.front() = nextLimb;
+        } else {
+            remainder.m_lstDigits.push_front(nextLimb);
+        }
+
+        // A smaller partial remainder gives a zero quotient limb.
+        // The quotient storage is already initialized to zero.
+        if (compareMag(remainder, divisor) < 0) {
+            continue;
+        }
 
         limb_t lowerBound = 0;
         limb_t higherBound = STORAGE_MAX;
