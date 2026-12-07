@@ -425,11 +425,53 @@ BigInt& BigInt::operator<<=(const BigInt& count) {
 }
 
 BigInt BigInt::operator<<(const BigInt& count) const {
-	validateShiftCount(count);
+	BigInt::validateShiftCount(count);
 
 	BigInt result = *this;
 	// eh, this will double-check I know. But it will be after the costly allocation!
 	result <<= count;
 
 	return result;
+}
+
+BigInt& BigInt::operator>>=(const BigInt& count) {
+	BigInt::validateShiftCount(count);
+
+	if (this->isZero() || count.isZero()) {
+		return *this;
+	}
+
+	const bool negative = this->isNegative();
+
+	constexpr auto limbBitWidth = std::bit_width(STORAGE_MAX);
+
+	BigInt saturationThreshold = this->getLimbCount() - 1;
+
+	saturationThreshold *= limbBitWidth;
+	saturationThreshold += std::bit_width(getLastLimb());
+
+	if (count >= saturationThreshold) {
+		// just return -1 or 0 at this point, lol
+		this->copyFromInt((negative) ? -1 : 0);
+		return *this;
+	}
+
+	BigInt remaining = count;
+	bool discardedNonzero = false;
+
+	while (!remaining.isZero()) {
+		const unsigned int bits = BigInt::consumeShiftChunk(remaining);
+
+		discardedNonzero |= shiftMagnitudeRight(bits);
+
+		if (this->isZero()) {
+			break;
+		}
+	}
+
+	if (negative && discardedNonzero) {
+		--(*this);
+	}
+
+	return *this;
 }
