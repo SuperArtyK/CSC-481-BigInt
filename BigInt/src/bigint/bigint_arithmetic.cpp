@@ -170,6 +170,35 @@ BigInt BigInt::divide(const BigInt& rhs, const DivisionResult requestedResult) c
         throw std::domain_error("Cannot divide by zero");
     }
 
+    const bool calculateQuotient = requestedResult == DivisionResult::Quotient;
+    if (isZero()) {
+        return BigInt();
+    }
+
+    // Division by a unit magnitude never requires long division.
+    if (rhs.getLimbCount() == 1 && rhs.getFirstLimb() == 1) {
+        if (!calculateQuotient) {
+            return BigInt();
+        }
+        BigInt result = *this;
+        result.m_bNegative = m_bNegative != rhs.m_bNegative;
+        return result;
+    }
+
+    const auto magnitudeOrder = compareMagnitude(rhs);
+    if (magnitudeOrder < 0) {
+        if (calculateQuotient) {
+            return BigInt();
+        }
+        return *this;
+    }
+    if (magnitudeOrder == 0) {
+        if (!calculateQuotient) {
+            return BigInt();
+        }
+        return BigInt(m_bNegative != rhs.m_bNegative ? -1 : 1);
+    }
+
     BigInt dividend = *this;
     BigInt divisor = rhs;
     dividend.setNegative(false);
@@ -200,7 +229,6 @@ BigInt BigInt::divide(const BigInt& rhs, const DivisionResult requestedResult) c
         larger.normalise();
     };
 
-    const bool calculateQuotient = requestedResult == DivisionResult::Quotient;
     BigInt result;
     if (calculateQuotient) {
         result.m_lstDigits.assign(dividend.getLimbCount(), 0);
