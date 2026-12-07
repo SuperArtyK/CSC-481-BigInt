@@ -545,6 +545,8 @@ private:
 	
 	inline static void validateShiftCount(const BigInt& count);
 	
+	inline void validateLeftShiftCapacity(const BigInt& count) const;
+	
 	/// @brief Selects the result of the shared integer division algorithm.
 	enum class DivisionResult {
 		Quotient, ///< Integer quotient truncated toward zero.
