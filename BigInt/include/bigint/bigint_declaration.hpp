@@ -552,7 +552,7 @@ public:
 	
 	[[nodiscard]] inline int sign() const noexcept;
 	
-	
+	inline void swap(BigInt& other) noexcept;
 	
 private:
 	/// @brief Compares two magnitudes independently of their signs.
