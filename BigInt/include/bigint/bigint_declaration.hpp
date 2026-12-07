@@ -24,6 +24,7 @@
 #include <string>
 #include <string_view>
 #include <utility>
+#include <type_traits>
 #include <compare>
 #include <optional>
 
@@ -106,7 +107,11 @@ public:
 	/// @brief Moves the stored representation without normalization.
 	/// @param bint Source object.
 	/// @note The source remains valid but its remaining representation and value are unspecified.
-	BigInt(BigInt&& bint) noexcept;
+	/// @note Nonthrowing only if diagnostics are disabled and storage move construction is nonthrowing.
+	/// @warning With diagnostics enabled, output may throw after storage has been transferred.
+	BigInt(BigInt&& bint) noexcept(
+		DEBUGMODE == 0 && std::is_nothrow_move_constructible_v<std::deque<limb_t>>
+	);
 
 	/// @brief Constructs a normalized BigInt from an integral value.
 	/// @tparam T Integral operand type.
@@ -141,8 +146,9 @@ public:
 	/// @brief Moves the stored representation without normalization.
 	/// @param bint Source object.
 	/// @return Reference to this object.
-	/// @note Self-move assignment is a no-op; otherwise the source's remaining representation is unspecified.
-	BigInt& operator=(BigInt&& bint) noexcept;
+	/// @note Self-move assignment preserves the representation; otherwise the source's remaining representation is unspecified.
+	/// @note Nonthrowing with diagnostics disabled. Enabled diagnostic output may throw before mutation.
+	BigInt& operator=(BigInt&& bint) noexcept(DEBUGMODE == 0);
 
 	/// @brief Replaces the value with a normalized integral value.
 	/// @tparam T Integral operand type.

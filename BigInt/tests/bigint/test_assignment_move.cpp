@@ -12,7 +12,7 @@ using tester = bigint_test::Inspector;
 using bigint_test::expectRepresentation;
 using bigint_test::testMovePreservesRepresentation;
 
-static_assert(std::is_nothrow_assignable_v<BigInt&, BigInt&&>);
+static_assert(std::is_nothrow_assignable_v<BigInt&, BigInt&&> == (DEBUGMODE == 0));
 
 TEST(BigintAssignment, MoveCanonicalZero) {
 	BigInt source;

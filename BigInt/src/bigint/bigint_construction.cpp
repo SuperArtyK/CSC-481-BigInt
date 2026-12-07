@@ -21,11 +21,11 @@ BigInt::BigInt(const BigInt& bint) :
 		bigint::boolToString(bint.m_bNegative) << NLC;
 }
 
-BigInt::BigInt(BigInt&& bint) noexcept {
-	cdbg << "Moving from another bigint, limbs: " << bint.m_lstDigits.size() << ", is negative:" <<
-		bigint::boolToString(bint.m_bNegative) << NLC;
-	this->m_lstDigits = std::move(bint.m_lstDigits);
-	this->m_bNegative = bint.m_bNegative;
+BigInt::BigInt(BigInt&& bint) noexcept(
+	DEBUGMODE == 0 && std::is_nothrow_move_constructible_v<std::deque<limb_t>>
+) : m_lstDigits(std::move(bint.m_lstDigits)), m_bNegative(bint.m_bNegative) {
+	cdbg << "Moving from another bigint, limbs: " << this->m_lstDigits.size() << ", is negative:" <<
+		bigint::boolToString(this->m_bNegative) << NLC;
 }
 
 BigInt::BigInt(const std::string_view str) {
@@ -45,7 +45,7 @@ BigInt& BigInt::operator=(const BigInt& bint) {
 	return *this;
 }
 
-BigInt& BigInt::operator=(BigInt&& bint) noexcept {
+BigInt& BigInt::operator=(BigInt&& bint) noexcept(DEBUGMODE == 0) {
 	cdbg << "Move-assignment from another bigint, limbs: " << bint.m_lstDigits.size() << ", is negative:" <<
 		bigint::boolToString(bint.m_bNegative) << NLC;
 	if (this == &bint) {
