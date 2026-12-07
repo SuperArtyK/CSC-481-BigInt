@@ -1,95 +1,149 @@
-#include <iostream>
-#include "bigint/bigint.hpp"
 
-
-#include <cinttypes>
-#include <cstdint>
-#include <cstdlib>
-#include <float.h>
-#include <exception>
 #include <iostream>
-#include <map>
-#include <regex>
-#include <string>
 #include <string_view>
 
+#include "bigint/bigint.hpp"
 
 using std::cout;
-using std::endl;
-using std::cin;
 
 int main() {
-	BigInt a("100");
-	BigInt b("3");
-	cout << "Decimal:    " << a.toStringDec() << NLC;
-	cout << "Scientific: " << a.toStringSci(20, true) << NLC;
-	cout << "Default:    " << a.toString() << NLC;
-	cout << "ostream<<:  " << a << NLC;
-	cout << "less:  " << ( a < 1234567890.0f ) << NLC;
-	cout << "equal:  " << ( a == b ) << NLC;
-	cout << "greater:  " << ( a > b ) << NLC;
-	cout << "greater (self):  " << ( a > a ) << NLC;
+    const BigInt a("123456789012345678901");
+    const BigInt b(7);
+    const BigInt shiftCount(19);
 
-	while (true){
-		const BigInt ValueA = a;
-		const BigInt ValueB = b;
+    const auto print = [](const std::string_view expression,
+                          const BigInt& result) {
+        cout << expression << " = " << result.toString() << '\n';
+    };
 
-		int choice;
+    //---------------------Initial values---------------------
 
-		//7 is buggy due to rapid long division triggering debug repeatedly
-		cout << "Choose an operation:\n"
-			 << "1. a + b\n"
-			 << "2. a += a\n"
-			 << "3. a - b\n"
-			 << "4. a -= a\n"
-			 << "5. a * b\n"
-			 << "6. a *= a\n"
-			 << "7. a / b\n"
-			 << "8. a /= a\n"
-			 << "Enter choice (1-8): ";
+    cout << "\n=== Initial values ===\n";
 
-		cin >> choice;
+    print("a", a);
+    print("b", b);
+    print("shiftCount", shiftCount);
 
-		try {
-			switch (choice) {
-				case 1:
-					cout << "a+b: " << (ValueA + ValueB) << NLC;
-					break;
-				case 2: {
-					BigInt temp = ValueA;
-					cout << "a+=a (self): " << (temp += temp) << NLC;
-					break;
-				}
-				case 3:
-					cout << "a-b: " << (ValueA - ValueB) << NLC;
-					break;
-				case 4: {
-					BigInt temp = ValueA;
-					cout << "a-=a (self): " << (temp -= temp) << NLC;
-					break;
-				}
-				case 5:
-					cout << "a*b: " << (ValueA * ValueB) << NLC;
-					break;
-				case 6: {
-					BigInt temp = ValueA;
-					cout << "a*=a (self): " << (temp *= temp) << NLC;
-					break;
-				}
-				case 7:
-					cout << "a/b: " << (ValueA / ValueB) << NLC;
-					break;
-				case 8: {
-					BigInt temp = ValueA;
-					cout << "a/=a (self): " << (temp /= temp) << NLC;
-					break;
-				}
-				default:
-					cout << "Invalid choice." << NLC;
-					break;
-			}
-		} catch (const std::domain_error& error) {
-			cout << error.what() << NLC;
-		}
-	}
+    //---------------------Unary arithmetic-------------------
+
+    cout << "\n=== Unary arithmetic ===\n";
+
+    print("+a", +a);
+    print("-a", -a);
+
+    BigInt value = a;
+    print("value.negate()", value.negate());
+
+    //---------------------Binary arithmetic------------------
+
+    cout << "\n=== Binary arithmetic ===\n";
+
+    print("a + b", a + b);
+    print("a - b", a - b);
+    print("a * b", a * b);
+    print("a / b", a / b);
+    print("a % b", a % b);
+
+    //---------------------Compound arithmetic----------------
+
+    cout << "\n=== Compound arithmetic ===\n";
+
+    value = a;
+    print("a += b", value += b);
+
+    value = a;
+    print("a -= b", value -= b);
+
+    value = a;
+    print("a *= b", value *= b);
+
+    value = a;
+    print("a /= b", value /= b);
+
+    value = a;
+    print("a %= b", value %= b);
+
+    //---------------------Increment and decrement------------
+
+    cout << "\n=== Increment and decrement ===\n";
+
+    value = a;
+    print("++value", ++value);
+
+    value = a;
+    print("value++ (returned)", value++);
+    print("value   (after)", value);
+
+    value = a;
+    print("--value", --value);
+
+    value = a;
+    print("value-- (returned)", value--);
+    print("value   (after)", value);
+
+    //---------------------Binary bit shifts------------------
+
+    cout << "\n=== Binary bit shifts ===\n";
+
+    print("a << shiftCount", a << shiftCount);
+    print("a >> shiftCount", a >> shiftCount);
+
+    print("(-a) << shiftCount", (-a) << shiftCount);
+    print("(-a) >> shiftCount", (-a) >> shiftCount);
+
+    //---------------------Compound bit shifts----------------
+
+    cout << "\n=== Compound bit shifts ===\n";
+
+    value = a;
+    print("a <<= shiftCount", value <<= shiftCount);
+
+    value = a;
+    print("a >>= shiftCount", value >>= shiftCount);
+
+    value = -a;
+    print("(-a) <<= shiftCount", value <<= shiftCount);
+
+    value = -a;
+    print("(-a) >>= shiftCount", value >>= shiftCount);
+
+    //---------------------Native integral operands-----------
+
+    cout << "\n=== Native integral operands ===\n";
+
+    print("a + 42", a + 42);
+    print("a - 42", a - 42);
+    print("a * 42", a * 42);
+    print("a / 42", a / 42);
+    print("a % 42", a % 42);
+
+    print("a << 64", a << 64);
+    print("a >> 64", a >> 64);
+
+    //---------------------Arithmetic right shift-------------
+
+    cout << "\n=== Arithmetic right shift rounding ===\n";
+
+    print(" 9 >> 1", BigInt(9) >> 1);
+    print("-9 >> 1", BigInt(-9) >> 1);
+    print("-8 >> 1", BigInt(-8) >> 1);
+
+    //---------------------Arbitrary-precision shift counts---
+
+    cout << "\n=== Huge shift counts ===\n";
+
+    const BigInt hugeCount("1000000000000000000000000000000");
+
+    print("hugeCount", hugeCount);
+    print("a >> hugeCount", a >> hugeCount);
+    print("(-a) >> hugeCount", (-a) >> hugeCount);
+    print("0 << hugeCount", BigInt(0) << hugeCount);
+	
+    cout << "\n=== Huge shift test ===\n";
+    print("hugeCount << 1234", hugeCount << 1234);
+	
+	
+	
+	
+    return 0;
 }
