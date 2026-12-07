@@ -142,7 +142,55 @@ int main() {
     cout << "\n=== Huge shift test ===\n";
     print("hugeCount << 1234", hugeCount << 1234);
 	
+	value = "16777217";
+
+	const auto approximate = value.toFloat<float>();
+	const auto exact = value.toFloatExact<float>();
+
+	cout << std::boolalpha;
+
+	cout << "Approximate conversion: "
+		 << approximate.has_value() << '\n';
+
+	cout << "Exact conversion: "
+		 << exact.has_value() << '\n';
+
+	if (approximate) {
+		cout << "Converted value: "
+			 << std::fixed
+			 << *approximate << '\n';
+	}
 	
+	BigInt maxDouble(std::numeric_limits<double>::max());
+
+	BigInt excessive = maxDouble + 1;
+
+	cout << maxDouble.toFloat<double>().has_value() << '\n';
+	cout << maxDouble.toFloatExact<double>().has_value() << '\n';
+	cout << excessive.toFloat<double>().has_value() << '\n';
+	
+	BigInt dividend("-123456789012345678901");
+	BigInt divisor(7);
+
+	const auto [quotient, remainder] =
+		dividend.divmod(divisor);
+
+	cout << "Dividend:  " << dividend.toStringDec() << '\n';
+	cout << "Divisor:   " << divisor.toStringDec() << '\n';
+	cout << "Quotient:  " << quotient.toStringDec() << '\n';
+	cout << "Remainder: " << remainder.toStringDec() << '\n';
+
+	cout << std::boolalpha;
+
+	cout << "Quotient correct: "
+		 << (quotient == dividend / divisor) << '\n';
+
+	cout << "Remainder correct: "
+		 << (remainder == dividend % divisor) << '\n';
+
+	cout << "Identity holds: "
+		 << (divisor * quotient + remainder == dividend)
+		 << '\n';
 	
 	
     return 0;
