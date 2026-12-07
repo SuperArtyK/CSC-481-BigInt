@@ -8,6 +8,7 @@
 #include <algorithm>
 #include <limits>
 #include <vector>
+#include <bit>
 
 // Addition, borrow handling and half-limb multiplication must fit in limb_t.
 static_assert(STORAGE_MAX <= ( std::numeric_limits<limb_t>::max() - 1 ) / 2,
