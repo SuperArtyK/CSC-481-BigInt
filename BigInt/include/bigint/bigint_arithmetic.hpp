@@ -31,4 +31,12 @@ inline BigInt BigInt::operator--(int) {
 	return prev;
 }
 
+//I dont wanna copypaste codeeee
+// Fine this will do for now
+inline void BigInt::validateShiftCount(const BigInt& count) {
+	if (count.isNegative()) {
+		throw std::domain_error("Shift count cannot be negative");
+	}
+}
+
 #endif //CSC_481_BIGINT_BIGINT_ARITHMETIC_HPP
