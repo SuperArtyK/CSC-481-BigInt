@@ -524,15 +524,23 @@ public:
 	
 	// "You do not fit in here"
 	
+	/// @brief Prohibits floating-point shift counts.
+	/// @tparam T Floating-point operand type.
 	template <std::floating_point T>
 	BigInt& operator<<=(T) = delete;
 
+	/// @brief Prohibits floating-point shift counts.
+	/// @tparam T Floating-point operand type.
 	template <std::floating_point T>
 	BigInt operator<<(T) const = delete;
 
+	/// @brief Prohibits floating-point shift counts.
+	/// @tparam T Floating-point operand type.
 	template <std::floating_point T>
 	BigInt& operator>>=(T) = delete;
-
+	
+	/// @brief Prohibits floating-point shift counts.
+	/// @tparam T Floating-point operand type.
 	template <std::floating_point T>
 	BigInt operator>>(T) const = delete;
 
