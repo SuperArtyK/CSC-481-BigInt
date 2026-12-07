@@ -71,10 +71,6 @@ constexpr limb_t STORAGE_MASK = powersOf10[LIMB_DIGITS];
 /// @see STORAGE_MASK
 constexpr limb_t STORAGE_MAX = STORAGE_MASK - 1;
 
-/// @brief Conservative limb-count limit used by getDigitCount() to avoid overflow.
-/// @see LIMB_DIGITS
-constexpr std::uintmax_t LIMB_DIGITCOUNT_MAX = std::numeric_limits<std::uintmax_t>::max() / LIMB_DIGITS;
-
 namespace bigint_test {
 	struct Inspector;
 }
@@ -737,6 +733,10 @@ private:
 	/// @see BigInt::copyFromString()
 	friend inline std::istream& operator>>(std::istream& is, BigInt& value);
 };
+
+inline void swap(BigInt& lhs, BigInt& rhs) noexcept {
+	lhs.swap(rhs);
+}
 
 namespace bigint {
 	struct DivModResult {
