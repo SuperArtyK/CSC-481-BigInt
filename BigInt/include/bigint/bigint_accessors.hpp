@@ -89,10 +89,6 @@ inline void BigInt::setNegative(const bool neg) {
 	this->m_bNegative = neg;
 }
 
-inline BigInt::operator bool() const noexcept {
-	return !this->isZero();
-}
-
 inline BigInt& BigInt::negate() {
 	if (!this->isZero()) {
 		this->m_bNegative = !this->m_bNegative;

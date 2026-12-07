@@ -13,6 +13,7 @@
 #include "limb_arithmetic.hpp"
 #include "bigint_construction.hpp"
 #include "bigint_accessors.hpp"
+#include "bigint_conversion.hpp"
 #include "bigint_comparison.hpp"
 #include "bigint_arithmetic.hpp"
 
