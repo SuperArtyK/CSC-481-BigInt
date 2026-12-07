@@ -6,6 +6,7 @@
 #define CSC_481_BIGINT_BIGINT_CONVERSION_HPP
 
 #include "bigint_declaration.hpp"
+#include <optional>
 
 
 inline BigInt::operator bool() const noexcept {
