@@ -2,6 +2,9 @@
 // Created by artyk on 12/6/26.
 //
 
+/// @file
+/// @brief Implementations of BigInt conversions to native numeric types.
+
 #ifndef CSC_481_BIGINT_BIGINT_CONVERSION_HPP
 #define CSC_481_BIGINT_BIGINT_CONVERSION_HPP
 
