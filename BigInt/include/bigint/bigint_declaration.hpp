@@ -280,10 +280,22 @@ public:
 
 	/// @brief Counts the decimal digits of the magnitude, excluding the sign.
 	/// @pre The BigInt is normalized.
-	/// @return Digit count (one for zero), or zero if the limb count exceeds LIMB_DIGITCOUNT_MAX.
-	/// @see LIMB_DIGITCOUNT_MAX
+	/// @return Exact decimal digit count, or zero if the count
+	/// exceeds the range of std::uintmax_t.
+	/// @note Mathematical zero has one decimal digit.
+	/// @note Constant time with respect to the source magnitude.
+	/// @see BigInt::getDigitCountExact()
 	[[nodiscard]] inline std::uintmax_t getDigitCount() const noexcept;
 	
+	/// @brief Counts the decimal digits without native integer range limitations.
+	/// @pre The BigInt is normalized.
+	/// @return Normalized, positive BigInt containing the exact decimal digit count.
+	/// @note The sign of the source value is excluded from the count.
+	/// @note Mathematical zero has one decimal digit.
+	/// @note Uses native arithmetic when the digit count is representable
+	/// in std::uintmax_t, and arbitrary-precision arithmetic otherwise.
+	/// @note Constant time with respect to the source magnitude.
+	/// @see BigInt::getDigitCount()
 	[[nodiscard]] inline BigInt getDigitCountExact() const;
 
 	/// @brief Retrieves the limb value at the given index, 0-based
@@ -547,26 +559,103 @@ public:
 	template <std::floating_point T>
 	BigInt operator>>(T) const = delete;
 
+	/// @brief Checks whether the mathematical value is even.
+	/// @pre The BigInt is normalized.
+	/// @return True if the value is divisible by two.
+	/// @note Zero is even. The sign does not affect parity.
+	/// @see BigInt::isOdd()
 	[[nodiscard]] inline bool isEven() const noexcept;
 	
+	/// @brief Checks whether the mathematical value is odd.
+	/// @pre The BigInt is normalized.
+	/// @return True if the value is not divisible by two.
+	/// @note The sign does not affect parity.
+	/// @see BigInt::isEven()
 	[[nodiscard]] inline bool isOdd() const noexcept;
 	
+	/// @brief Returns the mathematical sign of the value.
+	/// @pre The BigInt is normalized.
+	/// @return -1 for negative values, 0 for zero, and 1 for positive values.
+	/// @see BigInt::isNegative()
+	/// @see BigInt::isZero()
 	[[nodiscard]] inline int sign() const noexcept;
 	
+	/// @brief Exchanges the stored representations of two BigInt objects.
+	/// @param other BigInt with which to exchange storage and sign.
+	/// @note Normalization is not required for either object.
+	/// @note Exchanges the exact limb sequences and sign flags without
+	/// normalization, including empty or non-normalized representations.
+	/// @note Performs no magnitude copying and requires constant time.
+	/// @note Self-swapping preserves the stored representation.
 	inline void swap(BigInt& other) noexcept;
 	
+	/// @brief Checks whether the mathematical value is strictly positive.
+	/// @pre The BigInt is normalized.
+	/// @return True if the value is greater than zero; false otherwise.
+	/// @see BigInt::sign()
 	[[nodiscard]] inline bool isPositive() const noexcept;
 
+	/// @brief Converts the mathematical value to a native integral type.
+	/// @tparam T Destination integral type.
+	/// @pre The BigInt is normalized.
+	/// @return Optional containing the exact converted value, or std::nullopt
+	/// if the value is outside the destination type's representable range.
+	/// @note Negative values cannot be converted to unsigned types,
+	/// except for bool, which uses the existing Boolean interpretation.
+	/// @note Conversion to bool always returns an engaged optional:
+	/// false for zero and true for any nonzero value.
+	/// @note Does not allocate memory or modify the source representation.
+	/// @see BigInt::operator bool()
 	template <std::integral T>
 	[[nodiscard]] std::optional<T> toInt() const noexcept;
 	
+	/// @brief Converts the mathematical value to a native floating-point type.
+	/// @tparam T Destination floating-point type.
+	/// @pre The BigInt is normalized.
+	/// @return Optional containing a finite floating-point representation,
+	/// or std::nullopt if the value exceeds the destination's finite range.
+	/// @note Values that cannot be represented exactly may be rounded
+	/// according to std::from_chars floating-point conversion semantics.
+	/// @note Mathematical values outside the finite destination range are
+	/// rejected even if rounding could produce a finite result.
+	/// @note Conversion never intentionally returns infinity or NaN.
+	/// @note Explicit conversion storage is bounded by the destination type's
+	/// maximum decimal exponent, independently of the source magnitude.
+	/// @throws std::runtime_error If internal decimal formatting or
+	/// floating-point conversion fails unexpectedly.
+	/// @see BigInt::toFloatExact()
 	template <std::floating_point T>
 	[[nodiscard]] std::optional<T> toFloat() const;
 
+	/// @brief Converts the mathematical value to a native floating-point
+	/// type without loss of numerical precision.
+	/// @tparam T Destination floating-point type.
+	/// @pre The BigInt is normalized.
+	/// @return Optional containing the exact floating-point representation,
+	/// or std::nullopt if the value is outside the finite destination range
+	/// or cannot be represented exactly.
+	/// @note Uses the rounded conversion and verifies numerical equality
+	/// against the original BigInt.
+	/// @throws std::runtime_error If internal decimal formatting or
+	/// floating-point conversion fails unexpectedly.
+	/// @see BigInt::toFloat()
 	template <std::floating_point T>
 	[[nodiscard]] inline std::optional<T> toFloatExact() const;
 	
-	
+	/// @brief Calculates the integer quotient and remainder simultaneously.
+	/// @param rhs Divisor.
+	/// @pre Both operands are normalized.
+	/// @return Independent, normalized quotient and remainder.
+	/// @throws std::domain_error If rhs is zero.
+	/// @note The quotient is truncated toward zero.
+	/// @note A nonzero remainder has the sign of the dividend.
+	/// @note The results satisfy dividend = divisor * quotient + remainder,
+	/// with the absolute remainder strictly smaller than the absolute divisor.
+	/// @note Both results are obtained using one shared division calculation.
+	/// @note Self-division is supported. Neither operand is modified.
+	/// @see bigint::DivModResult
+	/// @see BigInt::operator/()
+	/// @see BigInt::operator%()
 	[[nodiscard]] bigint::DivModResult divmod(const BigInt& rhs) const;
 	
 private:
@@ -635,8 +724,28 @@ private:
 	/// @note Passing validation does not guarantee sufficient storage resources.
 	inline void validateLeftShiftCapacity(const BigInt& count) const;
 	
+	/// @brief Validates the mathematical domain of a divisor.
+	/// @param rhs Divisor to validate.
+	/// @pre rhs is normalized.
+	/// @throws std::domain_error If rhs is zero.
 	static void validateDivisor(const BigInt& rhs);
 
+	/// @brief Calculates the requested results using shared integer division.
+	/// @param rhs Nonzero divisor.
+	/// @param quotient Destination for the quotient, or nullptr if not requested.
+	/// @param remainder Destination for the remainder, or nullptr if not requested.
+	/// @pre Both operands are normalized.
+	/// @pre rhs is nonzero and has been validated.
+	/// @pre At least one result destination is provided.
+	/// @pre Each provided destination initially contains canonical zero.
+	/// @pre Provided destinations are distinct and do not alias either operand.
+	/// @note Neither input operand is modified.
+	/// @note Successful output values are normalized.
+	/// @note The quotient truncates toward zero, and a nonzero remainder
+	/// inherits the dividend's sign.
+	/// @note Quotient storage is allocated only when requested.
+	/// @note The provided remainder destination is reused as working storage.
+	/// If no remainder is requested, temporary remainder storage is used.
 	void divide(const BigInt& rhs,BigInt* quotient,BigInt* remainder) const;
 
 	/// @brief Replaces the value with a normalized integral value.
@@ -734,13 +843,23 @@ private:
 	friend inline std::istream& operator>>(std::istream& is, BigInt& value);
 };
 
+/// @brief Exchanges the stored representations of two BigInt objects.
+/// @param lhs First BigInt.
+/// @param rhs Second BigInt.
+/// @note Normalization is not required.
+/// @see BigInt::swap()
 inline void swap(BigInt& lhs, BigInt& rhs) noexcept {
 	lhs.swap(rhs);
 }
 
 namespace bigint {
+	/// @brief Combined result of signed integer division.
+	/// @see BigInt::divmod()
 	struct DivModResult {
+		/// @brief Integer quotient truncated toward zero.
 		BigInt quotient;
+		
+		/// @brief Integer remainder, with the dividend's sign when nonzero.
 		BigInt remainder;
 	};
 }
