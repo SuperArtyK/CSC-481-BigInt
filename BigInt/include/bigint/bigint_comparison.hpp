@@ -109,23 +109,22 @@ std::partial_ordering BigInt::operator<=>(const T num) const {
 	if (!this->isNormalised()) {
 		throw std::logic_error("BigInt must be normalised");
 	}
-	
-	
-	
+
+
 	// Handle non-finite values.
 	if (!std::isfinite(num)) {
 		if (std::isnan(num)) {
 			return std::partial_ordering::unordered;
 		}
-		
+
 		// infinity is always larger than an ordinary integer, duh
 		return num < T{0}
-			? std::partial_ordering::greater
-			: std::partial_ordering::less;
+			       ? std::partial_ordering::greater
+			       : std::partial_ordering::less;
 	}
-	
+
 	const bool negative = num < T{0};
-	
+
 	// Compare signs before performing decimal conversion.
 	// Aaand then reject magnitudes exceeding the floating-point type's capacity.
 	constexpr std::size_t maxLimbCount = 1 + std::numeric_limits<T>::max_exponent10 / LIMB_DIGITS;
@@ -133,19 +132,19 @@ std::partial_ordering BigInt::operator<=>(const T num) const {
 
 	if (lhsNegative != negative || this->getLimbCount() > maxLimbCount) {
 		return lhsNegative
-			? std::partial_ordering::less
-			: std::partial_ordering::greater;
-		}
+			       ? std::partial_ordering::less
+			       : std::partial_ordering::greater;
+	}
 
 	// Separate integer and fractional magnitudes.
 	const T magnitude = std::abs(num);
-	
+
 	// we're too close to 0! 
 	if (magnitude < T{1}) {
 		if (!this->isZero()) {
 			return negative
-				? std::partial_ordering::less
-				: std::partial_ordering::greater;
+				       ? std::partial_ordering::less
+				       : std::partial_ordering::greater;
 		}
 		return T{0} <=> magnitude;
 	}
@@ -158,7 +157,7 @@ std::partial_ordering BigInt::operator<=>(const T num) const {
 
 	const auto conversion = std::to_chars(
 		fltnum,
-		fltnum + sizeof(fltnum),
+		fltnum + sizeof( fltnum ),
 		integerPart,
 		std::chars_format::fixed,
 		0
@@ -213,7 +212,7 @@ bool BigInt::operator==(const T num) const {
 
 	const auto conversion = std::to_chars(
 		fltnum,
-		fltnum + sizeof(fltnum),
+		fltnum + sizeof( fltnum ),
 		magnitude,
 		std::chars_format::fixed,
 		0

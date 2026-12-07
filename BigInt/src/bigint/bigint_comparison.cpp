@@ -95,7 +95,7 @@ bool BigInt::operator==(const std::string_view str) const {
 	if (validation.status != bigint::StrValidation::ValStatus::Valid
 		|| !validation.decPart.empty()) {
 		return false;
-		}
+	}
 
 	return this->compareDecimalString(
 		validation.intPart,
@@ -104,12 +104,13 @@ bool BigInt::operator==(const std::string_view str) const {
 	) == 0;
 }
 
-std::strong_ordering BigInt::compareDecimalString( std::string_view intPart, const bool negative, const bool hasFraction) const noexcept {
+std::strong_ordering BigInt::compareDecimalString(std::string_view intPart, const bool negative,
+                                                  const bool hasFraction) const noexcept {
 	// Compare signs.
 	if (this->isNegative() != negative) {
 		return negative
-			? std::strong_ordering::greater
-			: std::strong_ordering::less;
+			       ? std::strong_ordering::greater
+			       : std::strong_ordering::less;
 	}
 
 	// Compare magnitude lengths.
@@ -146,6 +147,6 @@ std::strong_ordering BigInt::compareDecimalString( std::string_view intPart, con
 		result = std::strong_ordering::less;
 	}
 
-	finish:
-		return negative ? 0 <=> result : result;
+finish:
+	return negative ? 0 <=> result : result;
 }

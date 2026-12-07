@@ -405,7 +405,7 @@ public:
 	/// @pre The BigInt is normalized.
 	/// @return Exact strong ordering, without narrowing the BigInt.
 	/// @throws std::logic_error If the BigInt is not normalized.
-	template <std::integral T> 
+	template <std::integral T>
 	[[nodiscard]] std::strong_ordering operator<=>(const T num) const;
 
 	/// @brief Tests exact numerical equality with an integral operand.
@@ -433,7 +433,7 @@ public:
 	/// @note Malformed or empty text and nonzero fractional magnitudes compare unequal.
 	/// @throws std::logic_error If the BigInt is not normalized.
 	[[nodiscard]] bool operator==(const std::string_view str) const;
-	
+
 	/// @brief Compares the numerical value with a floating-point operand.
 	/// @tparam T Floating-point operand type.
 	/// @param num Value to compare against.
@@ -445,7 +445,7 @@ public:
 	/// @throws std::runtime_error If decimal formatting fails.
 	template <std::floating_point T>
 	[[nodiscard]] std::partial_ordering operator<=>(const T num) const;
-	
+
 	/// @brief Tests exact numerical equality with a floating-point operand.
 	/// @tparam T Floating-point operand type.
 	/// @param num Value to compare against.
@@ -456,7 +456,7 @@ public:
 	/// @throws std::runtime_error If decimal formatting fails.
 	template <std::floating_point T>
 	[[nodiscard]] bool operator==(const T num) const;
-	
+
 private:
 	/// @brief Compares two magnitudes independently of their signs.
 	/// @param rhs Right-hand operand.
@@ -538,7 +538,7 @@ private:
 	/// @return Exact limb value.
 	/// @note Does not validate digits or check overflow.
 	[[nodiscard]] static constexpr limb_t parseDecimalLimb(const std::string_view str) noexcept;
-	
+
 	/// @brief Converts a compile-time fixed-width decimal digit group into an integer.
 	/// @tparam K Number of digits; must be between one and LIMB_DIGITS.
 	/// @param ptr Pointer to at least K valid decimal digits.
@@ -555,8 +555,9 @@ private:
 	/// @pre A zero operand (intPart == "0" and no fraction) must be nonnegative.
 	/// @return Exact strong ordering of this value relative to the prepared decimal operand.
 	/// @note Does not validate the supplied components or construct a temporary BigInt.
-	[[nodiscard]] std::strong_ordering compareDecimalString(std::string_view intPart, bool negative, bool hasFraction) const noexcept;
-	
+	[[nodiscard]] std::strong_ordering compareDecimalString(std::string_view intPart, bool negative,
+	                                                        bool hasFraction) const noexcept;
+
 	/// Magnitude limbs stored least significant first.
 	/// @see limb_t
 	std::deque<limb_t> m_lstDigits;
@@ -590,8 +591,6 @@ private:
 	/// @see BigInt::copyFromString()
 	friend inline std::istream& operator>>(std::istream& is, BigInt& value);
 };
-
-
 
 
 #endif //CSC_481_BIGINT_BIGINT_DECLARATION_HPP

@@ -86,7 +86,7 @@ void BigInt::copyFromValidString(const bigint::StrValidation& result) {
 		cdbg << "Passed string is empty (or just 0). Setting bigint to 0 instead" << NLC;
 		this->setToZero();
 		return;
-		}
+	}
 
 	std::string_view str = result.intPart;
 

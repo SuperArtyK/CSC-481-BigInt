@@ -62,7 +62,7 @@ std::string BigInt::toStringDec() const {
 	if (!this->isNormalised()) {
 		throw std::logic_error("BigInt must be normalised");
 	}
-	
+
 	if (this->isZero()) {
 		return "0";
 	}
@@ -129,7 +129,7 @@ std::string BigInt::toStringSci(const std::size_t maxSigDig, const bool pad) con
 
 		for (std::size_t i = limbCount; i-- > 0 && remaining > 0;) {
 			const auto end = std::to_chars(
-				numBuf, numBuf + sizeof(numBuf), this->getLimb(i)
+				numBuf, numBuf + sizeof( numBuf ), this->getLimb(i)
 			).ptr;
 			const std::size_t len = static_cast<std::size_t>(end - numBuf);
 
@@ -202,7 +202,6 @@ std::string BigInt::toStringSci(const std::size_t maxSigDig, const bool pad) con
 }
 
 
-
 void BigInt::normalise() {
 	if (this->getLimbCount() == 0) {
 		cdbg << "Bigint has no limbs, setting it to 0" << NLC;
@@ -224,4 +223,3 @@ void BigInt::normalise() {
 		this->setNegative(false);
 	}
 }
-
