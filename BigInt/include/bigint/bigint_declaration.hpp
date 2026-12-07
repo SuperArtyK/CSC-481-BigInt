@@ -543,6 +543,8 @@ private:
 
 	[[nodiscard]] bool shiftMagnitudeRight(unsigned int bits);
 	
+	[[nodiscard]] static unsigned int consumeShiftChunk(BigInt& remaining);
+	
 	inline static void validateShiftCount(const BigInt& count);
 	
 	inline void validateLeftShiftCapacity(const BigInt& count) const;

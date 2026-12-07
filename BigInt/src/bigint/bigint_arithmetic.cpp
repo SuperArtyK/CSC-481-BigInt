@@ -379,3 +379,26 @@ bool BigInt::shiftMagnitudeRight(const unsigned int bits) {
 
 	return carry != 0;
 }
+
+// quick and easy!
+unsigned int BigInt::consumeShiftChunk(BigInt& remaining) {
+	constexpr unsigned int maxBits = bigint::SHIFT_CHUNK_BITS;
+
+	limb_t& low = remaining.m_lstDigits.front();
+
+	if (low >= maxBits) {
+		low -= maxBits;
+		return maxBits;
+	}
+
+	if (remaining.getLimbCount() == 1) {
+		const auto bits = static_cast<unsigned int>(low);
+		low = 0;
+		return bits;
+	}
+
+	remaining -= maxBits;
+
+	return maxBits;
+}
+
