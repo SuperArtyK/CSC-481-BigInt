@@ -12,6 +12,8 @@
 #include "utils.hpp"
 #include <cinttypes>
 #include <climits>
+#include <concepts>
+#include <cstddef>
 #include <cmath>
 #include <cstdint>
 #include <cstring>

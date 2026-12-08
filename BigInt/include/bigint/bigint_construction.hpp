@@ -10,7 +10,11 @@
 
 #include "bigint_declaration.hpp"
 #include <charconv>
+#include <cmath>
+#include <limits>
 #include <stdexcept>
+#include <string_view>
+#include <type_traits>
 
 // all template stuff goes here
 
@@ -95,7 +99,7 @@ void BigInt::copyFromFloat(const T num) {
 		throw std::domain_error("Non-finite floating-point value is not permitted");
 	}
 
-	// float is below magnitude 1, so round down
+	// The magnitude is below 1, so truncation toward zero yields zero.
 	if (bigint::isInRange<false, T, T>(-1, 1, num)) {
 		this->setToZero();
 		return;
