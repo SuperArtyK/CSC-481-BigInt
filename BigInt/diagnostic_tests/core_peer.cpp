@@ -1,5 +1,5 @@
-#include "bigint/bigint_config.hpp"
 #include "bigint/utils.hpp"
+#include "bigint/bigint_config.hpp"
 #include "bigint/bigint.hpp"
 
 bool checkDiagnosticPeer(bool expectedEnabled) {

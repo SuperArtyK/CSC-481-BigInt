@@ -18,5 +18,4 @@
 #include "bigint_arithmetic.hpp"
 
 
-
 #endif //CSC_481_BIGINT_BIGINT_HPP

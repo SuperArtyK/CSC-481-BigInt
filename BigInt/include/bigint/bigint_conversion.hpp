@@ -62,17 +62,17 @@ std::optional<T> BigInt::toInt() const noexcept {
 		Work magnitude = 0;
 
 		for (auto it = m_lstDigits.rbegin();
-			 it != m_lstDigits.rend(); ++it) {
+		     it != m_lstDigits.rend(); ++it) {
 			const Work limb = *it;
 
 			if (magnitude > limitQuotient ||
-				(magnitude == limitQuotient &&
-				 limb > limitRemainder)) {
+				( magnitude == limitQuotient &&
+					limb > limitRemainder )) {
 				return std::nullopt;
-				 }
+			}
 
 			magnitude = magnitude * base + limb;
-			 }
+		}
 
 		if constexpr (std::is_signed_v<U>) {
 			if (negative) {
@@ -92,72 +92,72 @@ std::optional<T> BigInt::toInt() const noexcept {
 
 template <std::floating_point T>
 std::optional<T> BigInt::toFloat() const {
-    using U = std::remove_cv_t<T>;
+	using U = std::remove_cv_t<T>;
 
-    constexpr std::size_t maxDigits =
-        std::numeric_limits<U>::max_exponent10 + 1;
+	constexpr std::size_t maxDigits =
+		std::numeric_limits<U>::max_exponent10 + 1;
 
-    const auto digitCount = this->getDigitCount();
+	const auto digitCount = this->getDigitCount();
 
-    // Reject magnitudes that cannot fit in the destination.
-    if (digitCount == 0 || digitCount > maxDigits) {
-        return std::nullopt;
-    }
+	// Reject magnitudes that cannot fit in the destination.
+	if (digitCount == 0 || digitCount > maxDigits) {
+		return std::nullopt;
+	}
 
-    const bool negative = this->isNegative();
+	const bool negative = this->isNegative();
 
-    // At the decimal range boundary, check the exact value.
-    if (digitCount == maxDigits) {
-        if (negative
-            ? *this < std::numeric_limits<U>::lowest()
-            : *this > std::numeric_limits<U>::max()) {
-            return std::nullopt;
-        }
-    }
+	// At the decimal range boundary, check the exact value.
+	if (digitCount == maxDigits) {
+		if (negative
+			    ? *this < std::numeric_limits<U>::lowest()
+			    : *this > std::numeric_limits<U>::max()) {
+			return std::nullopt;
+		}
+	}
 
-    // Maximum magnitude digits and an optional minus sign.
-    char buffer[maxDigits + 1];
-    char* out = buffer;
+	// Maximum magnitude digits and an optional minus sign.
+	char buffer[maxDigits + 1];
+	char* out = buffer;
 
-    if (negative) {
-        *out++ = '-';
-    }
+	if (negative) {
+		*out++ = '-';
+	}
 
-    const auto count = static_cast<std::size_t>(digitCount);
-    this->writeDecimalDigits(out, count);
-    out += count;
+	const auto count = static_cast<std::size_t>(digitCount);
+	this->writeDecimalDigits(out, count);
+	out += count;
 
-    U result{};
+	U result{};
 
-    const auto conversion = std::from_chars(
-        buffer,
-        out,
-        result,
-        std::chars_format::fixed
-    );
+	const auto conversion = std::from_chars(
+		buffer,
+		out,
+		result,
+		std::chars_format::fixed
+	);
 
-    if (conversion.ec == std::errc::result_out_of_range) {
-        return std::nullopt;
-    }
+	if (conversion.ec == std::errc::result_out_of_range) {
+		return std::nullopt;
+	}
 
-    if (conversion.ec != std::errc{} || conversion.ptr != out) {
-        throw std::runtime_error(
-            "Failed to convert BigInt to floating-point value"
-        );
-    }
+	if (conversion.ec != std::errc{} || conversion.ptr != out) {
+		throw std::runtime_error(
+			"Failed to convert BigInt to floating-point value"
+		);
+	}
 
-    if (!std::isfinite(result)) {
-        return std::nullopt;
-    }
+	if (!std::isfinite(result)) {
+		return std::nullopt;
+	}
 
-    return result;
+	return result;
 }
 
 template <std::floating_point T>
 inline std::optional<T> BigInt::toFloatExact() const {
 	const auto result = this->toFloat<T>();
 
-	if (!result || !(*this == *result)) {
+	if (!result || !( *this == *result )) {
 		return std::nullopt;
 	}
 

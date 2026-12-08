@@ -4,7 +4,7 @@
 #ifndef CSC_481_BIGINT_LIMB_ARITHMETIC_HPP
 #define CSC_481_BIGINT_LIMB_ARITHMETIC_HPP
 
-#include "bigint_declaration.hpp"
+#include "bigint_config.hpp"
 #include <limits>
 #include <bit>
 
@@ -59,7 +59,7 @@ namespace bigint {
 		limb_t carry;
 	};
 
-	
+
 	/// @brief Shifts a magnitude limb left with an incoming carry.
 	/// @param limb Input magnitude limb.
 	/// @param bits Number of bits to shift.

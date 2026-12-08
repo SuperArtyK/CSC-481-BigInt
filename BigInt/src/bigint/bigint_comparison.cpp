@@ -108,8 +108,7 @@ bool BigInt::operator==(const std::string_view str) const {
 	) == 0;
 }
 
-std::strong_ordering BigInt::compareDecimalString(std::string_view intPart, const bool negative,
-                                                  const bool hasFraction) const noexcept {
+std::strong_ordering BigInt::compareDecimalString(std::string_view intPart, const bool negative, const bool hasFraction) const noexcept {
 	// Compare signs.
 	if (this->isNegative() != negative) {
 		return negative

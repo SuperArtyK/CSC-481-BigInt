@@ -235,11 +235,7 @@ void BigInt::validateDivisor(const BigInt& rhs) {
 }
 
 
-void BigInt::divide(
-	const BigInt& rhs,
-	BigInt* quotient,
-	BigInt* remainder
-) const {
+void BigInt::divide(const BigInt& rhs, BigInt* quotient, BigInt* remainder) const {
 	// The caller supplies normalized operands, a nonzero
 	// divisor, and independent, zero-initialized destinations.
 
