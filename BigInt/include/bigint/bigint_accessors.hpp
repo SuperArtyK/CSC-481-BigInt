@@ -130,14 +130,15 @@ inline std::istream& operator>>(std::istream& is, BigInt& value) {
 		return is;
 	}
 
-	try {
-		BigInt parsed{std::string_view{token}};
-		value = std::move(parsed);
-	}
-	catch (const std::invalid_argument&) {
+	const auto validation = bigint::strIsNum(token);
+	if (validation.status != bigint::StrValidation::ValStatus::Valid) {
 		is.setstate(std::ios::failbit);
+		return is;
 	}
 
+	BigInt parsed;
+	parsed.copyFromValidString(validation);
+	value = std::move(parsed);
 	return is;
 }
 
