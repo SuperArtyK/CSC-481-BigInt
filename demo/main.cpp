@@ -10,6 +10,8 @@ int main()
     std::map<std::string, int> customVars;
     Calculator calc;
     std::string equation;
+    std::size_t precision;
+    bool pad;
     int ans = 0;
 
     while (true)
@@ -58,8 +60,17 @@ int main()
                 std::cerr << "ERROR:" << error.what() << std::endl;
             }
         }
-
-        //ToDo: Do @showScientific here
+        if (showScientific(equation, varName, precision, pad)) {
+            try {
+                int value = calc.getVariable(varName);
+                std::cout << varName << "=" << calc.getVariable(varName) << std::endl;
+                //std::cout << varName << "=" << calc.toStringSci(precision, pad) << std::endl;
+            }
+            catch (const std::exception& error)
+            {
+                std::cerr << "ERROR:" << error.what() << std::endl;
+            }
+        }
 
         std::smatch parts;
         if (!std::regex_match(equation, parts, format))

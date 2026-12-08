@@ -31,19 +31,32 @@ bool showDigits(const std::string& equation, std::string& varName) {
 }
 
 bool showScientific(const std::string& equation, std::string& varName, std::size_t&givenPrecision, bool& pad) {
-    static const std::regex showScientific_pattern(R"(^\s*@showScientific[ \t]+([a-zA-Z]_[a-zA-Z0-9_)*)(?:[0-9]+|pad))?(?:[ \t] +(pad))?[ \t]*$)", std::regex_constants::icase);
+    static const std::regex showScientific_pattern(R"(^[ \t]*@showscientific[ \t]+([a-zA-Z_][a-zA-Z0-9_]*)([ \t]+([0-9]+|pad))?([ \t]+(pad))?[ \t]*$)", std::regex_constants::icase);
     std::smatch match;
     std::regex_match(equation, showScientific_pattern);
     if (!std::regex_match(equation, match, showScientific_pattern)) {
         return false;
     }
-    //Implement variables (commented varName since it isn't used yet to pass test :p
-    //varName = match(1).str();
+    //Implement variables
+    varName = match[1].str();
     givenPrecision = 20;
     pad = false;
 
-    //ToDo add the rest of the code
-    return false;
+    //Checks for second argument if it exist
+    if (match[2].matched) {
+        //If pad is in second argument then pad is true
+        if (match[2].str() == "pad") {
+            pad = true;
+        }
+        else {
+            //If second argument is a number then its a precision #
+            givenPrecision = std::stoi(match[2].str());
+        }
+    }
+    if (match[3].matched) {
+        pad = true;
+    }
+    return true;
 }
 
 bool dumpVars(const std::string& equation) {
