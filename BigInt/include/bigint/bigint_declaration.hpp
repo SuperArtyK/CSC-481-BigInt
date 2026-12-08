@@ -201,7 +201,7 @@ public:
 	/// @return Reference to this BigInt containing the normalized incremented value.
 	/// @note Resource failures may leave this BigInt non-normalized or with a changed value.
 	inline BigInt& operator++();
-	
+
 	/// @brief Increments this BigInt by one, returning its previous value.
 	/// @pre The BigInt is normalized.
 	/// @return Independent, normalized copy of the original value.
@@ -483,6 +483,67 @@ public:
 	template <std::floating_point T>
 	[[nodiscard]] bool operator==(const T num) const;
 
+	//alright, time to work on all the magic :3
+	
+	/// @brief Multiplies this BigInt by 2 raised to count.
+	/// @param count Nonnegative shift count.
+	/// @pre Both operands are normalized.
+	/// @return Reference to this BigInt containing the normalized result.
+	/// @throws std::domain_error If count is negative; this BigInt remains unchanged.
+	/// @throws std::length_error If the result is determined to exceed storage capacity.
+	/// @note Self-aliasing is supported.
+	/// @note Zero remains zero for any nonnegative count.
+	/// @note Resource failures may leave this BigInt changed or non-normalized.
+	BigInt& operator<<=(const BigInt& count);
+
+	/// @brief Calculates the exact product of this BigInt and 2 raised to count.
+	/// @param count Nonnegative shift count.
+	/// @pre Both operands are normalized.
+	/// @return Independent, normalized result; neither operand is modified.
+	/// @throws std::domain_error If count is negative.
+	/// @throws std::length_error If the result is determined to exceed storage capacity.
+	[[nodiscard]] BigInt operator<<(const BigInt& count) const;
+	
+	/// @brief Divides this BigInt by 2 raised to count, rounding toward negative infinity.
+	/// @param count Nonnegative shift count.
+	/// @pre Both operands are normalized.
+	/// @return Reference to this BigInt containing the normalized result.
+	/// @throws std::domain_error If count is negative; this BigInt remains unchanged.
+	/// @note Self-aliasing is supported.
+	/// @note Sufficiently large counts produce zero or negative one, depending on the original sign.
+	/// @note Resource failures may leave this BigInt changed or non-normalized.	
+	BigInt& operator>>=(const BigInt& count);
+	
+	/// @brief Calculates floor division of this BigInt by 2 raised to count.
+	/// @param count Nonnegative shift count.
+	/// @pre Both operands are normalized.
+	/// @return Independent, normalized result; neither operand is modified.
+	/// @throws std::domain_error If count is negative.
+	/// @note Sufficiently large counts produce zero or negative one.
+	[[nodiscard]] BigInt operator>>(const BigInt& count) const;
+	
+	// "You do not fit in here"
+	
+	/// @brief Prohibits floating-point shift counts.
+	/// @tparam T Floating-point operand type.
+	template <std::floating_point T>
+	BigInt& operator<<=(T) = delete;
+
+	/// @brief Prohibits floating-point shift counts.
+	/// @tparam T Floating-point operand type.
+	template <std::floating_point T>
+	BigInt operator<<(T) const = delete;
+
+	/// @brief Prohibits floating-point shift counts.
+	/// @tparam T Floating-point operand type.
+	template <std::floating_point T>
+	BigInt& operator>>=(T) = delete;
+	
+	/// @brief Prohibits floating-point shift counts.
+	/// @tparam T Floating-point operand type.
+	template <std::floating_point T>
+	BigInt operator>>(T) const = delete;
+
 private:
 	/// @brief Compares two magnitudes independently of their signs.
 	/// @param rhs Right-hand operand.
@@ -515,6 +576,40 @@ private:
 	/// @note The result is normalized and nonnegative on success; scratch storage is reused.
 	void multiplyMagnitudeByLimb(limb_t multiplier, BigInt& result) const;
 
+	/// @brief Shifts the magnitude left by a single chunk.
+	/// @param bits Shift count in [0, bigint::SHIFT_CHUNK_BITS].
+	/// @pre This BigInt is normalized.
+	/// @note Preserves the sign and normalization on success.
+	void shiftMagnitudeLeft(unsigned int bits);
+
+	/// @brief Shifts the magnitude right by a single chunk.
+	/// @param bits Shift count in [0, bigint::SHIFT_CHUNK_BITS].
+	/// @pre This BigInt is normalized.
+	/// @return True if the discarded remainder is nonzero.
+	/// @note Normalizes the result without performing signed floor rounding.
+	[[nodiscard]] bool shiftMagnitudeRight(unsigned int bits);
+	
+	/// @brief Consumes up to one chunk of an arbitrary-precision shift count.
+	/// @param remaining Remaining shift count, modified in place.
+	/// @pre remaining is normalized and nonnegative.
+	/// @return Number of consumed bits.
+	/// @note Preserves normalization and nonnegativity on success.
+	[[nodiscard]] static unsigned int consumeShiftChunk(BigInt& remaining);
+	
+	/// @brief Validates the mathematical domain of a shift count.
+	/// @param count Shift count to validate.
+	/// @pre count is normalized.
+	/// @throws std::domain_error If count is negative.
+	inline static void validateShiftCount(const BigInt& count);
+	
+	/// @brief Rejects left shifts that provably exceed container capacity.
+	/// @param count Nonnegative shift count.
+	/// @pre Both operands are normalized.
+	/// @throws std::length_error If the shifted magnitude cannot fit.
+	/// @note Uses a conservative integer bound rather than an exact capacity threshold.
+	/// @note Passing validation does not guarantee sufficient storage resources.
+	inline void validateLeftShiftCapacity(const BigInt& count) const;
+	
 	/// @brief Selects the result of the shared integer division algorithm.
 	enum class DivisionResult {
 		Quotient, ///< Integer quotient truncated toward zero.

@@ -8,6 +8,7 @@
 #include <algorithm>
 #include <limits>
 #include <vector>
+#include <bit>
 
 // Addition, borrow handling and half-limb multiplication must fit in limb_t.
 static_assert(STORAGE_MAX <= ( std::numeric_limits<limb_t>::max() - 1 ) / 2,
@@ -342,4 +343,146 @@ BigInt& BigInt::operator%=(const BigInt& rhs) {
 	BigInt remainder = *this % rhs;
 	*this = std::move(remainder);
 	return *this;
+}
+
+
+//---------------------------Shifts-----------------------------------
+
+void BigInt::shiftMagnitudeLeft(const unsigned int bits) {
+	limb_t carry = 0;
+
+	for (limb_t& limb : m_lstDigits) {
+		const auto result =
+			bigint::shiftLimbLeft(limb, bits, carry);
+
+		limb = result.limb;
+		carry = result.carry;
+	}
+
+	if (carry != 0) {
+		m_lstDigits.push_back(carry);
+	}
+}
+
+bool BigInt::shiftMagnitudeRight(const unsigned int bits) {
+	limb_t carry = 0;
+
+	for (auto it = m_lstDigits.rbegin();
+	     it != m_lstDigits.rend(); ++it) {
+		const auto result =
+			bigint::shiftLimbRight(*it, bits, carry);
+
+		*it = result.limb;
+		carry = result.carry;
+	}
+
+	this->normalise();
+
+	return carry != 0;
+}
+
+// quick and easy!
+unsigned int BigInt::consumeShiftChunk(BigInt& remaining) {
+	constexpr unsigned int maxBits = bigint::SHIFT_CHUNK_BITS;
+
+	limb_t& low = remaining.m_lstDigits.front();
+
+	if (low >= maxBits) {
+		low -= maxBits;
+		return maxBits;
+	}
+
+	if (remaining.getLimbCount() == 1) {
+		const auto bits = static_cast<unsigned int>(low);
+		low = 0;
+		return bits;
+	}
+
+	remaining -= maxBits;
+
+	return maxBits;
+}
+
+BigInt& BigInt::operator<<=(const BigInt& count) {
+	BigInt::validateShiftCount(count);
+
+	if (this->isZero() || count.isZero()) {
+		return *this;
+	}
+	
+	// slap the user just in case
+	this->validateLeftShiftCapacity(count);
+	
+	//if it works, don't fix it
+	BigInt remaining = count;
+
+	while (!remaining.isZero()) {
+		const unsigned int bits = BigInt::consumeShiftChunk(remaining);
+
+		this->shiftMagnitudeLeft(bits);
+	}
+
+	return *this;
+}
+
+BigInt BigInt::operator<<(const BigInt& count) const {
+	BigInt::validateShiftCount(count);
+
+	BigInt result = *this;
+	// eh, this will double-check I know. But it will be after the costly allocation!
+	result <<= count;
+
+	return result;
+}
+
+BigInt& BigInt::operator>>=(const BigInt& count) {
+	BigInt::validateShiftCount(count);
+
+	if (this->isZero() || count.isZero()) {
+		return *this;
+	}
+
+	const bool negative = this->isNegative();
+
+	constexpr auto limbBitWidth = std::bit_width(STORAGE_MAX);
+
+	BigInt saturationThreshold = this->getLimbCount() - 1;
+
+	saturationThreshold *= limbBitWidth;
+	saturationThreshold += std::bit_width(getLastLimb());
+
+	if (count >= saturationThreshold) {
+		// just return -1 or 0 at this point, lol
+		this->copyFromInt((negative) ? -1 : 0);
+		return *this;
+	}
+
+	BigInt remaining = count;
+	bool discardedNonzero = false;
+
+	while (!remaining.isZero()) {
+		const unsigned int bits = BigInt::consumeShiftChunk(remaining);
+
+		discardedNonzero |= shiftMagnitudeRight(bits);
+
+		if (this->isZero()) {
+			break;
+		}
+	}
+
+	if (negative && discardedNonzero) {
+		--(*this);
+	}
+
+	return *this;
+}
+
+// nice and easy here
+BigInt BigInt::operator>>(const BigInt& count) const {
+	BigInt::validateShiftCount(count);
+
+	BigInt result = *this;
+	result >>= count;
+
+	return result;
 }

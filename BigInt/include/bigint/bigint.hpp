@@ -10,6 +10,7 @@
 
 #include "bigint_config.hpp"
 #include "bigint_declaration.hpp"
+#include "limb_arithmetic.hpp"
 #include "bigint_construction.hpp"
 #include "bigint_accessors.hpp"
 #include "bigint_comparison.hpp"
