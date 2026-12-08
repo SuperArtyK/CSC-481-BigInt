@@ -1,0 +1,19 @@
+<map id="BigInt::negate" name="BigInt::negate">
+<area shape="rect" id="Node000001" title="Reverses the sign of the BigInt in place." alt="" coords="5,55,108,81"/>
+<area shape="rect" id="Node000002" href="$da/d5b/classBigInt.html#af677021c0987fc2a48da06837ed29c58" title="Constructs canonical zero." alt="" coords="157,29,254,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="107,57,144,52,139,55,109,62"/>
+<area shape="rect" id="Node000006" href="$da/d5b/classBigInt.html#ab090d1656a4ea58f01ab2fdf37b3af9c" title="Checks whether a normalized BigInt represents zero." alt="" coords="156,80,255,107"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="108,74,143,81,138,83,108,79"/>
+<area shape="rect" id="Node000003" href="$da/d5b/classBigInt.html#aed7862704019b417cb9754feb5e5edec" title="Replaces the representation with canonical zero." alt="" coords="314,29,436,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="254,40,302,42,297,43,255,45"/>
+<area shape="rect" id="Node000004" href="$d8/dbb/namespacebigint.html#aef61d15f52231184508cb7493f5ae603" title="Converts a boolean to its lowercase text representation." alt="" coords="635,29,767,56"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="436,40,622,42,617,43,437,45"/>
+<area shape="rect" id="Node000005" href="$da/d5b/classBigInt.html#a8edccd25a50ff5ea287c7697973f8f1f" title="Clears all stored limbs and resets the sign flag." alt="" coords="495,55,587,81"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="436,49,482,59,477,59,436,55"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="673,28,668,21,672,11,683,5,701,3,720,5,732,15,726,14,718,10,701,8,684,10,676,15,674,20,678,30"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="587,58,622,55,617,56,587,63"/>
+<area shape="rect" id="Node000007" href="$da/d5b/classBigInt.html#ab2a52efd44c2e7057cc5397dba711ef8" title="Returns the first, Least Significant, limb of the Bigint." alt="" coords="308,80,443,107"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="255,91,295,93,289,94,256,96"/>
+<area shape="rect" id="Node000008" href="$da/d5b/classBigInt.html#a364f902e99cfe9e85fdb8629f1a36393" title="Returns the number of stored limbs." alt="" coords="303,131,447,157"/>
+<area shape="poly" id="edge9_Node000006_Node000008" title=" " alt="" coords="253,105,316,126,311,126,252,110"/>
+</map>

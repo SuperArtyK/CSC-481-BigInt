@@ -1,0 +1,18 @@
+<map id="BigInt::operator&gt;&gt;" name="BigInt::operator&gt;&gt;">
+<area shape="rect" id="Node000001" title="Calculates floor division of this BigInt by 2 raised to count." alt="" coords="5,55,132,81"/>
+<area shape="rect" id="Node000002" href="$da/d5b/classBigInt.html#af677021c0987fc2a48da06837ed29c58" title="Constructs canonical zero." alt="" coords="412,29,509,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="132,61,396,44,396,49,132,67"/>
+<area shape="rect" id="Node000006" href="$da/d5b/classBigInt.html#a36518b4de077e1e0b0535bf7b884b744" title="Validates the mathematical domain of a shift count." alt="" coords="180,80,350,107"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="132,73,166,80,161,81,132,79"/>
+<area shape="rect" id="Node000003" href="$da/d5b/classBigInt.html#aed7862704019b417cb9754feb5e5edec" title="Replaces the representation with canonical zero." alt="" coords="571,29,693,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="510,40,559,42,554,43,510,45"/>
+<area shape="rect" id="Node000004" href="$d8/dbb/namespacebigint.html#aef61d15f52231184508cb7493f5ae603" title="Converts a boolean to its lowercase text representation." alt="" coords="880,29,1012,56"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="693,40,867,43,862,43,693,45"/>
+<area shape="rect" id="Node000005" href="$da/d5b/classBigInt.html#a8edccd25a50ff5ea287c7697973f8f1f" title="Clears all stored limbs and resets the sign flag." alt="" coords="741,55,832,81"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="693,50,728,58,723,58,693,55"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="918,28,914,21,917,11,928,5,946,3,966,5,977,15,972,13,964,10,946,8,930,10,921,15,919,20,923,30"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="832,58,862,56,867,55,833,63"/>
+<area shape="poly" id="edge8_Node000006_Node000002" title=" " alt="" coords="319,77,394,59,399,59,320,82"/>
+<area shape="rect" id="Node000007" href="$da/d5b/classBigInt.html#a95f4a2cafc7ab33729f40d0415831044" title="Inspects the stored sign flag, independently of normalization." alt="" coords="398,80,523,107"/>
+<area shape="poly" id="edge9_Node000006_Node000007" title=" " alt="" coords="350,91,385,93,380,93,350,96"/>
+</map>

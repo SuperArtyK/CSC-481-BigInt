@@ -1,0 +1,6 @@
+<map id="BigInt::clear" name="BigInt::clear">
+<area shape="rect" id="Node000001" title="Clears all stored limbs and resets the sign flag." alt="" coords="5,29,97,56"/>
+<area shape="rect" id="Node000002" href="$d8/dbb/namespacebigint.html#aef61d15f52231184508cb7493f5ae603" title="Converts a boolean to its lowercase text representation." alt="" coords="145,29,277,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,40,132,42,127,43,97,45"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="183,28,178,21,182,11,193,5,211,3,230,5,242,15,236,14,228,10,211,8,194,10,186,15,184,20,188,30"/>
+</map>

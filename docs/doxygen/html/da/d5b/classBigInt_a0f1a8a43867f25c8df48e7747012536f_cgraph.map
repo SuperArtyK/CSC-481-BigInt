@@ -1,0 +1,13 @@
+<map id="BigInt::operator++" name="BigInt::operator++">
+<area shape="rect" id="Node000001" title="Increments this BigInt by one." alt="" coords="5,29,132,56"/>
+<area shape="rect" id="Node000002" href="$da/d5b/classBigInt.html#af677021c0987fc2a48da06837ed29c58" title="Constructs canonical zero." alt="" coords="180,29,277,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="132,40,167,42,162,43,132,45"/>
+<area shape="rect" id="Node000003" href="$da/d5b/classBigInt.html#aed7862704019b417cb9754feb5e5edec" title="Replaces the representation with canonical zero." alt="" coords="325,29,446,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="277,40,312,42,307,43,277,45"/>
+<area shape="rect" id="Node000004" href="$d8/dbb/namespacebigint.html#aef61d15f52231184508cb7493f5ae603" title="Converts a boolean to its lowercase text representation." alt="" coords="634,29,766,56"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="447,40,621,42,615,43,447,45"/>
+<area shape="rect" id="Node000005" href="$da/d5b/classBigInt.html#a8edccd25a50ff5ea287c7697973f8f1f" title="Clears all stored limbs and resets the sign flag." alt="" coords="494,55,586,81"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="447,50,482,58,476,58,447,55"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="672,28,667,21,671,11,682,5,700,3,719,5,731,15,725,13,717,10,700,8,683,10,675,15,673,20,677,30"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="586,58,616,56,621,55,586,63"/>
+</map>

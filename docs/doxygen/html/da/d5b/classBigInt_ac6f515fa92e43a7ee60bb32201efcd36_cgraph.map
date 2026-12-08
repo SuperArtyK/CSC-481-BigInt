@@ -1,0 +1,7 @@
+<map id="BigInt::writeDecimalDigits" name="BigInt::writeDecimalDigits">
+<area shape="rect" id="Node000001" title="Writes leading decimal magnitude digits without sign or rounding." alt="" coords="5,31,179,57"/>
+<area shape="rect" id="Node000002" href="$da/d5b/classBigInt.html#ab1daffa824bd573240330ea9aea5dbbc" title="Retrieves the limb value at the given index, 0&#45;based." alt="" coords="244,5,354,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,31,231,27,226,28,180,36"/>
+<area shape="rect" id="Node000003" href="$da/d5b/classBigInt.html#a364f902e99cfe9e85fdb8629f1a36393" title="Returns the number of stored limbs." alt="" coords="227,56,371,83"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="179,52,214,59,209,59,179,57"/>
+</map>

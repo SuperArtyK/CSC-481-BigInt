@@ -1,0 +1,134 @@
+<map id="BigInt/include/bigint/bigint_decimal.hpp" name="BigInt/include/bigint/bigint_decimal.hpp">
+<area shape="rect" id="Node000001" title="Shared inline decimal parsing, display and stream operations." alt="" coords="4194,5,4441,32"/>
+<area shape="rect" id="Node000002" href="$d6/dab/bigint__accessors_8hpp.html" title="Inline BigInt accessors and unary operators." alt="" coords="4186,80,4449,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="4319,46,4320,81,4316,78,4316,50"/>
+<area shape="rect" id="Node000003" href="$d8/d09/bigint_8hpp.html" title="Public umbrella header for the BigInt library." alt="" coords="4220,155,4415,181"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="4320,121,4320,156,4316,152,4316,124"/>
+<area shape="rect" id="Node000004" href="$d3/d91/core__main_8cpp_source.html" title=" " alt="" coords="5,229,249,256"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="4202,170,3459,177,2318,188,1133,205,636,218,260,232,250,233,248,227,260,227,636,212,1133,200,2317,182,3459,172,4207,170"/>
+<area shape="rect" id="Node000005" href="$d1/ddf/core__peer_8cpp_source.html" title=" " alt="" coords="272,229,512,256"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="4202,170,2437,189,1336,206,873,218,524,232,514,233,513,227,524,227,873,213,1336,201,2437,183,4207,170"/>
+<area shape="rect" id="Node000006" href="$de/d55/BigInt_2main_8cpp.html" title="Playground executable demonstrating BigInt Core operations." alt="" coords="536,229,648,256"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="4202,171,2351,191,1285,209,893,220,662,232,649,233,648,228,661,227,893,215,1285,204,2351,186,4207,170"/>
+<area shape="rect" id="Node000007" href="$dd/d35/test__resource__failures_8cpp_source.html" title=" " alt="" coords="673,229,976,256"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="4202,169,3700,173,2910,180,1962,198,1470,213,987,232,976,233,976,227,987,227,1470,207,1962,193,2910,175,3700,168,4207,169"/>
+<area shape="rect" id="Node000008" href="$d9/d72/bigint__accessors_8cpp.html" title="BigInt limb modification and normalization." alt="" coords="999,229,1239,256"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="4202,171,2768,192,1893,210,1527,220,1250,232,1240,233,1239,227,1250,227,1527,215,1893,204,2768,187,4207,170"/>
+<area shape="rect" id="Node000009" href="$da/dff/bigint__arithmetic_8cpp.html" title="BigInt binary arithmetic, compound assignment, signed division and bit shifts." alt="" coords="1262,229,1498,256"/>
+<area shape="poly" id="edge8_Node000003_Node000009" title=" " alt="" coords="4201,169,3770,172,3107,179,2319,198,1911,212,1511,232,1499,233,1499,227,1511,227,1911,207,2319,192,3107,174,3769,167,4207,169"/>
+<area shape="rect" id="Node000010" href="$da/db1/bigint__comparison_8cpp.html" title="BigInt comparisons against BigInt objects and decimal text." alt="" coords="1522,229,1769,256"/>
+<area shape="poly" id="edge9_Node000003_Node000010" title=" " alt="" coords="4202,169,3807,174,3210,183,2504,200,2139,214,1780,232,1770,233,1769,227,1780,227,2138,209,2504,195,3210,177,3807,169,4207,169"/>
+<area shape="rect" id="Node000011" href="$dd/d84/bigint__construction_8cpp.html" title="BigInt construction and assignment from BigInt objects and decimal text." alt="" coords="1792,229,2043,256"/>
+<area shape="poly" id="edge10_Node000003_Node000011" title=" " alt="" coords="4202,170,3844,176,3314,186,2692,203,2055,232,2044,233,2043,227,2055,227,2692,198,3314,180,3844,171,4207,170"/>
+<area shape="rect" id="Node000012" href="$d6/dee/bigint__formatting_8cpp.html" title="BigInt exact decimal and scientific formatting." alt="" coords="2067,229,2304,256"/>
+<area shape="poly" id="edge11_Node000003_Node000012" title=" " alt="" coords="4202,171,3418,188,2876,206,2323,232,2305,233,2305,228,2323,227,2876,200,3418,183,4207,170"/>
+<area shape="rect" id="Node000013" href="$d1/dee/test__accessors_8cpp_source.html" title=" " alt="" coords="2684,304,2925,331"/>
+<area shape="poly" id="edge12_Node000003_Node000013" title=" " alt="" coords="4207,177,3912,201,3559,232,3198,271,2905,306,2904,301,3197,266,3559,227,3911,196,4201,177"/>
+<area shape="rect" id="Node000014" href="$d5/d6d/test__arithmetic__addition_8cpp_source.html" title=" " alt="" coords="2211,379,2502,405"/>
+<area shape="poly" id="edge13_Node000003_Node000014" title=" " alt="" coords="4203,170,3771,175,3197,184,2920,192,2683,202,2511,215,2458,223,2431,232,2414,246,2399,264,2378,306,2366,347,2359,380,2356,376,2361,346,2373,304,2395,261,2410,243,2428,227,2457,218,2511,210,2683,197,2920,186,3197,179,3771,170,4208,170"/>
+<area shape="rect" id="Node000015" href="$d0/dea/test__arithmetic__division_8cpp_source.html" title=" " alt="" coords="3448,379,3737,405"/>
+<area shape="poly" id="edge14_Node000003_Node000015" title=" " alt="" coords="4202,169,3773,171,3203,177,2930,185,2697,196,2529,211,2479,221,2454,231,2437,255,2432,280,2437,305,2454,329,2467,335,2493,340,2580,351,2850,368,3170,379,3450,388,3445,388,3170,385,2850,373,2580,357,2492,346,2465,340,2451,333,2432,307,2426,280,2432,253,2451,227,2477,216,2529,206,2696,190,2929,179,3203,172,3773,166,4207,169"/>
+<area shape="rect" id="Node000016" href="$d6/df9/test__arithmetic__integral__compound_8cpp_source.html" title=" " alt="" coords="4222,379,4576,405"/>
+<area shape="poly" id="edge15_Node000003_Node000016" title=" " alt="" coords="4202,169,3777,171,3215,178,2946,185,2716,196,2551,211,2501,221,2477,231,2460,255,2454,280,2460,305,2476,328,2535,334,2688,342,3176,358,4224,387,4219,387,3176,363,2688,347,2535,340,2474,333,2455,307,2449,280,2455,253,2473,227,2499,216,2550,206,2715,191,2945,180,3215,172,3777,166,4207,169"/>
+<area shape="rect" id="Node000017" href="$df/d50/test__arithmetic__multiplication_8cpp_source.html" title=" " alt="" coords="4830,379,5152,405"/>
+<area shape="poly" id="edge16_Node000003_Node000017" title=" " alt="" coords="4202,169,3789,172,3243,179,2982,186,2759,197,2599,212,2551,221,2527,231,2510,255,2505,280,2510,305,2527,328,2555,335,2624,342,2857,353,3551,367,4588,376,4833,386,4827,386,4588,381,3550,372,2857,358,2623,347,2554,341,2524,333,2506,307,2499,280,2506,253,2524,227,2549,216,2598,207,2759,192,2981,181,3243,173,3789,167,4208,169"/>
+<area shape="rect" id="Node000018" href="$d0/da8/test__arithmetic__properties_8cpp_source.html" title=" " alt="" coords="5292,379,5594,405"/>
+<area shape="poly" id="edge17_Node000003_Node000018" title=" " alt="" coords="4202,169,3799,173,3270,180,3017,187,2802,198,2647,213,2601,222,2578,231,2561,255,2555,280,2561,305,2578,328,2613,337,2699,345,2992,357,3398,365,3862,370,5163,376,5294,384,5289,383,5163,381,3862,376,3398,370,2992,362,2699,350,2612,342,2575,333,2556,307,2550,280,2556,253,2575,227,2599,216,2647,207,2801,192,3017,182,3270,174,3799,167,4207,169"/>
+<area shape="rect" id="Node000019" href="$df/ded/test__arithmetic__remainder_8cpp_source.html" title=" " alt="" coords="5676,379,5978,405"/>
+<area shape="poly" id="edge18_Node000003_Node000019" title=" " alt="" coords="4202,169,3810,173,3298,181,3053,188,2845,199,2696,213,2650,222,2629,231,2612,255,2606,280,2612,305,2629,329,2641,333,2669,338,2768,347,3105,360,3573,368,4107,373,5114,376,5606,376,5678,382,5673,382,5606,381,5114,381,4107,378,3573,374,3105,365,2768,352,2669,344,2640,339,2625,333,2607,307,2601,280,2607,253,2625,227,2649,217,2695,208,2844,193,3053,183,3298,175,3810,168,4207,169"/>
+<area shape="rect" id="Node000020" href="$dd/d8f/test__arithmetic__subtraction_8cpp_source.html" title=" " alt="" coords="6031,379,6340,405"/>
+<area shape="poly" id="edge19_Node000003_Node000020" title=" " alt="" coords="4202,174,3807,196,3556,212,3304,232,3187,235,3057,230,2806,216,2709,219,2673,225,2647,235,2633,249,2632,269,2644,295,2672,328,2713,334,2821,339,3197,349,4325,364,5990,376,6033,381,6028,380,5990,381,4325,369,3197,354,2821,345,2713,339,2670,333,2640,298,2626,270,2628,247,2644,231,2671,220,2708,213,2806,211,3058,225,3187,230,3304,227,3556,207,3806,191,4207,174"/>
+<area shape="rect" id="Node000021" href="$d9/d5b/test__assignment__copy_8cpp_source.html" title=" " alt="" coords="2948,304,3231,331"/>
+<area shape="poly" id="edge20_Node000003_Node000021" title=" " alt="" coords="4207,181,3771,232,3185,306,3185,301,3771,227,4202,181"/>
+<area shape="rect" id="Node000022" href="$d2/d97/test__assignment__move_8cpp_source.html" title=" " alt="" coords="3255,304,3543,331"/>
+<area shape="poly" id="edge21_Node000003_Node000022" title=" " alt="" coords="4226,184,3479,306,3478,301,4221,185"/>
+<area shape="rect" id="Node000023" href="$d8/d2f/test__bitshifts_8cpp_source.html" title=" " alt="" coords="8585,379,8813,405"/>
+<area shape="poly" id="edge22_Node000003_Node000023" title=" " alt="" coords="4431,167,5779,171,6807,178,7916,189,8990,206,9914,229,10282,244,10570,261,10762,280,10818,290,10845,302,10852,317,10845,333,10820,340,10764,346,10573,357,9979,375,9311,386,8813,392,8813,387,9311,381,9979,370,10572,352,10763,341,10819,335,10841,329,10846,317,10841,306,10816,295,10761,285,10570,266,10282,249,9913,235,8990,211,7916,194,6806,183,5779,177,4431,172"/>
+<area shape="rect" id="Node000024" href="$d4/d56/test__bool__conversion_8cpp_source.html" title=" " alt="" coords="3567,304,3842,331"/>
+<area shape="poly" id="edge23_Node000003_Node000024" title=" " alt="" coords="4253,185,3758,306,3757,301,4248,186"/>
+<area shape="rect" id="Node000025" href="$dd/d17/test__comparison__bigint_8cpp_source.html" title=" " alt="" coords="3866,304,4153,331"/>
+<area shape="poly" id="edge24_Node000003_Node000025" title=" " alt="" coords="4280,188,4037,306,4035,301,4275,189"/>
+<area shape="rect" id="Node000026" href="$d5/d89/test__comparison__float_8cpp_source.html" title=" " alt="" coords="4178,304,4458,331"/>
+<area shape="poly" id="edge25_Node000003_Node000026" title=" " alt="" coords="4320,195,4320,305,4316,302,4316,199"/>
+<area shape="rect" id="Node000027" href="$df/de6/test__comparison__integral_8cpp_source.html" title=" " alt="" coords="4482,304,4780,331"/>
+<area shape="poly" id="edge26_Node000003_Node000027" title=" " alt="" coords="4359,186,4607,304,4602,303,4357,191"/>
+<area shape="rect" id="Node000028" href="$dd/d58/test__comparison__string_8cpp_source.html" title=" " alt="" coords="4803,304,5091,331"/>
+<area shape="poly" id="edge27_Node000003_Node000028" title=" " alt="" coords="4387,183,4895,304,4890,303,4386,188"/>
+<area shape="rect" id="Node000029" href="$d3/d03/test__construction__copy_8cpp_source.html" title=" " alt="" coords="5114,304,5401,331"/>
+<area shape="poly" id="edge28_Node000003_Node000029" title=" " alt="" coords="4414,182,5179,303,5174,303,4414,187"/>
+<area shape="rect" id="Node000030" href="$d3/d8e/test__construction__default_8cpp_source.html" title=" " alt="" coords="5424,304,5723,331"/>
+<area shape="poly" id="edge29_Node000003_Node000030" title=" " alt="" coords="4431,180,5468,303,5463,303,4431,185"/>
+<area shape="rect" id="Node000031" href="$dc/da7/test__construction__move_8cpp_source.html" title=" " alt="" coords="5747,304,6038,331"/>
+<area shape="poly" id="edge30_Node000003_Node000031" title=" " alt="" coords="4431,177,4965,227,5760,303,5754,303,4964,232,4431,182"/>
+<area shape="rect" id="Node000032" href="$db/dbc/test__core__boundaries_8cpp_source.html" title=" " alt="" coords="6062,304,6338,331"/>
+<area shape="poly" id="edge31_Node000003_Node000032" title=" " alt="" coords="4431,175,5123,227,6064,305,6059,305,5123,232,4431,180"/>
+<area shape="rect" id="Node000033" href="$df/dd1/test__cross__operator__properties_8cpp_source.html" title=" " alt="" coords="7305,304,7637,331"/>
+<area shape="poly" id="edge32_Node000003_Node000033" title=" " alt="" coords="4431,168,5574,187,6252,204,6535,215,6750,227,6929,243,7105,263,7390,303,7385,303,7105,268,6928,248,6749,232,6535,220,6252,210,5574,192,4431,173"/>
+<area shape="rect" id="Node000034" href="$db/de2/test__float__input_8cpp_source.html" title=" " alt="" coords="7661,304,7902,331"/>
+<area shape="poly" id="edge33_Node000003_Node000034" title=" " alt="" coords="4431,166,4834,167,5442,175,6161,193,6533,207,6898,227,7116,243,7333,263,7681,303,7676,303,7332,268,7116,248,6897,232,6533,213,6161,198,5442,180,4834,173,4431,172"/>
+<area shape="rect" id="Node000035" href="$dd/d28/test__helpers_8hpp_source.html" title=" " alt="" coords="6514,229,6737,256"/>
+<area shape="poly" id="edge34_Node000003_Node000035" title=" " alt="" coords="4431,170,6516,238,6511,238,4431,176"/>
+<area shape="rect" id="Node000039" href="$d1/dad/test__increment__decrement_8cpp_source.html" title=" " alt="" coords="9800,379,10107,405"/>
+<area shape="poly" id="edge72_Node000003_Node000039" title=" " alt="" coords="4431,167,7381,184,9158,202,9815,214,10203,227,10308,226,10403,215,10490,200,10570,188,10646,186,10684,190,10720,199,10757,214,10793,236,10829,265,10867,302,10873,317,10866,332,10851,343,10828,351,10760,366,10668,376,10559,384,10323,392,10107,394,10107,389,10322,387,10559,379,10667,371,10759,360,10827,346,10849,338,10862,329,10868,317,10862,306,10826,269,10790,240,10754,219,10719,204,10683,195,10646,191,10571,193,10490,205,10404,220,10308,231,10203,232,9815,219,9157,208,7381,190,4431,172"/>
+<area shape="rect" id="Node000041" href="$db/d8e/test__integral__input_8cpp_source.html" title=" " alt="" coords="7926,304,8184,331"/>
+<area shape="poly" id="edge73_Node000003_Node000041" title=" " alt="" coords="4431,166,4858,168,5509,175,6282,193,6682,208,7075,227,7317,243,7557,263,7943,303,7937,303,7556,268,7317,248,7075,232,6682,213,6282,199,5509,181,4858,173,4431,172"/>
+<area shape="rect" id="Node000042" href="$da/d9e/test__limb__mutation_8cpp_source.html" title=" " alt="" coords="8208,304,8470,331"/>
+<area shape="poly" id="edge74_Node000003_Node000042" title=" " alt="" coords="4431,167,4885,168,5583,176,6415,194,6847,208,7270,227,7534,243,7795,263,8216,303,8211,303,7795,268,7533,248,7270,232,6846,213,6415,199,5583,181,4885,173,4431,172"/>
+<area shape="rect" id="Node000043" href="$d9/d23/test__move__diagnostics_8cpp_source.html" title=" " alt="" coords="8494,304,8781,331"/>
+<area shape="poly" id="edge75_Node000003_Node000043" title=" " alt="" coords="4431,167,4913,168,5662,176,6559,194,7024,208,7480,227,7766,243,8049,263,8505,303,8499,303,8049,268,7766,248,7480,232,7024,213,6558,199,5662,181,4913,173,4431,172"/>
+<area shape="rect" id="Node000045" href="$dd/d1f/test__normalisation_8cpp_source.html" title=" " alt="" coords="8804,304,9063,331"/>
+<area shape="poly" id="edge76_Node000003_Node000045" title=" " alt="" coords="4430,167,4942,168,5746,176,6712,194,7213,208,7706,227,8015,243,8321,264,8807,305,8801,304,8321,269,8015,248,7706,232,7213,213,6712,199,5746,181,4942,174,4431,172"/>
+<area shape="rect" id="Node000046" href="$d9/d03/test__stream__input_8cpp_source.html" title=" " alt="" coords="9087,304,9343,331"/>
+<area shape="poly" id="edge77_Node000003_Node000046" title=" " alt="" coords="4430,167,4973,168,5836,175,6874,193,7414,208,7944,227,8267,243,8587,264,9089,305,9084,305,8586,269,8267,248,7944,232,7414,213,6874,198,5836,180,4973,173,4431,172"/>
+<area shape="rect" id="Node000047" href="$d9/ddf/test__stream__input__locale_8cpp_source.html" title=" " alt="" coords="9368,304,9665,331"/>
+<area shape="poly" id="edge78_Node000003_Node000047" title=" " alt="" coords="4431,166,5006,167,5928,174,7041,192,7621,207,8190,227,8520,243,8847,263,9370,304,9365,304,8847,268,8520,248,8190,232,7621,212,7041,198,5928,179,5006,173,4431,172"/>
+<area shape="rect" id="Node000048" href="$d4/df3/test__stream__output_8cpp_source.html" title=" " alt="" coords="9690,304,9954,331"/>
+<area shape="poly" id="edge79_Node000003_Node000048" title=" " alt="" coords="4431,166,5039,167,6023,174,7215,192,7836,207,8446,227,8793,241,9062,257,9678,301,9692,305,9686,305,9677,307,9062,262,8792,247,8446,232,7836,212,7215,197,6023,179,5039,172,4431,172"/>
+<area shape="rect" id="Node000049" href="$df/d67/test__string__conversion_8cpp_source.html" title=" " alt="" coords="9977,304,10261,331"/>
+<area shape="poly" id="edge80_Node000003_Node000049" title=" " alt="" coords="4431,166,5076,166,6132,172,7416,190,8085,206,8742,227,9090,243,9435,263,9980,305,9974,305,9435,269,9090,248,8742,232,8085,211,7415,195,6132,177,5076,171,4431,172"/>
+<area shape="rect" id="Node000050" href="$d0/d33/test__string__input_8cpp_source.html" title=" " alt="" coords="10284,304,10532,331"/>
+<area shape="poly" id="edge81_Node000003_Node000050" title=" " alt="" coords="4431,167,6612,186,8001,204,8585,215,9026,227,9377,241,9650,256,10273,301,10286,305,10281,305,10272,307,9649,262,9377,246,9026,232,8585,220,8001,209,6611,191,4431,173"/>
+<area shape="rect" id="Node000051" href="$da/de5/test__unary__operators_8cpp_source.html" title=" " alt="" coords="10556,304,10831,331"/>
+<area shape="poly" id="edge82_Node000003_Node000051" title=" " alt="" coords="4431,167,6746,185,8230,202,8854,214,9324,227,9673,243,10017,263,10559,305,10554,305,10017,269,9672,248,9324,232,8854,219,8229,208,6746,190,4431,173"/>
+<area shape="poly" id="edge35_Node000035_Node000013" title=" " alt="" coords="6496,245,4774,264,3715,282,3272,293,2936,307,2926,307,2925,302,2936,301,3272,288,3715,276,4774,259,6501,245"/>
+<area shape="poly" id="edge47_Node000035_Node000021" title=" " alt="" coords="6496,244,5980,247,5179,253,4224,271,3729,287,3243,307,3231,307,3231,302,3243,301,3729,281,4224,266,5179,248,5980,241,6501,243"/>
+<area shape="poly" id="edge48_Node000035_Node000022" title=" " alt="" coords="6496,244,6021,248,5297,256,4437,274,3992,288,3555,307,3543,307,3543,302,3555,301,3992,283,4437,269,5297,251,6021,243,6501,244"/>
+<area shape="poly" id="edge49_Node000035_Node000024" title=" " alt="" coords="6495,244,6062,249,5411,258,4642,276,4245,289,3855,307,3843,307,3843,302,3855,301,4245,284,4642,270,5411,252,6062,244,6501,244"/>
+<area shape="poly" id="edge50_Node000035_Node000025" title=" " alt="" coords="6495,245,6106,251,5530,261,4855,279,4166,307,4153,307,4153,302,4166,301,4855,273,5530,256,6106,246,6501,245"/>
+<area shape="poly" id="edge51_Node000035_Node000026" title=" " alt="" coords="6496,245,5648,263,5065,281,4470,307,4459,307,4458,302,4470,301,5064,275,5648,258,6501,245"/>
+<area shape="poly" id="edge52_Node000035_Node000027" title=" " alt="" coords="6501,246,5773,267,5286,284,4791,307,4780,307,4780,302,4791,301,5286,279,5773,262,6496,246"/>
+<area shape="poly" id="edge53_Node000035_Node000028" title=" " alt="" coords="6501,247,5896,270,5502,286,5103,307,5091,307,5091,302,5103,301,5502,281,5896,265,6495,247"/>
+<area shape="poly" id="edge54_Node000035_Node000029" title=" " alt="" coords="6501,249,6021,273,5412,307,5401,307,5401,302,5412,301,6021,268,6496,249"/>
+<area shape="poly" id="edge55_Node000035_Node000030" title=" " alt="" coords="6501,252,5735,307,5723,308,5723,302,5735,301,6496,252"/>
+<area shape="poly" id="edge56_Node000035_Node000031" title=" " alt="" coords="6501,256,6021,306,6021,301,6496,257"/>
+<area shape="poly" id="edge57_Node000035_Node000032" title=" " alt="" coords="6539,259,6275,306,6275,301,6533,259"/>
+<area shape="poly" id="edge58_Node000035_Node000033" title=" " alt="" coords="6753,252,7325,303,7320,303,6753,257"/>
+<area shape="poly" id="edge60_Node000035_Node000034" title=" " alt="" coords="6753,248,7153,269,7649,301,7663,305,7658,305,7648,307,7152,274,6753,253"/>
+<area shape="rect" id="Node000036" href="$d0/d55/test__arithmetic__helpers_8hpp_source.html" title=" " alt="" coords="6362,304,6649,331"/>
+<area shape="poly" id="edge36_Node000035_Node000036" title=" " alt="" coords="6594,264,6527,306,6526,301,6589,265"/>
+<area shape="rect" id="Node000040" href="$d9/d30/test__decimal__formatting_8cpp_source.html" title=" " alt="" coords="6673,304,6965,331"/>
+<area shape="poly" id="edge59_Node000035_Node000040" title=" " alt="" coords="6674,259,6788,304,6782,303,6673,264"/>
+<area shape="poly" id="edge61_Node000035_Node000041" title=" " alt="" coords="6753,246,7261,266,7915,301,7928,305,7923,305,7915,307,7261,271,6753,251"/>
+<area shape="poly" id="edge62_Node000035_Node000042" title=" " alt="" coords="6753,244,7374,263,7782,280,8196,301,8210,305,8205,305,8196,307,7782,285,7374,268,6753,250"/>
+<area shape="poly" id="edge63_Node000035_Node000043" title=" " alt="" coords="6753,243,7487,261,7980,278,8482,301,8497,305,8491,305,8482,307,7980,283,7486,267,6753,249"/>
+<area shape="rect" id="Node000044" href="$dc/d69/test__native__conversions_8cpp_source.html" title=" " alt="" coords="6988,304,7282,331"/>
+<area shape="poly" id="edge64_Node000035_Node000044" title=" " alt="" coords="6730,256,7048,304,7043,303,6730,261"/>
+<area shape="poly" id="edge65_Node000035_Node000045" title=" " alt="" coords="6753,242,7104,247,7608,257,8194,274,8792,301,8807,305,8801,305,8792,307,8194,280,7608,262,7104,252,6753,248"/>
+<area shape="poly" id="edge66_Node000035_Node000046" title=" " alt="" coords="6753,242,7144,245,7717,254,8389,272,9075,301,9089,305,9084,305,9075,307,8388,277,7717,259,7144,250,6753,247"/>
+<area shape="poly" id="edge67_Node000035_Node000047" title=" " alt="" coords="6753,242,7183,245,7824,254,8580,272,9355,301,9370,305,9365,305,9355,307,8580,277,7824,259,7183,250,6753,247"/>
+<area shape="poly" id="edge68_Node000035_Node000048" title=" " alt="" coords="6753,241,7227,242,7948,249,8802,267,9244,282,9678,301,9692,305,9686,305,9678,307,9244,287,8801,273,7947,254,7227,247,6753,246"/>
+<area shape="poly" id="edge69_Node000035_Node000049" title=" " alt="" coords="6753,241,7266,241,8057,248,8998,266,9487,281,9966,301,9980,305,9974,305,9966,307,9486,287,8998,272,8057,253,7266,247,6753,246"/>
+<area shape="poly" id="edge70_Node000035_Node000050" title=" " alt="" coords="6753,242,8458,259,9503,277,9941,288,10272,301,10287,305,10281,305,10272,307,9941,294,9503,282,8458,265,6753,248"/>
+<area shape="poly" id="edge71_Node000035_Node000051" title=" " alt="" coords="6753,242,8582,260,9712,277,10186,288,10544,301,10559,305,10554,305,10544,307,10186,294,9712,283,8582,265,6753,248"/>
+<area shape="poly" id="edge37_Node000036_Node000014" title=" " alt="" coords="6349,331,5649,349,4505,367,2502,392,2502,386,4504,361,5649,344,6344,331"/>
+<area shape="poly" id="edge38_Node000036_Node000015" title=" " alt="" coords="6349,331,5157,361,3738,390,3737,385,5157,356,6344,331"/>
+<area shape="poly" id="edge39_Node000036_Node000016" title=" " alt="" coords="6349,331,4577,388,4576,383,6344,331"/>
+<area shape="poly" id="edge40_Node000036_Node000017" title=" " alt="" coords="6349,331,5152,387,5152,381,6344,331"/>
+<area shape="poly" id="edge41_Node000036_Node000018" title=" " alt="" coords="6349,331,5595,384,5594,379,6344,331"/>
+<area shape="poly" id="edge42_Node000036_Node000019" title=" " alt="" coords="6374,333,5946,381,5946,375,6368,333"/>
+<area shape="poly" id="edge43_Node000036_Node000020" title=" " alt="" coords="6438,334,6242,381,6241,375,6432,335"/>
+<area shape="poly" id="edge44_Node000036_Node000023" title=" " alt="" coords="6665,328,7235,353,7788,370,8588,389,8583,389,7788,376,7234,358,6665,333"/>
+<area shape="rect" id="Node000037" href="$df/d2e/test__core__utilities_8cpp_source.html" title=" " alt="" coords="6378,379,6633,405"/>
+<area shape="poly" id="edge45_Node000036_Node000037" title=" " alt="" coords="6508,345,6508,380,6504,376,6504,348"/>
+<area shape="poly" id="edge46_Node000036_Node000039" title=" " alt="" coords="6665,328,7351,349,8267,366,9803,389,9798,389,8267,372,7350,354,6665,333"/>
+</map>
