@@ -3,6 +3,7 @@
 # tests/ files build into a separate GoogleTest executable, never the playground.
 
 add_library(BigInt_sources INTERFACE)
+target_compile_features(BigInt_sources INTERFACE cxx_std_23)
 
 option(BIGINT_ENABLE_DIAGNOSTICS
     "Enable BigInt diagnostic output" 

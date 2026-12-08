@@ -8,6 +8,7 @@
 #ifndef CSC_481_BIGINT_UTILS_HPP
 #define CSC_481_BIGINT_UTILS_HPP
 
+#include "bigint_config.hpp"
 #include <cstdio>
 #include <iostream>
 #include <concepts>
@@ -17,14 +18,6 @@
 #include <type_traits>
 #include <string_view>
 #include <cstddef>
-
-// if debugmode wasn't defiend prior to inclusion of the utils, subtitute our own, and allow debug mode.
-// Will probably change it later
-#ifndef DEBUGMODE
-/// @brief Macro to toggle the debug functionality in the library
-/// @note That includes debug output/printing
-#define DEBUGMODE 0
-#endif
 
 /// @brief Newline character literal.
 #define NLC '\n'
