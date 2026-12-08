@@ -1,0 +1,41 @@
+<map id="BigInt::toString" name="BigInt::toString">
+<area shape="rect" id="Node000001" title="Converts the BigInt to its default display representation." alt="" coords="5,105,114,132"/>
+<area shape="rect" id="Node000002" href="$da/d5b/classBigInt.html#a52a3dd47c689978179bc84b233c1145e" title="Counts the decimal digits of the magnitude, excluding the sign." alt="" coords="532,55,676,81"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="113,111,161,105,518,73,516,78,162,111,115,115"/>
+<area shape="rect" id="Node000006" href="$da/d5b/classBigInt.html#a6f7132b05022dfd943a8d1836308886c" title="Checks whether the stored representation is normalized." alt="" coords="534,131,674,157"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="114,119,520,138,518,143,114,124"/>
+<area shape="rect" id="Node000008" href="$da/d5b/classBigInt.html#a94a494aca7e98d925bbb81de5cc4d9df" title="Converts the BigInt to its exact decimal representation." alt="" coords="337,181,469,208"/>
+<area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="114,128,290,167,327,177,322,178,288,172,114,133"/>
+<area shape="rect" id="Node000013" href="$da/d5b/classBigInt.html#a899a30bd299e3367c0009632da269bf5" title="Converts the BigInt to scientific notation." alt="" coords="162,181,289,208"/>
+<area shape="poly" id="edge20_Node000001_Node000013" title=" " alt="" coords="91,130,183,173,178,176,91,135"/>
+<area shape="rect" id="Node000003" href="$d8/dbb/namespacebigint.html#a55abf4d8ce9a144ff4c6b227f24bad4d" title="Counts the decimal digits needed to represent an integer&#39;s magnitude." alt="" coords="751,29,870,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="676,57,738,51,733,53,677,62"/>
+<area shape="rect" id="Node000004" href="$da/d5b/classBigInt.html#ac0ea695e4944c59e97187943df8cf449" title="Retrieves the last, Most Significant, limb of the Bigint." alt="" coords="744,80,878,107"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="676,74,731,83,726,84,676,79"/>
+<area shape="rect" id="Node000005" href="$da/d5b/classBigInt.html#a364f902e99cfe9e85fdb8629f1a36393" title="Returns the number of stored limbs." alt="" coords="739,131,883,157"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="642,79,740,116,759,125,753,125,738,121,641,85"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="775,28,769,21,774,11,788,5,811,3,835,5,850,14,845,14,834,10,811,8,789,10,777,15,775,20,781,30"/>
+<area shape="poly" id="edge7_Node000006_Node000004" title=" " alt="" coords="661,127,741,110,736,112,662,133"/>
+<area shape="poly" id="edge8_Node000006_Node000005" title=" " alt="" coords="674,141,726,144,721,144,674,147"/>
+<area shape="rect" id="Node000007" href="$da/d5b/classBigInt.html#a95f4a2cafc7ab33729f40d0415831044" title="Inspects the stored sign flag, independently of normalization." alt="" coords="748,181,874,208"/>
+<area shape="poly" id="edge9_Node000006_Node000007" title=" " alt="" coords="662,155,741,177,736,177,662,161"/>
+<area shape="poly" id="edge11_Node000008_Node000002" title=" " alt="" coords="423,179,516,116,563,91,568,88,519,121,426,183"/>
+<area shape="poly" id="edge13_Node000008_Node000006" title=" " alt="" coords="458,178,536,161,531,163,460,183"/>
+<area shape="poly" id="edge12_Node000008_Node000007" title=" " alt="" coords="469,192,735,194,730,195,470,197"/>
+<area shape="rect" id="Node000009" href="$da/d5b/classBigInt.html#ab090d1656a4ea58f01ab2fdf37b3af9c" title="Checks whether a normalized BigInt represents zero." alt="" coords="554,232,654,259"/>
+<area shape="poly" id="edge14_Node000008_Node000009" title=" " alt="" coords="459,206,542,229,537,229,459,211"/>
+<area shape="rect" id="Node000011" href="$da/d5b/classBigInt.html#ac6f515fa92e43a7ee60bb32201efcd36" title="Writes leading decimal magnitude digits without sign or rounding." alt="" coords="517,283,691,309"/>
+<area shape="poly" id="edge17_Node000008_Node000011" title=" " alt="" coords="422,206,465,237,519,268,535,277,530,277,516,273,462,242,421,211"/>
+<area shape="poly" id="edge16_Node000009_Node000005" title=" " alt="" coords="626,229,676,199,738,167,750,164,755,163,740,172,678,204,628,234"/>
+<area shape="rect" id="Node000010" href="$da/d5b/classBigInt.html#ab2a52efd44c2e7057cc5397dba711ef8" title="Returns the first, Least Significant, limb of the Bigint." alt="" coords="743,232,878,259"/>
+<area shape="poly" id="edge15_Node000009_Node000010" title=" " alt="" coords="654,243,730,245,725,246,654,248"/>
+<area shape="poly" id="edge19_Node000011_Node000005" title=" " alt="" coords="672,280,689,269,700,257,706,245,712,220,718,194,725,180,737,167,741,167,746,164,741,171,730,183,723,196,718,221,711,247,704,260,692,273,673,285"/>
+<area shape="rect" id="Node000012" href="$da/d5b/classBigInt.html#ab1daffa824bd573240330ea9aea5dbbc" title="Retrieves the limb value at the given index, 0&#45;based." alt="" coords="756,283,866,309"/>
+<area shape="poly" id="edge18_Node000011_Node000012" title=" " alt="" coords="691,293,743,296,738,296,691,299"/>
+<area shape="poly" id="edge21_Node000013_Node000002" title=" " alt="" coords="252,178,336,140,435,108,530,85,525,87,436,113,338,145,254,183"/>
+<area shape="poly" id="edge23_Node000013_Node000006" title=" " alt="" coords="280,178,337,167,431,154,522,148,517,150,431,160,337,172,282,183"/>
+<area shape="poly" id="edge22_Node000013_Node000007" title=" " alt="" coords="241,206,283,241,338,276,386,296,425,307,518,319,568,328,609,337,646,337,667,331,689,319,701,309,708,298,714,273,719,245,725,231,737,218,741,217,746,215,741,222,730,234,724,247,719,274,713,300,705,312,692,324,669,336,647,343,608,343,567,334,517,324,424,312,384,301,336,281,280,246,240,211"/>
+<area shape="poly" id="edge25_Node000013_Node000008" title=" " alt="" coords="289,192,324,194,319,195,290,197"/>
+<area shape="poly" id="edge24_Node000013_Node000009" title=" " alt="" coords="281,206,337,217,444,231,541,241,536,242,443,236,337,223,281,211"/>
+<area shape="poly" id="edge26_Node000013_Node000011" title=" " alt="" coords="255,206,338,239,422,261,505,280,500,280,421,266,336,244,255,211"/>
+</map>

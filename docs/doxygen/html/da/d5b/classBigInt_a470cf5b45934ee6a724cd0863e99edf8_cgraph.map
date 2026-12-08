@@ -1,0 +1,19 @@
+<map id="BigInt::toFloat" name="BigInt::toFloat">
+<area shape="rect" id="Node000001" title="Converts the mathematical value to a native floating&#45;point type." alt="" coords="5,131,109,157"/>
+<area shape="rect" id="Node000002" href="$da/d5b/classBigInt.html#a52a3dd47c689978179bc84b233c1145e" title="Counts the decimal digits of the magnitude, excluding the sign." alt="" coords="172,80,315,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,128,179,110,175,113,110,133"/>
+<area shape="rect" id="Node000006" href="$da/d5b/classBigInt.html#a95f4a2cafc7ab33729f40d0415831044" title="Inspects the stored sign flag, independently of normalization." alt="" coords="181,131,306,157"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="109,141,167,143,163,145,109,147"/>
+<area shape="rect" id="Node000007" href="$da/d5b/classBigInt.html#ac6f515fa92e43a7ee60bb32201efcd36" title="Writes leading decimal magnitude digits without sign or rounding." alt="" coords="157,181,330,208"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="109,155,180,176,175,178,109,161"/>
+<area shape="rect" id="Node000003" href="$d8/dbb/namespacebigint.html#a55abf4d8ce9a144ff4c6b227f24bad4d" title="Counts the decimal digits needed to represent an integer&#39;s magnitude." alt="" coords="390,29,510,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="300,77,380,59,375,61,302,82"/>
+<area shape="rect" id="Node000004" href="$da/d5b/classBigInt.html#ac0ea695e4944c59e97187943df8cf449" title="Retrieves the last, Most Significant, limb of the Bigint." alt="" coords="383,80,517,107"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="315,91,370,93,365,94,316,96"/>
+<area shape="rect" id="Node000005" href="$da/d5b/classBigInt.html#a364f902e99cfe9e85fdb8629f1a36393" title="Returns the number of stored limbs." alt="" coords="378,131,522,157"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="301,105,380,126,375,127,301,110"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="415,28,409,21,413,11,427,5,450,3,475,5,489,14,484,14,473,10,450,8,429,10,417,15,414,20,420,30"/>
+<area shape="poly" id="edge9_Node000007_Node000005" title=" " alt="" coords="300,178,375,162,380,161,302,183"/>
+<area shape="rect" id="Node000008" href="$da/d5b/classBigInt.html#ab1daffa824bd573240330ea9aea5dbbc" title="Retrieves the limb value at the given index, 0&#45;based." alt="" coords="396,181,505,208"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="331,192,382,195,377,195,331,197"/>
+</map>

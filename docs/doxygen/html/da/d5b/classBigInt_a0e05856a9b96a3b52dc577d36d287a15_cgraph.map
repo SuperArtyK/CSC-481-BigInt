@@ -1,0 +1,15 @@
+<map id="BigInt::addMagnitude" name="BigInt::addMagnitude">
+<area shape="rect" id="Node000001" title="Adds rhs&#39;s magnitude to this magnitude without changing the sign." alt="" coords="5,55,150,81"/>
+<area shape="rect" id="Node000002" href="$da/d5b/classBigInt.html#af677021c0987fc2a48da06837ed29c58" title="Constructs canonical zero." alt="" coords="221,29,318,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="150,56,208,50,203,52,150,61"/>
+<area shape="rect" id="Node000006" href="$da/d5b/classBigInt.html#a364f902e99cfe9e85fdb8629f1a36393" title="Returns the number of stored limbs." alt="" coords="198,80,342,107"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="150,75,185,82,180,82,150,80"/>
+<area shape="rect" id="Node000003" href="$da/d5b/classBigInt.html#aed7862704019b417cb9754feb5e5edec" title="Replaces the representation with canonical zero." alt="" coords="390,29,511,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="319,40,378,42,372,43,319,45"/>
+<area shape="rect" id="Node000004" href="$d8/dbb/namespacebigint.html#aef61d15f52231184508cb7493f5ae603" title="Converts a boolean to its lowercase text representation." alt="" coords="699,29,831,56"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="512,40,686,42,680,43,512,45"/>
+<area shape="rect" id="Node000005" href="$da/d5b/classBigInt.html#a8edccd25a50ff5ea287c7697973f8f1f" title="Clears all stored limbs and resets the sign flag." alt="" coords="559,55,651,81"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="512,50,547,58,541,58,512,55"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="737,28,732,21,736,11,747,5,765,3,784,5,796,15,790,14,782,10,765,8,748,10,740,15,738,20,742,30"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="651,58,681,56,686,55,651,63"/>
+</map>

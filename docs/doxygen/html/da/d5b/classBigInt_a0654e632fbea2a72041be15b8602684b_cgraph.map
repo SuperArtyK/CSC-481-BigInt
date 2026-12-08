@@ -1,0 +1,13 @@
+<map id="BigInt::swap" name="BigInt::swap">
+<area shape="rect" id="Node000001" title="Exchanges the stored representations of two BigInt objects." alt="" coords="5,29,100,56"/>
+<area shape="rect" id="Node000002" href="$da/d5b/classBigInt.html#af677021c0987fc2a48da06837ed29c58" title="Constructs canonical zero." alt="" coords="148,29,245,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,40,135,42,130,43,100,45"/>
+<area shape="rect" id="Node000003" href="$da/d5b/classBigInt.html#aed7862704019b417cb9754feb5e5edec" title="Replaces the representation with canonical zero." alt="" coords="293,29,414,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="245,40,280,42,275,43,246,45"/>
+<area shape="rect" id="Node000004" href="$d8/dbb/namespacebigint.html#aef61d15f52231184508cb7493f5ae603" title="Converts a boolean to its lowercase text representation." alt="" coords="602,29,734,56"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="415,40,589,42,583,43,415,45"/>
+<area shape="rect" id="Node000005" href="$da/d5b/classBigInt.html#a8edccd25a50ff5ea287c7697973f8f1f" title="Clears all stored limbs and resets the sign flag." alt="" coords="462,55,554,81"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="415,50,450,58,444,58,415,55"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="640,28,635,21,639,11,650,5,668,3,687,5,699,15,693,13,685,10,668,8,651,10,643,15,641,20,645,30"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="554,58,584,56,589,55,554,63"/>
+</map>

@@ -1,0 +1,6 @@
+<map id="BigInt::parseDecimalLimb" name="BigInt::parseDecimalLimb">
+<area shape="rect" id="Node000001" title="Converts a validated decimal digit group into a magnitude limb." alt="" coords="5,29,177,56"/>
+<area shape="rect" id="Node000002" href="$da/d5b/classBigInt.html#a1548b187ceb1e94a8484b3bde6f9928c" title="Converts a compile&#45;time fixed&#45;width decimal digit group into an integer." alt="" coords="225,29,434,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="177,40,211,43,206,43,177,45"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="289,28,282,21,287,11,303,5,329,3,358,5,375,15,369,14,357,10,329,8,304,10,291,15,287,20,294,30"/>
+</map>

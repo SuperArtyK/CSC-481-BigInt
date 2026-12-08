@@ -1,0 +1,23 @@
+<map id="BigInt::copyFromFloat" name="BigInt::copyFromFloat">
+<area shape="rect" id="Node000001" title="Replaces the value with the integer part of a floating&#45;point number." alt="" coords="5,123,156,149"/>
+<area shape="rect" id="Node000002" href="$da/d5b/classBigInt.html#a958befa4e41f3ae3353c75285e579a82" title="Replaces the value using prevalidated decimal components." alt="" coords="204,72,387,99"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="139,119,223,101,219,104,141,124"/>
+<area shape="rect" id="Node000006" href="$da/d5b/classBigInt.html#aed7862704019b417cb9754feb5e5edec" title="Replaces the representation with canonical zero." alt="" coords="460,123,581,149"/>
+<area shape="poly" id="edge13_Node000001_Node000006" title=" " alt="" coords="156,133,445,133,444,139,156,139"/>
+<area shape="rect" id="Node000008" href="$d8/dbb/namespacebigint.html#a8a39ebed90891e542a4d444d5defa044" title="Checks whether a value lies within the specified bounds." alt="" coords="236,197,355,224"/>
+<area shape="poly" id="edge11_Node000001_Node000008" title=" " alt="" coords="122,147,242,190,238,193,121,152"/>
+<area shape="rect" id="Node000003" href="$d8/dbb/namespacebigint.html#aef61d15f52231184508cb7493f5ae603" title="Converts a boolean to its lowercase text representation." alt="" coords="912,123,1044,149"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="332,69,428,39,491,24,562,12,637,4,714,4,791,13,865,33,893,48,919,68,960,111,955,110,916,72,890,53,863,38,790,18,714,9,637,10,563,17,493,29,429,45,334,74"/>
+<area shape="rect" id="Node000004" href="$da/d5b/classBigInt.html#a48a216026c3ea0e142ad78958a4469b6" title="Converts a validated decimal digit group into a magnitude limb." alt="" coords="435,72,606,99"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="387,83,422,85,417,86,388,88"/>
+<area shape="poly" id="edge7_Node000002_Node000006" title=" " alt="" coords="358,97,447,119,442,119,358,102"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="941,121,934,114,939,104,954,98,978,96,1004,98,1019,108,1014,107,1002,104,978,101,955,103,942,108,940,113,946,123"/>
+<area shape="rect" id="Node000005" href="$da/d5b/classBigInt.html#a1548b187ceb1e94a8484b3bde6f9928c" title="Converts a compile&#45;time fixed&#45;width decimal digit group into an integer." alt="" coords="654,72,864,99"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="606,83,641,85,636,86,607,88"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="722,71,715,63,720,53,735,47,759,45,785,48,800,57,795,56,784,53,759,51,736,53,724,57,721,63,727,72"/>
+<area shape="poly" id="edge8_Node000006_Node000003" title=" " alt="" coords="582,133,899,136,894,136,582,139"/>
+<area shape="rect" id="Node000007" href="$da/d5b/classBigInt.html#a8edccd25a50ff5ea287c7697973f8f1f" title="Clears all stored limbs and resets the sign flag." alt="" coords="713,173,805,200"/>
+<area shape="poly" id="edge9_Node000006_Node000007" title=" " alt="" coords="582,146,701,174,695,174,581,151"/>
+<area shape="poly" id="edge10_Node000007_Node000003" title=" " alt="" coords="805,173,899,154,905,153,806,179"/>
+<area shape="poly" id="edge12_Node000008_Node000008" title=" " alt="" coords="259,196,252,189,257,179,272,173,295,171,321,173,336,182,331,182,319,178,295,176,273,178,261,183,258,188,264,198"/>
+</map>
