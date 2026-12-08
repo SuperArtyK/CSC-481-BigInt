@@ -43,17 +43,36 @@ namespace bigint {
 /// @details Limbs are stored least significant first in base STORAGE_MASK, with a separate sign flag.
 /// Each limb is in the range [0, STORAGE_MAX]. Normalized values have nonempty storage and no redundant
 /// most significant zero limbs; zero has one zero limb and a nonnegative sign.
-/// @note Raw storage operations may leave a non-normalized representation. Normalize before numerical operations
-/// that require it. Copying and moving preserve the stored representation.
-/// @note Magnitude is limited by available storage and container capacity, not a fixed decimal digit count.
-/// @note Documented input/domain rejections preserve the existing representation. Resource failures may leave
-/// an existing object non-normalized or with a changed value; it remains valid, destructible and assignable.
-/// Restore normalization before further numerical use. Enabled diagnostics may propagate stream exceptions.
-/// @note Arithmetic uses a BigInt left operand. Native integral and floating-point right operands convert
-/// implicitly (floating-point values truncate toward zero); decimal text requires explicit conversion.
-/// @note Numerical comparisons support either operand order for BigInt, integral, floating-point and decimal-text operands.
-/// An unordered comparison (NaN or invalid numeric text) makes equality and all relational operators false,
-/// and inequality true.
+/// @par Representation and normalization
+/// A valid object may contain empty storage, redundant high zero limbs or negative zero.
+/// Such representations need not be normalized until a numerical operation requires it.
+/// All BigInt operands of a normalization-dependent operation must satisfy its preconditions;
+/// checks are not guaranteed, and violating a precondition places the operation outside the contract.
+/// Copying, moving and swapping transfer the stored representation without normalization.
+/// Magnitude is limited by available resources and container capacity, not a fixed decimal digit count.
+///
+/// @par Exception guarantees
+/// Documented input/domain rejections preserve the exact stored limbs and sign of existing objects.
+/// Allocation, capacity and other resource failures may leave an existing object with a changed value,
+/// sign or normalization state, including empty storage, but it remains valid, destructible and assignable.
+/// Restore normalization before numerical use; restoration itself may allocate or throw.
+/// A failed constructor yields no destination object. A return-value construction can also fail after
+/// a modifying operation has already changed its operand.
+/// @ref DEBUGMODE enables diagnostic output independently of numerical validation. Enabled diagnostics
+/// may throw stream exceptions before validation or during mutation; such failures provide at least
+/// the basic guarantee for existing objects, with stronger guarantees where explicitly documented.
+///
+/// @par Operand categories
+/// Arithmetic uses a BigInt left operand. Native integral right operands convert exactly;
+/// finite floating-point right operands convert implicitly by truncation toward zero.
+/// Decimal text requires explicit BigInt construction. Nonfinite floating-point conversion is rejected.
+/// Comparisons support either operand order and compare the actual numerical value, including nonzero
+/// fractional digits, without truncating floating-point or decimal-text operands.
+/// BigInt and integral comparisons use strong ordering; floating-point and text comparisons use partial
+/// ordering to represent NaN and invalid text. Unordered comparisons make equality and relational operators
+/// false and inequality true.
+/// Shifts accept normalized BigInt counts or implicitly converted integral counts, with no native-width
+/// limit on the complete count. Negative counts are rejected; floating-point and textual counts are unsupported.
 /// @see limb_t
 /// @see LIMB_DIGITS
 /// @see normalise()
@@ -65,13 +84,16 @@ public:
 	/// @brief Copies the exact stored representation.
 	/// @param bint Source object; normalization is not required.
 	/// @note Copies the limbs and sign, including empty or non-normalized representations; storage is independent.
+	/// @note Allocation failures may propagate.
 	BigInt(const BigInt& bint);
 
 	/// @brief Moves the stored representation without normalization.
 	/// @param bint Source object.
-	/// @note The source remains valid but its remaining representation and value are unspecified.
+	/// @note After a successful move, the destination has the source's pre-move limbs and sign.
+	/// The source remains valid, copyable and assignable, but its remaining representation and value are unspecified.
 	/// @note Nonthrowing only if diagnostics are disabled and storage move construction is nonthrowing.
 	/// @warning With diagnostics enabled, output may throw after storage has been transferred.
+	/// The source then remains valid but its previous representation need not be preserved.
 	BigInt(BigInt&& bint) noexcept(
 		DEBUGMODE == 0 && std::is_nothrow_move_constructible_v<std::deque<limb_t>>
 	);
@@ -97,19 +119,25 @@ public:
 	/// @note Fractional digits are truncated toward zero.
 	/// @note Empty or space/tab-only input produces canonical zero.
 	/// @note Successful conversion produces a normalized representation.
+	/// @note See bigint::strIsNum() for the accepted grammar: optional sign, one optional decimal point,
+	/// at least one digit and optional surrounding ASCII spaces/tabs; exponent notation is not accepted.
+	/// @see bigint::strIsNum()
 	/// @see BigInt::copyFromString()
 	explicit BigInt(const std::string_view str);
 
 	/// @brief Copies the exact stored representation, without normalization.
 	/// @param bint Source object; normalization is not required.
 	/// @return Reference to this object.
-	/// @note Self-assignment is a no-op.
+	/// @note Either object may be non-normalized or empty. Self-copy preserves the exact representation.
+	/// @note A resource failure may leave the destination changed or non-normalized.
 	BigInt& operator=(const BigInt& bint);
 
 	/// @brief Moves the stored representation without normalization.
 	/// @param bint Source object.
 	/// @return Reference to this object.
-	/// @note Self-move assignment preserves the representation; otherwise the source's remaining representation is unspecified.
+	/// @note Either object may be non-normalized or empty. On successful ordinary moves the destination has
+	/// the source's pre-move representation; the source's remaining representation is unspecified.
+	/// @note Self-move preserves the exact representation even if diagnostic output fails.
 	/// @note Nonthrowing with diagnostics disabled. Enabled diagnostic output may throw before mutation.
 	BigInt& operator=(BigInt&& bint) noexcept(DEBUGMODE == 0);
 
@@ -117,6 +145,7 @@ public:
 	/// @tparam T Integral operand type.
 	/// @param num Value to assign exactly.
 	/// @return Reference to this object.
+	/// @note The destination need not be normalized. Resource failures follow the class exception contract.
 	template <std::integral T>
 	BigInt& operator=(const T num);
 
@@ -126,7 +155,8 @@ public:
 	/// @return Reference to this object.
 	/// @throws std::domain_error If num is NaN or infinity.
 	/// @throws std::runtime_error If decimal formatting fails.
-	/// @note Rejection of nonfinite values leaves the representation unchanged. Successful assignment normalizes it.
+	/// @note The destination need not be normalized. Rejection of nonfinite values leaves its representation
+	/// unchanged; successful assignment normalizes it. Resource failures follow the class exception contract.
 	template <std::floating_point T>
 	BigInt& operator=(const T num);
 
@@ -135,7 +165,9 @@ public:
 	/// @return Reference to this object.
 	/// @throws std::invalid_argument If nonempty text is malformed.
 	/// @note Fractional digits are truncated toward zero; empty or space/tab-only text produces canonical zero.
-	/// @note Invalid input preserves the previous representation; successful assignment normalizes it.
+	/// @note The destination need not be normalized. Invalid input preserves the previous representation;
+	/// successful assignment normalizes it. Resource failures follow the class exception contract.
+	/// @see bigint::strIsNum()
 	BigInt& operator=(const std::string_view str);
 
 	/// @brief Adds rhs to this BigInt in place.
@@ -301,6 +333,8 @@ public:
 	/// @pre The BigInt is normalised.
 	/// @return Decimal text without rounding or scientific notation.
 	/// @note Zero is represented as "0".
+	/// @note The successful result is lossless and accepted by the decimal-string constructor.
+	/// Formatting or reconstruction may fail due to resource or capacity limits.
 	/// @throws std::logic_error If the BigInt is not normalised.
 	/// @throws std::length_error If the digit count or output length exceeds supported capacity.
 	/// @throws std::runtime_error If internal limb formatting fails.
@@ -314,7 +348,11 @@ public:
 	/// @return Scientific notation with an explicitly signed exponent.
 	/// @note Rounds to nearest, with ties away from zero.
 	/// @note Without padding, trailing zeroes are removed only when the original digit count exceeds maxSigDig.
-	/// @remark Zero is displayed with maxSigDig significant digits,  regardless of the padding setting.
+	/// @note For zero, precision one produces "0e+0"; larger precisions produce "0." followed by
+	/// maxSigDig - 1 zeroes and "e+0", regardless of pad.
+	/// @note Scientific notation is display text, not accepted by the decimal-string parser.
+	/// A large precision without padding does not require a correspondingly large mantissa for a nonzero value
+	/// whose digit count fits within that precision. Resource failures may propagate.
 	/// @throws std::invalid_argument If maxSigDig is zero.
 	/// @throws std::logic_error If the BigInt is not normalised.
 	/// @throws std::length_error If the digit count or output length exceeds supported capacity.
@@ -325,7 +363,8 @@ public:
 	/// @brief Converts the BigInt to its default display representation.
 	/// @pre The BigInt is normalised.
 	/// @return Exact decimal text for up to 20 digits; compact scientific notation with up to 20 significant digits otherwise.
-	/// @note Large values may be rounded for display. Use toStringDec() for an exact decimal representation.
+	/// @note Large values may be rounded for display. Scientific notation is not accepted by the numeric parser.
+	/// Use toStringDec() for lossless decimal serialization.
 	/// @throws std::logic_error If the BigInt is not normalised.
 	/// @throws std::length_error If the digit count or output length exceeds supported capacity.
 	/// @throws std::runtime_error If internal limb formatting fails.
@@ -344,7 +383,7 @@ public:
 	/// @return True on success; false if the value exceeds STORAGE_MAX, without modifying the object.
 	/// @note An out-of-range zero write is a successful no-op, without resizing or normalization.
 	/// @note Successful writes preserve the sign unless the resulting magnitude is zero.
-	/// @warning Storage allocation and capacity failures may throw exceptions.
+	/// @warning Resource failures may leave the representation changed or non-normalized; see the class exception contract.
 	/// @throws std::length_error If a valid write requires an unrepresentable storage size.
 	/// @see BigInt::setLimbRaw()
 	/// @see BigInt::normalise()
@@ -356,7 +395,7 @@ public:
 	/// @return True on success; false if the value exceeds STORAGE_MAX, without modifying the object.
 	/// @note Out-of-range writes extend storage with zero-filled limbs, even when value is zero.
 	/// @attention The resulting representation may require normalization before numerical operations.
-	/// @warning Storage allocation and capacity failures may throw exceptions.
+	/// @warning Resource failures may leave the representation changed or non-normalized; see the class exception contract.
 	/// @throws std::length_error If a valid write requires an unrepresentable storage size.
 	/// @note The stored sign is preserved, even when the resulting magnitude is zero.
 	/// @see BigInt::setLimb()
@@ -387,7 +426,7 @@ public:
 	/// @pre The BigInt is normalised.
 	/// @return Reference to the modified BigInt.
 	/// @note Zero remains nonnegative.
-	/// @note The magnitude and limb representation are unchanged.
+	/// @note The magnitude limbs are unchanged; only the sign flag of a nonzero value is reversed.
 	/// @see BigInt::operator-()
 	BigInt& negate();
 
@@ -598,7 +637,7 @@ public:
 	/// according to std::from_chars floating-point conversion semantics.
 	/// @note Mathematical values outside the finite destination range are
 	/// rejected even if rounding could produce a finite result.
-	/// @note Conversion never intentionally returns infinity or NaN.
+	/// @note Returns neither infinity nor NaN. Does not modify the source.
 	/// @note Explicit conversion storage is bounded by the destination type's
 	/// maximum decimal exponent, independently of the source magnitude.
 	/// @throws std::runtime_error If internal decimal formatting or
@@ -615,7 +654,7 @@ public:
 	/// or std::nullopt if the value is outside the finite destination range
 	/// or cannot be represented exactly.
 	/// @note Uses the rounded conversion and verifies numerical equality
-	/// against the original BigInt.
+	/// against the original BigInt. Does not modify the source.
 	/// @throws std::runtime_error If internal decimal formatting or
 	/// floating-point conversion fails unexpectedly.
 	/// @see BigInt::toFloat()
@@ -815,6 +854,8 @@ private:
 	/// @pre The BigInt is normalised.
 	/// @note Uses toString(); numeric formatting manipulators do not customize the BigInt's numeric representation.
 	/// @note Ordinary string field width, fill and alignment apply. Use toStringDec() for lossless decimal output.
+	/// @note Formatting precedes string insertion. Formatting and stream I/O failures may propagate;
+	/// the source representation is unchanged, but the stream may already contain partial output.
 	/// @throws std::logic_error If the BigInt is not normalised.
 	/// @see BigInt::toString()
 	friend inline std::ostream& operator<<(std::ostream& os, const BigInt& value);
@@ -827,7 +868,8 @@ private:
 	/// @note Empty and space/tab-only tokens are rejected, unlike direct string assignment.
 	/// @note Fractional digits are truncated toward zero.
 	/// @note Missing or invalid tokens set failbit without modifying the BigInt.
-	/// @note Successful extraction produces a normalised BigInt.
+	/// @note The destination need not be normalized. Successful extraction produces a normalized BigInt.
+	/// The token may already have been consumed on failure. Resource and diagnostic failures follow the class exception contract.
 	/// @throws std::ios_base::failure If stream failure exceptions are enabled.
 	/// @see bigint::strIsNum()
 	friend inline std::istream& operator>>(std::istream& is, BigInt& value);
