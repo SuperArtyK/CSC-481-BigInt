@@ -32,6 +32,7 @@ inline BigInt BigInt::operator--(int) {
 	return prev;
 }
 
+
 //I dont wanna copypaste codeeee
 // Fine this will do for now
 inline void BigInt::validateShiftCount(const BigInt& count) {

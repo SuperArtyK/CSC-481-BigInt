@@ -22,10 +22,20 @@ inline std::size_t BigInt::getLimbCount() const noexcept {
 }
 
 inline std::uintmax_t BigInt::getDigitCount() const noexcept {
-	if (this->getLimbCount() > LIMB_DIGITCOUNT_MAX) {
+	const auto fullLimbs =
+		static_cast<std::uintmax_t>(this->getLimbCount() - 1);
+
+	const auto leadingDigits =
+		bigint::digitCount(this->getLastLimb());
+
+	constexpr auto maxCount =
+		std::numeric_limits<std::uintmax_t>::max();
+
+	if (fullLimbs > (maxCount - leadingDigits) / LIMB_DIGITS) {
 		return 0;
 	}
-	return ( this->getLimbCount() - 1 ) * LIMB_DIGITS + bigint::digitCount(this->getLastLimb());
+
+	return fullLimbs * LIMB_DIGITS + leadingDigits;
 }
 
 inline limb_t BigInt::getLimb(const std::size_t index) const noexcept {
@@ -51,13 +61,32 @@ inline bool BigInt::isZero() const noexcept {
 	return this->getLimbCount() == 1 && this->getFirstLimb() == 0;
 }
 
+
+inline bool BigInt::isEven() const noexcept {
+	return this->getFirstLimb() % 2 == 0;
+}
+
+inline bool BigInt::isOdd() const noexcept {
+	return !this->isEven();
+}
+
+inline int BigInt::sign() const noexcept {
+	return (this->isZero()) ? 0 : (this->isNegative()) ? -1 : 1;
+}
+
+inline void BigInt::swap(BigInt& other) noexcept {
+	this->m_lstDigits.swap(other.m_lstDigits);
+	std::swap(this->m_bNegative, other.m_bNegative);
+}
+
+//why not
+inline bool BigInt::isPositive() const noexcept {
+	return !this->isNegative() && !this->isZero();
+}
+
 inline void BigInt::setNegative(const bool neg) {
 	cdbg << "Setting negative to " << bigint::boolToString(neg);
 	this->m_bNegative = neg;
-}
-
-inline BigInt::operator bool() const noexcept {
-	return !this->isZero();
 }
 
 inline BigInt& BigInt::negate() {
@@ -163,6 +192,21 @@ constexpr limb_t BigInt::parseFixedDecimalDigits(const char* ptr) noexcept {
 	}
 
 	return value;
+}
+
+inline BigInt BigInt::getDigitCountExact() const {
+	const auto nativeCount = this->getDigitCount();
+
+	if (nativeCount != 0) {
+		return BigInt(nativeCount);
+	}
+
+	BigInt count = this->getLimbCount() - 1;
+
+	count *= LIMB_DIGITS;
+	count += bigint::digitCount(this->getLastLimb());
+
+	return count;
 }
 
 #endif //CSC_481_BIGINT_BIGINT_ACCESSORS_HPP

@@ -8,9 +8,9 @@
 #include <gtest/gtest.h>
 #include <gtest/internal/gtest-port.h>
 
-#define DEBUGMODE 1
-
 #include "bigint/utils.hpp"
+
+static_assert(DEBUGMODE == 1);
 
 TEST(UtilsTest, Cout_DebugOutEnabled) {
 	testing::internal::CaptureStdout();
