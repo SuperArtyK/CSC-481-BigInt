@@ -1,0 +1,134 @@
+#include <gtest/gtest.h>
+
+#include <stdexcept>
+#include <string>
+#include <string_view>
+
+#include "bigint/bigint.hpp"
+#include "test_arithmetic_helpers.hpp"
+
+using bigint_test::expectArithmeticCase;
+using bigint_test::expectSelfArithmetic;
+
+namespace {
+constexpr auto binary = [](const BigInt& lhs, const BigInt& rhs) -> decltype(auto) { return lhs % rhs; };
+constexpr auto compound = [](BigInt& lhs, const BigInt& rhs) -> decltype(auto) { return lhs %= rhs; };
+
+void check(std::string_view lhs, std::string_view rhs, std::string_view expected) {
+    expectArithmeticCase(lhs, rhs, expected, binary, compound);
+}
+
+void checkSelf(std::string_view input, std::string_view expected) {
+    expectSelfArithmetic(input, expected, binary, compound);
+}
+
+} // namespace
+
+TEST(BigintArithmeticRemainder, SmallSignedOperands) {
+    constexpr int values[]{-17, -5, -1, 0, 1, 5, 17};
+    for (const int lhs : values) {
+        for (const int rhs : values) {
+            if (rhs == 0) continue;
+            check(std::to_string(lhs), std::to_string(rhs), std::to_string(lhs % rhs));
+        }
+    }
+}
+
+TEST(BigintArithmeticRemainder, ExactLimbBoundaryAndLargeCases) {
+    // Expected values were generated independently using Python integer arithmetic.
+    struct Case { std::string_view lhs, rhs, expected; };
+    const Case cases[]{
+        {"0", "1000000000000000000000000000000000000000000000000000001", "0"},
+        {"0", "-1000000000000000000000000000000000000000000000000000001", "0"},
+        {"1000000000000000000000000000000000007", "1", "0"},
+        {"-1000000000000000000000000000000000007", "1", "0"},
+        {"1000000000000000000000000000000000007", "-1", "0"},
+        {"-1000000000000000000000000000000000007", "-1", "0"},
+        {"999999999999999999", "1000000000000000000", "999999999999999999"},
+        {"1", "1000000000000000000000000000000000000000000000000000000", "1"},
+        {"-999999999999999999", "1000000000000000000", "-999999999999999999"},
+        {"999999999999999999", "-1000000000000000000", "999999999999999999"},
+        {"-999999999999999999", "-1000000000000000000", "-999999999999999999"},
+        {"1000000000000000000000000000000000000000000000000000007", "1000000000000000000000000000000000000000000000000000007", "0"},
+        {"-1000000000000000000000000000000000000000000000000000007", "1000000000000000000000000000000000000000000000000000007", "0"},
+        {"1000000000000000000000000000000000000000000000000000007", "-1000000000000000000000000000000000000000000000000000007", "0"},
+        {"-1000000000000000000000000000000000000000000000000000007", "-1000000000000000000000000000000000000000000000000000007", "0"},
+        {"999999999999999999", "2", "1"},
+        {"1000000000000000000", "2", "0"},
+        {"1000000000000000001", "2", "1"},
+        {"1000000000000000000000000000000000000000000000000000000", "1000000000000000000", "0"},
+        {"999999999999999999999999999999999999999999999999999999", "1000000000000000000", "999999999999999999"},
+        {"1000000000000000000000000000000000000000000000000000001", "1000000000000000000", "1"},
+        {"1000000000000000012999999999999999999", "1000000000000000013", "1000000000000000012"},
+        {"1000000000000000013000000000000000007000000000000000133", "1000000000000000013", "42"},
+        {"1000000000000000000000000000000000005000000000000000000000000000000000005", "1000000000000000000000000000000000003", "1000000000000000000000000000000000002"},
+        {"1000000000000000000000000000000000003000000000000000000000000000000000000", "1000000000000000000000000000000000003", "0"},
+        {"999999999999999999999999999999999998999999999999999999999999999999999999999999999999999999", "999999999999999999999999999999999999", "999999999999999999999999999999999998"},
+        {"1000000000000000013000000000000000007000000000000000133", "-1000000000000000013", "42"},
+        {"-1000000000000000013000000000000000007000000000000000133", "1000000000000000013", "-42"},
+        {"-1000000000000000013000000000000000007000000000000000133", "-1000000000000000013", "-42"},
+        {"-881146955705058633659012388483275495158611914670598104414616347958283873337948394809158998583438729324887213685241393098389230", "948732760521473782493898652671026464530303387481281104", "-700153021225862129088706036103958828340581814540525310"},
+        {"168878517292164785872360624183707571750050463071447360042077476951113293382698051601832680556246779524910911853978704759083671", "538987309878261976080574107552200361726115634607007638", "140849096650000631241638733367034032140942952344034929"},
+        {"804231183078438314406980133532515107609132626685917430175794809002361673141202214552914652478216115402693111942085986538264312", "-924308868359763902948979982599307624282746591856674603", "891112053981404751562549968925970946633640855595617003"},
+        {"-50813498987286024711700907058632599741737313782428169875770813465007496852069126992793705761517263209965808379786889820679179", "-361542529290881106748314843439071368041351704200513670", "-33425305973721337861986589244947409120594256100512319"},
+        {"-27381665341292328832070915284592416514642551537641775738530007282838939554643363051985373792770086059190061574105270606670792", "-202887901367057134323939313640064421048087852625221539", "-82267226144617337211054973903681038435273691938020540"},
+        {"-227861902856372209201570013877657710039544443306259376316826396997501498376306002486301064782146295326462586142966516896420028", "468413299894452429592922534423937174055275355598579381", "-359810347146238337369475887366550370299939528547152408"},
+    };
+    for (const auto& c : cases) {
+        check(c.lhs, c.rhs, c.expected);
+    }
+}
+
+TEST(BigintArithmeticRemainder, SelfArithmetic) {
+    checkSelf("1", "0");
+    checkSelf("-1", "0");
+    checkSelf("999999999999999999", "0");
+    checkSelf("-1000000000000000000000000000000000000000000000000000007", "0");
+    checkSelf("999999999999999999999999999999999999999999999999999999", "0");
+}
+
+TEST(BigintArithmeticRemainder, ZeroDivisorPreservesOperands) {
+    const BigInt zero;
+    const std::string_view inputs[]{"0", "1", "-1", "123456789012345678901234567890", "-123456789012345678901234567890"};
+    for (const auto input : inputs) {
+        SCOPED_TRACE(input);
+        BigInt value(input);
+        const auto limbs = bigint_test::Inspector::getLimbs(value);
+        const bool negative = value.isNegative();
+        EXPECT_THROW(static_cast<void>(value % zero), std::domain_error);
+        bigint_test::expectRepresentation(value, limbs, negative);
+        bigint_test::expectRepresentation(zero, {0}, false);
+        EXPECT_THROW(static_cast<void>(value %= zero), std::domain_error);
+        bigint_test::expectRepresentation(value, limbs, negative);
+        bigint_test::expectRepresentation(zero, {0}, false);
+    }
+}
+
+TEST(BigintArithmeticRemainder, ZeroSelfArithmeticThrowsWithoutMutation) {
+    BigInt zero;
+    EXPECT_THROW(static_cast<void>(zero % zero), std::domain_error);
+    bigint_test::expectRepresentation(zero, {0}, false);
+    EXPECT_THROW(static_cast<void>(zero %= zero), std::domain_error);
+    bigint_test::expectRepresentation(zero, {0}, false);
+}
+
+TEST(BigintArithmeticRemainder, QuotientRemainderIdentityAndMagnitudeBound) {
+    // Independently checked division/remainder cases above prevent relying only on identities.
+    const std::string_view dividends[]{"123456789012345678901234567890", "-123456789012345678901234567890", "3", "-3", "0"};
+    const std::string_view divisors[]{"7", "-7", "1000000000000000013", "-1000000000000000013"};
+    for (const auto left : dividends) {
+        for (const auto right : divisors) {
+            SCOPED_TRACE(::testing::Message() << left << " / " << right);
+            const BigInt a(left), b(right);
+            const BigInt quotient = a / b;
+            const BigInt remainder = a % b;
+            ASSERT_TRUE(quotient.isNormalised());
+            ASSERT_TRUE(remainder.isNormalised());
+            bigint_test::expectArithmeticValue(quotient * b + remainder, left);
+            const BigInt absRemainder = remainder.isNegative() ? -remainder : remainder;
+            const BigInt absDivisor = b.isNegative() ? -b : b;
+            EXPECT_LT(absRemainder, absDivisor);
+            EXPECT_EQ(remainder.isNegative(), a.isNegative() && !remainder.isZero());
+        }
+    }
+}

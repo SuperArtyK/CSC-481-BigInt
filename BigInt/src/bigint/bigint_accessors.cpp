@@ -2,6 +2,9 @@
 // Created by artyk on 11/1/26.
 //
 
+/// @file
+/// @brief BigInt limb modification, normalization and numeric formatting.
+
 #include "bigint/bigint.hpp"
 #include <limits>
 #include <stdexcept>
@@ -59,7 +62,7 @@ std::string BigInt::toStringDec() const {
 	if (!this->isNormalised()) {
 		throw std::logic_error("BigInt must be normalised");
 	}
-	
+
 	if (this->isZero()) {
 		return "0";
 	}
@@ -126,7 +129,7 @@ std::string BigInt::toStringSci(const std::size_t maxSigDig, const bool pad) con
 
 		for (std::size_t i = limbCount; i-- > 0 && remaining > 0;) {
 			const auto end = std::to_chars(
-				numBuf, numBuf + sizeof(numBuf), this->getLimb(i)
+				numBuf, numBuf + sizeof( numBuf ), this->getLimb(i)
 			).ptr;
 			const std::size_t len = static_cast<std::size_t>(end - numBuf);
 
@@ -199,7 +202,6 @@ std::string BigInt::toStringSci(const std::size_t maxSigDig, const bool pad) con
 }
 
 
-
 void BigInt::normalise() {
 	if (this->getLimbCount() == 0) {
 		cdbg << "Bigint has no limbs, setting it to 0" << NLC;
@@ -220,23 +222,4 @@ void BigInt::normalise() {
 		cdbg << "number's magnitude is zero; setting negativity to false (just in case lol)" << NLC;
 		this->setNegative(false);
 	}
-}
-
-bool BigInt::isNormalised() const noexcept {
-	// empty deque
-	if (this->getLimbCount() == 0) {
-		return false;
-	}
-
-	// leading 0's
-	if (this->getLimbCount() > 1 && this->getLastLimb() == 0) {
-		return false;
-	}
-
-	//
-	if (this->isZero() && this->isNegative()) {
-		return false;
-	}
-
-	return true;
 }

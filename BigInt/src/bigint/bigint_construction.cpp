@@ -2,8 +2,12 @@
 // Created by artyk on 10/30/26.
 //
 
+/// @file
+/// @brief BigInt construction and assignment from BigInt objects and decimal text.
+
 #include "bigint/bigint.hpp"
 #include <stdexcept>
+#include <algorithm>
 
 BigInt::BigInt() :
 	m_bNegative(false) {
@@ -72,52 +76,35 @@ void BigInt::copyFromString(const std::string_view str) {
 
 void BigInt::copyFromValidString(const bigint::StrValidation& result) {
 	cdbg << "Copying values from the validated string." << NLC;
-	cdbg << "Integer part size: " << result.intPart.size() << "; Fraction part size:" << result.decPart.size()
-		<< "; Negative: " << bigint::boolToString(result.negative) << "; Fractional part is non-zero: " << bigint::boolToString(
-			result.hasNonZeroFraction) << NLC;
+	cdbg << "Integer part size: " << result.intPart.size()
+		<< "; Fraction part size: " << result.decPart.size()
+		<< "; Negative: " << bigint::boolToString(result.negative)
+		<< NLC;
 
-	if (result.status == bigint::StrValidation::ValStatus::Empty) {
-		cdbg << "Passed string is empty. Setting bigint to 0 instead" << NLC;
+	// Empty input or zero integer magnitude.
+	if (result.status == bigint::StrValidation::ValStatus::Empty || result.intPart == "0") {
+		cdbg << "Passed string is empty (or just 0). Setting bigint to 0 instead" << NLC;
 		this->setToZero();
 		return;
 	}
-
 
 	std::string_view str = result.intPart;
 
-	// Remove unnecessary leading zeros.
-	const std::size_t first = str.find_first_not_of('0');
-
-	// Empty integer portion or zero magnitude.
-	if (first == std::string_view::npos) {
-		cdbg << "String is empty after clearing leading 0's. Setting bigint to 0" << NLC;
-		this->setToZero();
-		return;
-	}
-
-	str.remove_prefix(first);
-
 	// Calculate the required number of limbs.
 	const std::size_t limbCount = 1 + ( str.size() - 1 ) / LIMB_DIGITS;
+
 	cdbg << "Calculated limb count: " << limbCount << NLC;
 
 	// Resize storage once.
 	this->m_lstDigits.resize(limbCount);
 
 	// Convert decimal groups from least to most significant.
-	std::size_t end = str.size();
+	for (limb_t& limb : this->m_lstDigits) {
+		const std::size_t groupSize = std::min(str.size(), LIMB_DIGITS);
 
-	for (std::size_t i = 0; i < limbCount; ++i) {
-		const std::size_t start = end > LIMB_DIGITS ? end - LIMB_DIGITS : 0;
+		limb = parseDecimalLimb(str.substr(str.size() - groupSize));
 
-		limb_t value = 0;
-
-		for (std::size_t j = start; j < end; ++j) {
-			value = value * 10 + static_cast<limb_t>(str[j] - '0');
-		}
-
-		this->m_lstDigits[i] = value;
-		end = start;
+		str.remove_suffix(groupSize);
 	}
 
 	// Set the sign after successful magnitude construction.

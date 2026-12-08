@@ -33,11 +33,20 @@ TEST(BigintStringInput, ConstructionProducesExactCanonicalRepresentation) {
         StringCase{" \t ", {0}, false, "0"},
         StringCase{"0", {0}, false, "0"},
         StringCase{"-0", {0}, false, "0"},
+        StringCase{"-000.0000", {0}, false, "0"},
+        StringCase{"-.000", {0}, false, "0"},
+        StringCase{"000.", {0}, false, "0"},
         StringCase{"-000.999", {0}, false, "0"},
         StringCase{"-.5", {0}, false, "0"},
         StringCase{".5", {0}, false, "0"},
         StringCase{"+5.", {5}, false, "5"},
         StringCase{" -00123.99\t", {123}, true, "-123"},
+        StringCase{"99999999999999999", {99999999999999999ULL}, false,
+                   "99999999999999999"},
+        StringCase{"999999999999999999", {STORAGE_MAX}, false,
+                   "999999999999999999"},
+        StringCase{"123456000000654321", {123456000000654321ULL}, false,
+                   "123456000000654321"},
         StringCase{"123456789012345678", {123456789012345678ULL}, false,
                    "123456789012345678"},
         StringCase{"1234567890123456789", {234567890123456789ULL, 1}, false,
@@ -49,6 +58,10 @@ TEST(BigintStringInput, ConstructionProducesExactCanonicalRepresentation) {
         StringCase{"999999999999999999999999999999999999",
                    {STORAGE_MAX, STORAGE_MAX}, false,
                    "999999999999999999999999999999999999"},
+        StringCase{"1000000000000000000000000000000000001", {1, 0, 1}, false,
+                   "1000000000000000000000000000000000001"},
+        StringCase{"-0001000000000000000001.0000", {1, 1}, true,
+                   "-1000000000000000001"},
         StringCase{"0001000000000000000000", {0, 1}, false,
                    "1000000000000000000"},
     };
@@ -71,8 +84,16 @@ TEST(BigintStringInput, AssignmentReplacesPreviousRepresentation) {
     expectRepresentation(value, {234567890123456789ULL, 1}, false);
     EXPECT_TRUE(value.isNormalised());
 
+    value = "-1000000000000000000000000000000000001.000";
+    expectRepresentation(value, {1, 0, 1}, true);
+    EXPECT_TRUE(value.isNormalised());
+
     value = "-42.75";
     expectRepresentation(value, {42}, true);
+
+    value = "-000.0000";
+    expectRepresentation(value, {0}, false);
+    EXPECT_TRUE(value.isNormalised());
 
     value = "\t \t";
     expectRepresentation(value, {0}, false);

@@ -139,11 +139,11 @@ TYPED_TEST(BigintFloatInputTyped, MaximumFiniteValueHasExactFullDecimalDigits) {
 
     const std::string expected = maximumFiniteIntegerText<T>();
 
-    // copyFromFloat allocates max_exponent10 + 3 bytes and reserves one
-    // byte in the to_chars output range. The maximum must still fit.
+    // copyFromFloat uses the entire max_exponent10 + 3 byte buffer.
+    // The maximum finite integer magnitude must fit without a null terminator.
     constexpr std::size_t capacity =
         static_cast<std::size_t>(Limits::max_exponent10) + 3;
-    ASSERT_LE(expected.size(), capacity - 1);
+    ASSERT_LE(expected.size(), capacity);
 
     // The maximum finite value also exercises the longest integer text
     // available for this type's fixed-decimal conversion.

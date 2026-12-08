@@ -2,6 +2,9 @@
 // Created by artyk on 10/30/26.
 //
 
+/// @file
+/// @brief General-purpose utilities and diagnostic macros provided by the BigInt library.
+
 #ifndef CSC_481_BIGINT_UTILS_HPP
 #define CSC_481_BIGINT_UTILS_HPP
 
@@ -23,19 +26,20 @@
 #define DEBUGMODE 0
 #endif
 
-/// @brief Macro for quick typing of the new character symbol
+/// @brief Newline character literal.
 #define NLC '\n'
 
-/// @brief Macro for quick typing of the new character c-string
+/// @brief Newline string literal.
 #define NLS "\n"
 
 /// @brief Macro for the check **(dividend % divisor) == 0**.
 /// @param dividend The dividend of the operation
-/// @param divisor The divisor of the operation
+/// @param divisor The divisor of the operation.
+/// @pre The remainder expression must be well-defined (in particular, the divisor must be nonzero).
 #define mod0(dividend, divisor) (!( (dividend) % (divisor) ))
 
 /// @brief Writes diagnostic messages to std::cout when debugging is enabled.
-/// @note Use with stream insertion syntax, as a standalone statement.
+/// @note Use with stream insertion syntax, as a standalone statement. Use braces around enclosing conditionals.
 /// @note Prefixes enabled messages with the source file, function, and line.
 /// @note When DEBUGMODE is 0, streamed expressions are not evaluated at runtime.
 /// @note Streamed expressions must still be valid C++ even when debugging is disabled.
@@ -46,39 +50,35 @@
 	if constexpr (DEBUGMODE == 0) {} \
 	else ::bigint::debugStream(__FILE__, __func__, __LINE__)
 
-/// @brief Namespace that contains all mathematical and utility functions for the BigInt library and class
+/// @brief Namespace for the BigInt library's free functions and supporting types.
+/// @details Provides general-purpose numeric, text-processing and diagnostic utilities, and serves as the
+/// namespace for mathematical functions associated with the library. Utilities can be used independently of BigInt objects.
+/// The BigInt class, limb-related types and constants are declared in the global namespace;
+/// preprocessor macros are not namespace members.
 namespace bigint {
-	/// @brief Struct to contain the results of the string validation performed by the function
+	/// @brief Result of validating and canonicalizing decimal numeric text.
+	/// @note Non-valid results contain empty digit views and a false sign.
 	/// @see strIsNum()
 	struct StrValidation {
-		/// @brief Enum to communicate the status of the validated string
+		/// @brief Classification of the supplied text.
 		enum class ValStatus : int {
-			/// String represents a valid number, conforms to all rules
-			Valid,
-			/// String is empty or full or whitespace characters
-			Empty,
-			/// String doesn't represent a valid number, some rules failed
-			Invalid,
+			Valid, ///< Syntactically valid decimal number.
+			Empty, ///< Empty or ASCII-space/tab-only input.
+			Invalid, ///< Malformed numeric text.
 		};
 
-		/// @brief Integer part of the number
-		/// @remark Sign is excluded
-		/// @note It's empty if string failed the validation, or no integers were detected
+		/// @brief Integer magnitude without redundant leading zeros.
+		/// @note Valid results always contain at least one digit; zero is represented as "0".
 		std::string_view intPart{};
-		/// @brief Decimal fraction part of the number if provided
-		/// @remark Sign and the decimal dot are excluded
-		/// @note It's empty if string failed the validation, or no decimal fraction was detected
+		/// @brief Fractional digits without trailing zeros; leading fractional zeros are retained.
+		/// @note Empty if the fractional magnitude is zero or the result is not valid.
 		std::string_view decPart{};
 
-		/// @brief The result/status of the validation
+		/// @brief Validation status.
 		ValStatus status = ValStatus::Invalid;
-
-		/// @brief Whether the validated input had a leading minus sign.
-		/// @note May be true even when the numeric value truncates to zero.
+		/// @brief True if the complete numeric value is strictly negative.
+		/// @note Negative zero is canonicalized; negative values between -1 and 0 retain their sign.
 		bool negative = false;
-		/// @brief Whether the fractional portion contains any nonzero digit.
-		/// @note Does not affect integer conversion, but can be used to determine exact numerical ordering in comparisons.
-		bool hasNonZeroFraction = false;
 	};
 
 	/// @brief Converts a boolean to its lowercase text representation.
@@ -97,7 +97,8 @@ namespace bigint {
 	/// @param high Upper bound.
 	/// @param val Value to check.
 	/// @return True if the value satisfies the selected range condition.
-	/// @note Assumes the lower bound does not exceed the upper bound.
+	/// @pre The lower bound does not exceed the upper bound.
+	/// @note Unordered floating-point comparisons (such as NaN) are not rejected by this predicate.
 	template <bool inclusive = true, typename T, typename Y>
 	constexpr bool isInRange(const T& low, const T& high, const Y& val) {
 		if constexpr (inclusive) {
@@ -159,76 +160,103 @@ namespace bigint {
 			<< "] -> ";
 	}
 
-	/// @brief Validates a decimal numeric string and identifies its components.
-/// @param str String view to validate.
-/// @return Validation status, integer and fractional digit views, and sign metadata.
-/// @note Accepts an optional sign, decimal point, and surrounding ASCII spaces or tabs. At least one decimal digit is required.
-/// @note Empty or space/tab-only input returns ValStatus::Empty. Other malformed input returns ValStatus::Invalid.
-/// @note Returned digit views exclude the sign and decimal point. They retain leading zeroes and may individually be empty.
-/// @note The returned views reference the original input storage. They remain valid only while that storage remains valid.
+	/// @brief Validates decimal numeric text and returns canonical digit views.
+	/// @param str Text to validate.
+	/// @return Validation status, integer and fractional magnitude views, and numerical sign.
+	/// @note Accepts an optional leading sign, at most one decimal point, and surrounding ASCII spaces or tabs.
+	/// At least one decimal digit is required; exponent notation, grouping separators and embedded whitespace are rejected.
+	/// @note Empty or space/tab-only input returns ValStatus::Empty; other malformed input returns ValStatus::Invalid.
+	/// @note Valid results have no redundant leading integer zeros or trailing fractional zeros.
+	/// A zero integer magnitude is "0"; an empty fractional view denotes zero fractional magnitude.
+	/// @note Views borrow the input storage, except that a missing integer part uses the static literal "0".
+	/// Keep the input storage alive while using the returned views.
 	inline StrValidation strIsNum(std::string_view str) noexcept {
 		StrValidation result;
 
 		str = trimWhitespace(str);
 
-		// empty string, for some reason
 		if (str.empty()) {
 			return {.status = StrValidation::ValStatus::Empty};
 		}
 
-		//assume that the string is at least 1 non-whitespace char 
-		std::size_t i = 0;
-
-		// sign work
-		bool metPeriod = false;
-
-		switch (str[i]) {
+		// Process the optional sign.
+		switch (str.front()) {
 		case '-':
 			result.negative = true;
 			[[fallthrough]];
 		case '+':
-			if (str.size() == 1) {
-				return {.status = StrValidation::ValStatus::Invalid};
-			}
-			str.remove_prefix(1); // move the starting char to the next, if it's a sign
+			str.remove_prefix(1);
 			break;
-
 		default:
 			break;
 		}
 
-		//integer part
-		for (; i < str.size(); i++) {
-			if (!charIsNum(str[i])) {
-				if (str[i] == '.') {
-					metPeriod = true;
-					break;
+		if (str.empty()) {
+			return {};
+		}
+
+		// Skip leading integer zeros.
+		std::size_t i = 0;
+
+		while (i < str.size() && str[i] == '0') {
+			++i;
+		}
+
+		const std::size_t intStart = i;
+
+		// Validate the remaining integer digits.
+		while (i < str.size() && charIsNum(str[i])) {
+			++i;
+		}
+
+		const std::size_t intEnd = i;
+
+		// Validate the fractional portion and determine its
+		// significant boundary.
+		std::size_t decStart = str.size();
+		std::size_t decEnd = decStart;
+
+		if (i < str.size()) {
+			if (str[i] != '.') {
+				return {};
+			}
+
+			decStart = ++i;
+			decEnd = decStart;
+
+			for (; i < str.size(); ++i) {
+				if (!charIsNum(str[i])) {
+					return {};
 				}
-				return {.status = StrValidation::ValStatus::Invalid};
-			}
-		}
 
-		result.intPart = str.substr(0, i);
-		if (metPeriod) {
-			result.decPart = str.substr(++i);
-		}
-
-		//decimal part
-		for (; i < str.size(); i++) {
-			if (!charIsNum(str[i])) {
-				return {.status = StrValidation::ValStatus::Invalid};
-			}
-			if (!result.hasNonZeroFraction) {
-				if (str[i] > '0') {
-					// literally if larger than 0 (now constrained to 0->9)
-					result.hasNonZeroFraction = true;
+				if (str[i] != '0') {
+					decEnd = i + 1;
 				}
 			}
 		}
 
-		// check if we even scanned any actual digits
-		if (result.intPart.empty() && result.decPart.empty()) {
-			return {.status = StrValidation::ValStatus::Invalid};
+		// At least one decimal digit must be present.
+		if (intEnd == 0 && decStart == str.size()) {
+			return {};
+		}
+
+		// Prepare the canonical integer portion.
+		if (intStart != intEnd) {
+			result.intPart = str.substr(intStart, intEnd - intStart);
+		}
+		else if (intEnd != 0) {
+			result.intPart = str.substr(intEnd - 1, 1);
+		}
+		else {
+			result.intPart = "0";
+		}
+
+		// Prepare the fractional portion without trailing zeros.
+		result.decPart = str.substr(decStart, decEnd - decStart);
+
+		// Canonicalise negative zero.
+		if (result.intPart == "0" && result.decPart.empty()) {
+			result.negative = false;
 		}
 
 		result.status = StrValidation::ValStatus::Valid;
@@ -329,8 +357,6 @@ namespace bigint {
 		}
 	}
 }
-
-
 
 
 #endif //CSC_481_BIGINT_UTILS_HPP

@@ -2,6 +2,9 @@
 // Created by artyk on 11/16/26.
 //
 
+/// @file
+/// @brief Template implementations of BigInt construction and assignment.
+
 #ifndef CSC_481_BIGINT_BIGINT_CONSTRUCTION_HPP
 #define CSC_481_BIGINT_BIGINT_CONSTRUCTION_HPP
 
@@ -100,13 +103,24 @@ void BigInt::copyFromFloat(const T num) {
 
 	//alloc the stack space for char array
 	// YES, we just simply convert the float to a string lmao
-	char fltnum[std::numeric_limits<T>::max_exponent10 + 3]{};
+	char fltnum[std::numeric_limits<T>::max_exponent10 + 3];
 
 	// to the next one digging this code
 	// Do not forget the formatting rules and precision!!
-	bigint::StrValidation result{
-		.intPart = std::string_view(fltnum, std::to_chars(fltnum, fltnum + sizeof( fltnum ) - 1,
-		                                                  std::trunc(std::abs(num)), std::chars_format::fixed, 0).ptr),
+	const auto conversion = std::to_chars(
+		fltnum,
+		fltnum + sizeof( fltnum ),
+		std::trunc(std::abs(num)),
+		std::chars_format::fixed,
+		0
+	);
+
+	if (conversion.ec != std::errc{}) {
+		throw std::runtime_error("Failed to convert floating-point magnitude");
+	}
+
+	const bigint::StrValidation result{
+		.intPart = std::string_view(fltnum, conversion.ptr),
 		.status = bigint::StrValidation::ValStatus::Valid,
 		.negative = ( num < 0 )
 	};
