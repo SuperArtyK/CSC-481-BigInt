@@ -28,7 +28,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">CSC_481-BigInt<span id="projectnumber">&#160;v0.1</span>
+   <div id="projectname">CSC_481-BigInt<span id="projectnumber">&#160;v0.7</span>
    </div>
    <div id="projectbrief">Arbitrary precision arithmetics implementation using standard C++ tools</div>
   </td>
@@ -115,28 +115,40 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d8/d09/bigint_
   <div class="headertitle"><div class="title">bigint.hpp</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">//</span></div>
+<a href="../../d8/d09/bigint_8hpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">//</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">// Created by artyk on 10/30/26.</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">//</span></div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#ifndef CSC_481_BIGINT_BIGINT_HPP</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#define CSC_481_BIGINT_BIGINT_HPP</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;bigint_config.hpp&quot;</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;bigint_declaration.hpp&quot;</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &quot;bigint_construction.hpp&quot;</span></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;bigint_accessors.hpp&quot;</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span></div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#endif </span><span class="comment">//CSC_481_BIGINT_BIGINT_HPP</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#ifndef CSC_481_BIGINT_BIGINT_HPP</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#define CSC_481_BIGINT_BIGINT_HPP</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &quot;<a class="code" href="../../de/dd5/bigint__config_8hpp.html">bigint_config.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &quot;<a class="code" href="../../d6/d58/bigint__declaration_8hpp.html">bigint_declaration.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#include &quot;<a class="code" href="../../d3/da5/limb__arithmetic_8hpp.html">limb_arithmetic.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#include &quot;<a class="code" href="../../dd/dcf/bigint__construction_8hpp.html">bigint_construction.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">#include &quot;<a class="code" href="../../d6/dab/bigint__accessors_8hpp.html">bigint_accessors.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#include &quot;<a class="code" href="../../da/d61/bigint__comparison_8hpp.html">bigint_comparison.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">#include &quot;<a class="code" href="../../db/d87/bigint__conversion_8hpp.html">bigint_conversion.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="preprocessor">#include &quot;<a class="code" href="../../d7/d41/bigint__arithmetic_8hpp.html">bigint_arithmetic.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="preprocessor">#endif </span><span class="comment">//CSC_481_BIGINT_BIGINT_HPP</span></div>
+<div class="ttc" id="abigint__accessors_8hpp_html"><div class="ttname"><a href="../../d6/dab/bigint__accessors_8hpp.html">bigint_accessors.hpp</a></div><div class="ttdoc">Inline BigInt accessors and unary operators.</div></div>
+<div class="ttc" id="abigint__arithmetic_8hpp_html"><div class="ttname"><a href="../../d7/d41/bigint__arithmetic_8hpp.html">bigint_arithmetic.hpp</a></div><div class="ttdoc">Inline implementations of BigInt arithmetic operators.</div></div>
+<div class="ttc" id="abigint__comparison_8hpp_html"><div class="ttname"><a href="../../da/d61/bigint__comparison_8hpp.html">bigint_comparison.hpp</a></div><div class="ttdoc">Template implementations of BigInt numerical comparisons.</div></div>
+<div class="ttc" id="abigint__config_8hpp_html"><div class="ttname"><a href="../../de/dd5/bigint__config_8hpp.html">bigint_config.hpp</a></div><div class="ttdoc">Compile-time diagnostic settings and magnitude representation for the BigInt library.</div></div>
+<div class="ttc" id="abigint__construction_8hpp_html"><div class="ttname"><a href="../../dd/dcf/bigint__construction_8hpp.html">bigint_construction.hpp</a></div><div class="ttdoc">Template implementations of BigInt construction and assignment.</div></div>
+<div class="ttc" id="abigint__conversion_8hpp_html"><div class="ttname"><a href="../../db/d87/bigint__conversion_8hpp.html">bigint_conversion.hpp</a></div><div class="ttdoc">Implementations of BigInt conversions to native numeric types.</div></div>
+<div class="ttc" id="abigint__declaration_8hpp_html"><div class="ttname"><a href="../../d6/d58/bigint__declaration_8hpp.html">bigint_declaration.hpp</a></div><div class="ttdoc">BigInt class declaration.</div></div>
+<div class="ttc" id="alimb__arithmetic_8hpp_html"><div class="ttname"><a href="../../d3/da5/limb__arithmetic_8hpp.html">limb_arithmetic.hpp</a></div><div class="ttdoc">Native-width arithmetic primitives for BigInt magnitude limbs.</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><b>BigInt</b></li><li class="navelem"><b>include</b></li><li class="navelem"><b>bigint</b></li><li class="navelem"><b>bigint.hpp</b></li>
+    <li class="navelem"><b>BigInt</b></li><li class="navelem"><b>include</b></li><li class="navelem"><b>bigint</b></li><li class="navelem"><a href="../../d8/d09/bigint_8hpp.html">bigint.hpp</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>

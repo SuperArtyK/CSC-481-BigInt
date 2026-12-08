@@ -28,7 +28,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">CSC_481-BigInt<span id="projectnumber">&#160;v0.1</span>
+   <div id="projectname">CSC_481-BigInt<span id="projectnumber">&#160;v0.7</span>
    </div>
    <div id="projectbrief">Arbitrary precision arithmetics implementation using standard C++ tools</div>
   </td>
@@ -116,7 +116,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dc/d6d/structb
 </div><!--header-->
 <div class="contents">
 
-<p>Test helper for inspecting the private internal representation of a <a class="el" href="../../da/d5b/classBigInt.html" title="Big integer type class, copies the functionality of regular integers, but on arbitrary scale.">BigInt</a>.  
+<p>Test helper for inspecting the private internal representation of a <a class="el" href="../../da/d5b/classBigInt.html" title="Signed arbitrary-precision integer backed by decimal magnitude limbs.">BigInt</a>.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="../../dd/d28/test__helpers_8hpp_source.html">test_helpers.hpp</a>&gt;</code></p>
@@ -125,24 +125,26 @@ Collaboration diagram for bigint_test::Inspector:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d1/dd9/structbigint__test_1_1Inspector__coll__graph.png" border="0" usemap="#abigint__test_1_1Inspector_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="abigint__test_1_1Inspector_coll__map" id="abigint__test_1_1Inspector_coll__map">
-<area shape="rect" title="Test helper for inspecting the private internal representation of a BigInt." alt="" coords="5,5,381,133"/>
+<area shape="rect" title="Test helper for inspecting the private internal representation of a BigInt." alt="" coords="5,5,381,155"/>
 </map>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:a619484ef6d15d98c6486e08c9e8e839d" id="r_a619484ef6d15d98c6486e08c9e8e839d"><td class="memItemLeft">static std::vector&lt; limb_t &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a619484ef6d15d98c6486e08c9e8e839d">getLimbs</a> (const <a class="el" href="../../da/d5b/classBigInt.html">BigInt</a> &amp;bint)</td></tr>
+<tr class="memitem:a7d4dfb2650a6ef07de49ee999f9be6bd" id="r_a7d4dfb2650a6ef07de49ee999f9be6bd"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a7d4dfb2650a6ef07de49ee999f9be6bd">makeEmpty</a> (<a class="el" href="../../da/d5b/classBigInt.html">BigInt</a> &amp;value)</td></tr>
+<tr class="memdesc:a7d4dfb2650a6ef07de49ee999f9be6bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Establishes empty storage with a negative sign for restoration tests.  <br /></td></tr>
+<tr class="memitem:a619484ef6d15d98c6486e08c9e8e839d" id="r_a619484ef6d15d98c6486e08c9e8e839d"><td class="memItemLeft">static std::vector&lt; <a class="el" href="../../de/dd5/bigint__config_8hpp.html#a042d6b4da3f9c82306b490bd23b24aeb">limb_t</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a619484ef6d15d98c6486e08c9e8e839d">getLimbs</a> (const <a class="el" href="../../da/d5b/classBigInt.html">BigInt</a> &amp;bint)</td></tr>
 <tr class="memdesc:a619484ef6d15d98c6486e08c9e8e839d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the raw limb storage of the bigint in least-significant-first order.  <br /></td></tr>
 <tr class="memitem:a514a3a70e55e44d933e6378f5bcfb9a4" id="r_a514a3a70e55e44d933e6378f5bcfb9a4"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a514a3a70e55e44d933e6378f5bcfb9a4">getNegative</a> (const <a class="el" href="../../da/d5b/classBigInt.html">BigInt</a> &amp;bint)</td></tr>
 <tr class="memdesc:a514a3a70e55e44d933e6378f5bcfb9a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the sign flag stored in the bigint.  <br /></td></tr>
-<tr class="memitem:a5d2265b8166f0adbdbede0c8fda1af3d" id="r_a5d2265b8166f0adbdbede0c8fda1af3d"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a5d2265b8166f0adbdbede0c8fda1af3d">load</a> (<a class="el" href="../../da/d5b/classBigInt.html">BigInt</a> &amp;bint, const std::initializer_list&lt; limb_t &gt; &amp;limbs, const bool neg)</td></tr>
+<tr class="memitem:a5d2265b8166f0adbdbede0c8fda1af3d" id="r_a5d2265b8166f0adbdbede0c8fda1af3d"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a5d2265b8166f0adbdbede0c8fda1af3d">load</a> (<a class="el" href="../../da/d5b/classBigInt.html">BigInt</a> &amp;bint, const std::initializer_list&lt; <a class="el" href="../../de/dd5/bigint__config_8hpp.html#a042d6b4da3f9c82306b490bd23b24aeb">limb_t</a> &gt; &amp;limbs, const bool neg)</td></tr>
 <tr class="memdesc:a5d2265b8166f0adbdbede0c8fda1af3d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a bigint directly with a supplied internal limb list and sign.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Test helper for inspecting the private internal representation of a <a class="el" href="../../da/d5b/classBigInt.html" title="Big integer type class, copies the functionality of regular integers, but on arbitrary scale.">BigInt</a>. </p>
+<div class="textblock"><p>Test helper for inspecting the private internal representation of a <a class="el" href="../../da/d5b/classBigInt.html" title="Signed arbitrary-precision integer backed by decimal magnitude limbs.">BigInt</a>. </p>
 <dl class="section note"><dt>Note</dt><dd>This is intentionally a test-only bridge that exposes internals so unit tests can verify normalization, sign handling, and storage layout without relying on user-facing behavior. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d28/test__helpers_8hpp_source.html#l00023">23</a> of file <a class="el" href="../../dd/d28/test__helpers_8hpp_source.html">test_helpers.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d35/test__resource__failures_8cpp_source.html#l00055">55</a> of file <a class="el" href="../../dd/d35/test__resource__failures_8cpp_source.html">test_resource_failures.cpp</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a619484ef6d15d98c6486e08c9e8e839d" name="a619484ef6d15d98c6486e08c9e8e839d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a619484ef6d15d98c6486e08c9e8e839d">&#9670;&#160;</a></span>getLimbs()</h2>
@@ -154,7 +156,7 @@ Static Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::vector&lt; limb_t &gt; bigint_test::Inspector::getLimbs </td>
+          <td class="memname">std::vector&lt; <a class="el" href="../../de/dd5/bigint__config_8hpp.html#a042d6b4da3f9c82306b490bd23b24aeb">limb_t</a> &gt; bigint_test::Inspector::getLimbs </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="../../da/d5b/classBigInt.html">BigInt</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>bint</em></span></td><td>)</td>
           <td></td>
@@ -170,13 +172,13 @@ Static Public Member Functions</h2></td></tr>
 <p>Returns the raw limb storage of the bigint in least-significant-first order. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">bint</td><td><a class="el" href="../../da/d5b/classBigInt.html" title="Big integer type class, copies the functionality of regular integers, but on arbitrary scale.">BigInt</a> instance to inspect. </td></tr>
+    <tr><td class="paramname">bint</td><td><a class="el" href="../../da/d5b/classBigInt.html" title="Signed arbitrary-precision integer backed by decimal magnitude limbs.">BigInt</a> instance to inspect. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Vector containing the stored magnitude limbs. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d28/test__helpers_8hpp_source.html#l00028">28</a> of file <a class="el" href="../../dd/d28/test__helpers_8hpp_source.html">test_helpers.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d28/test__helpers_8hpp_source.html#l00031">31</a> of file <a class="el" href="../../dd/d28/test__helpers_8hpp_source.html">test_helpers.hpp</a>.</p>
 
 </div>
 </div>
@@ -206,13 +208,13 @@ Static Public Member Functions</h2></td></tr>
 <p>Returns the sign flag stored in the bigint. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">bint</td><td><a class="el" href="../../da/d5b/classBigInt.html" title="Big integer type class, copies the functionality of regular integers, but on arbitrary scale.">BigInt</a> instance to inspect. </td></tr>
+    <tr><td class="paramname">bint</td><td><a class="el" href="../../da/d5b/classBigInt.html" title="Signed arbitrary-precision integer backed by decimal magnitude limbs.">BigInt</a> instance to inspect. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>True if the value is negative, false otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d28/test__helpers_8hpp_source.html#l00035">35</a> of file <a class="el" href="../../dd/d28/test__helpers_8hpp_source.html">test_helpers.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d28/test__helpers_8hpp_source.html#l00038">38</a> of file <a class="el" href="../../dd/d28/test__helpers_8hpp_source.html">test_helpers.hpp</a>.</p>
 
 </div>
 </div>
@@ -233,7 +235,7 @@ Static Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const std::initializer_list&lt; limb_t &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>limbs</em></span>, </td>
+          <td class="paramtype">const std::initializer_list&lt; <a class="el" href="../../de/dd5/bigint__config_8hpp.html#a042d6b4da3f9c82306b490bd23b24aeb">limb_t</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>limbs</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -251,18 +253,55 @@ Static Public Member Functions</h2></td></tr>
 <p>Loads a bigint directly with a supplied internal limb list and sign. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">bint</td><td><a class="el" href="../../da/d5b/classBigInt.html" title="Big integer type class, copies the functionality of regular integers, but on arbitrary scale.">BigInt</a> instance to populate. </td></tr>
+    <tr><td class="paramname">bint</td><td><a class="el" href="../../da/d5b/classBigInt.html" title="Signed arbitrary-precision integer backed by decimal magnitude limbs.">BigInt</a> instance to populate. </td></tr>
     <tr><td class="paramname">limbs</td><td>Sequence of magnitude limbs in least-significant-first order. </td></tr>
     <tr><td class="paramname">neg</td><td>Sign flag to assign to the bigint. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d28/test__helpers_8hpp_source.html#l00043">43</a> of file <a class="el" href="../../dd/d28/test__helpers_8hpp_source.html">test_helpers.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d28/test__helpers_8hpp_source.html#l00046">46</a> of file <a class="el" href="../../dd/d28/test__helpers_8hpp_source.html">test_helpers.hpp</a>.</p>
 
 </div>
 </div>
-<hr/>The documentation for this struct was generated from the following file:<ul>
+<a id="a7d4dfb2650a6ef07de49ee999f9be6bd" name="a7d4dfb2650a6ef07de49ee999f9be6bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d4dfb2650a6ef07de49ee999f9be6bd">&#9670;&#160;</a></span>makeEmpty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void bigint_test::Inspector::makeEmpty </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../da/d5b/classBigInt.html">BigInt</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Establishes empty storage with a negative sign for restoration tests. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">value</td><td><a class="el" href="../../da/d5b/classBigInt.html" title="Signed arbitrary-precision integer backed by decimal magnitude limbs.">BigInt</a> whose stored representation is replaced. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Leaves a valid but non-normalized object; restore normalization before numerical use. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="../../dd/d35/test__resource__failures_8cpp_source.html#l00059">59</a> of file <a class="el" href="../../dd/d35/test__resource__failures_8cpp_source.html">test_resource_failures.cpp</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following files:<ul>
+<li>BigInt/resource_tests/<a class="el" href="../../dd/d35/test__resource__failures_8cpp_source.html">test_resource_failures.cpp</a></li>
 <li>BigInt/tests/bigint/<a class="el" href="../../dd/d28/test__helpers_8hpp_source.html">test_helpers.hpp</a></li>
 </ul>
 </div><!-- contents -->

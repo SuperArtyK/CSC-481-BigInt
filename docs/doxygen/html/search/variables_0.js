@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['decpart_0',['decPart',['../d2/da3/structStrValidation.html#a442b35d3af64bb0be53dd0ac966ce6e2',1,'StrValidation']]]
+  ['carry_0',['carry',['../da/dd9/structbigint_1_1LimbShiftResult.html#a8538aa04de555bd3f55f0d89cf736947',1,'bigint::LimbShiftResult']]]
 ];

@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['inspector_0',['Inspector',['../dc/d6d/structbigint__test_1_1Inspector.html',1,'bigint_test']]]
+  ['digitcounttypedtest_0',['DigitCountTypedTest',['../da/d9f/classDigitCountTypedTest.html',1,'']]],
+  ['divmodresult_1',['DivModResult',['../de/dcb/structbigint_1_1DivModResult.html',1,'bigint']]]
 ];

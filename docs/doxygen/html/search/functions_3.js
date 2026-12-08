@@ -1,10 +1,7 @@
 var searchData=
 [
-  ['getdigitcount_0',['getDigitCount',['../da/d5b/classBigInt.html#a52a3dd47c689978179bc84b233c1145e',1,'BigInt']]],
-  ['getfirstlimb_1',['getFirstLimb',['../da/d5b/classBigInt.html#ab2a52efd44c2e7057cc5397dba711ef8',1,'BigInt']]],
-  ['getlastlimb_2',['getLastLimb',['../da/d5b/classBigInt.html#ac0ea695e4944c59e97187943df8cf449',1,'BigInt']]],
-  ['getlimb_3',['getLimb',['../da/d5b/classBigInt.html#ab1daffa824bd573240330ea9aea5dbbc',1,'BigInt']]],
-  ['getlimbcount_4',['getLimbCount',['../da/d5b/classBigInt.html#a364f902e99cfe9e85fdb8629f1a36393',1,'BigInt']]],
-  ['getlimbs_5',['getLimbs',['../dc/d6d/structbigint__test_1_1Inspector.html#a619484ef6d15d98c6486e08c9e8e839d',1,'bigint_test::Inspector']]],
-  ['getnegative_6',['getNegative',['../dc/d6d/structbigint__test_1_1Inspector.html#a514a3a70e55e44d933e6378f5bcfb9a4',1,'bigint_test::Inspector']]]
+  ['debugstream_0',['debugStream',['../d8/dbb/namespacebigint.html#a8376bff69d55ca28ded6319a35600d6a',1,'bigint']]],
+  ['digitcount_1',['digitCount',['../d8/dbb/namespacebigint.html#a55abf4d8ce9a144ff4c6b227f24bad4d',1,'bigint']]],
+  ['divide_2',['divide',['../da/d5b/classBigInt.html#acca124a3ac36b14d88f50d6e31224479',1,'BigInt']]],
+  ['divmod_3',['divmod',['../da/d5b/classBigInt.html#a664a4c72e1f0385872cd3c05008b583f',1,'BigInt']]]
 ];

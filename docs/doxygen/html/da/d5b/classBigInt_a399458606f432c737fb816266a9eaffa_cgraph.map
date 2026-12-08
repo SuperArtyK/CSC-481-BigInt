@@ -1,0 +1,21 @@
+<map id="BigInt::operator*=" name="BigInt::operator*=">
+<area shape="rect" id="Node000001" title="Multiplies this BigInt by rhs in place." alt="" coords="5,105,129,132"/>
+<area shape="rect" id="Node000002" href="$da/d5b/classBigInt.html#af677021c0987fc2a48da06837ed29c58" title="Constructs canonical zero." alt="" coords="178,29,275,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="96,102,184,61,181,65,98,107"/>
+<area shape="rect" id="Node000006" href="$da/d5b/classBigInt.html#ab2a52efd44c2e7057cc5397dba711ef8" title="Returns the first, Least Significant, limb of the Bigint." alt="" coords="328,105,464,132"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="129,116,314,116,312,121,129,121"/>
+<area shape="rect" id="Node000007" href="$da/d5b/classBigInt.html#a364f902e99cfe9e85fdb8629f1a36393" title="Returns the number of stored limbs." alt="" coords="324,168,468,195"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="91,130,131,150,177,167,244,178,311,184,306,184,243,183,176,172,129,155,91,135"/>
+<area shape="rect" id="Node000008" href="$da/d5b/classBigInt.html#ab090d1656a4ea58f01ab2fdf37b3af9c" title="Checks whether a normalized BigInt represents zero." alt="" coords="177,131,276,157"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="129,126,164,133,159,134,129,131"/>
+<area shape="rect" id="Node000003" href="$da/d5b/classBigInt.html#aed7862704019b417cb9754feb5e5edec" title="Replaces the representation with canonical zero." alt="" coords="336,29,457,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="275,40,323,42,318,43,276,45"/>
+<area shape="rect" id="Node000004" href="$d8/dbb/namespacebigint.html#aef61d15f52231184508cb7493f5ae603" title="Converts a boolean to its lowercase text representation." alt="" coords="656,29,788,56"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="457,40,643,42,638,43,458,45"/>
+<area shape="rect" id="Node000005" href="$da/d5b/classBigInt.html#a8edccd25a50ff5ea287c7697973f8f1f" title="Clears all stored limbs and resets the sign flag." alt="" coords="516,55,608,81"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="457,49,503,58,498,59,457,55"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="694,28,689,21,693,11,704,5,722,3,741,5,753,14,747,14,739,10,722,8,705,10,697,15,695,20,699,30"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="607,58,643,55,638,56,608,63"/>
+<area shape="poly" id="edge10_Node000008_Node000006" title=" " alt="" coords="276,134,316,131,310,132,277,139"/>
+<area shape="poly" id="edge11_Node000008_Node000007" title=" " alt="" coords="277,152,321,164,315,164,276,158"/>
+</map>

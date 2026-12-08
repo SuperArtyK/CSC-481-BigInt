@@ -4,6 +4,13 @@
 
 /// @file
 /// @brief Public umbrella header for the BigInt library.
+/// @details Include @c bigint/bigint.hpp to use the complete BigInt class and its inline/template definitions.
+/// CMake consumers can link against the BigInt_sources INTERFACE target, which supplies the headers,
+/// Core implementation sources, C++23 requirement and selected diagnostic configuration.
+/// Manual builds must compile the Core implementation sources and use consistent configuration
+/// settings in every translation unit that compiles or consumes BigInt.
+/// @see bigint_config.hpp
+/// @see BigInt
 
 #ifndef CSC_481_BIGINT_BIGINT_HPP
 #define CSC_481_BIGINT_BIGINT_HPP

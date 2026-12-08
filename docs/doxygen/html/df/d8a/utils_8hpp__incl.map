@@ -1,0 +1,27 @@
+<map id="BigInt/include/bigint/utils.hpp" name="BigInt/include/bigint/utils.hpp">
+<area shape="rect" id="Node000001" title="General&#45;purpose utilities and diagnostic macros provided by the BigInt library." alt="" coords="334,5,522,32"/>
+<area shape="rect" id="Node000002" href="$de/dd5/bigint__config_8hpp.html" title="Compile&#45;time diagnostic settings and magnitude representation for the BigInt library." alt="" coords="70,80,189,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="374,35,197,78,196,73,378,31"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,155,70,181"/>
+<area shape="poly" id="edge13_Node000001_Node000003" title=" " alt="" coords="331,25,256,32,175,43,104,59,78,70,59,82,50,94,44,109,39,140,34,139,39,107,45,92,56,78,75,65,103,54,174,38,255,27,336,23"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="191,155,244,181"/>
+<area shape="poly" id="edge10_Node000001_Node000005" title=" " alt="" coords="343,34,298,53,274,66,254,82,235,110,224,141,220,138,230,107,250,78,272,61,295,48,348,32"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="264,80,320,107"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="407,32,330,75,328,70,402,34"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="344,80,416,107"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="422,31,398,69,395,65,418,34"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="440,80,515,107"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="438,30,463,68,458,66,436,35"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="539,80,613,107"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="454,30,539,73,534,73,453,35"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="637,80,694,107"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="470,30,625,78,619,79,469,35"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="718,80,800,107"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="488,30,705,79,700,80,488,35"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="824,80,912,107"/>
+<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="519,30,812,79,807,80,518,35"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="116,107,67,147,63,143,111,108"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="99,155,160,181"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="131,105,132,140,127,138,128,109"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="146,105,193,144,188,145,144,110"/>
+</map>

@@ -1,0 +1,6 @@
+<map id="BigInt::shiftMagnitudeLeft" name="BigInt::shiftMagnitudeLeft">
+<area shape="rect" id="Node000001" title="Shifts the magnitude left by a single chunk." alt="" coords="5,29,176,56"/>
+<area shape="rect" id="Node000002" href="$d8/dbb/namespacebigint.html#a457ed60dd2bef213765d2dbbf1a8b280" title="Shifts a magnitude limb left with an incoming carry." alt="" coords="224,29,359,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="176,40,211,43,205,43,176,45"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="257,28,251,21,255,11,269,5,291,3,315,5,329,14,324,14,314,10,291,8,270,10,259,15,256,20,262,30"/>
+</map>

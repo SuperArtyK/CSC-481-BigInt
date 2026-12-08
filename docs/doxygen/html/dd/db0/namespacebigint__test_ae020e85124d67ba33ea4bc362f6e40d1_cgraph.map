@@ -1,0 +1,40 @@
+<map id="bigint_test::expectArithmeticValue" name="bigint_test::expectArithmeticValue">
+<area shape="rect" id="Node000001" title="Checks an exact decimal oracle and its independently decoded limb representation." alt="" coords="5,157,225,184"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="70,158,63,149,68,139,86,133,115,131,147,133,165,142,160,143,146,139,115,136,87,138,71,143,68,148,75,156"/>
+<area shape="rect" id="Node000002" href="$dd/db0/namespacebigint__test.html#afb392cf99372bf839e0efb54e337c7db" title="Asserts that a bigint matches the expected internal representation." alt="" coords="273,56,489,83"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="151,154,331,86,328,91,154,159"/>
+<area shape="rect" id="Node000005" href="$da/d5b/classBigInt.html#a6f7132b05022dfd943a8d1836308886c" title="Checks whether the stored representation is normalized." alt="" coords="578,157,717,184"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="225,168,564,168,561,173,225,173"/>
+<area shape="rect" id="Node000009" href="$da/d5b/classBigInt.html#a94a494aca7e98d925bbb81de5cc4d9df" title="Converts the BigInt to its exact decimal representation." alt="" coords="315,208,447,235"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="189,182,302,205,297,207,189,187"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="336,56,328,47,334,37,352,31,381,29,413,32,431,41,426,42,412,37,381,35,353,37,337,42,334,47,341,56"/>
+<area shape="rect" id="Node000003" href="$dc/d6d/structbigint__test_1_1Inspector.html#a619484ef6d15d98c6486e08c9e8e839d" title="Returns the raw limb storage of the bigint in least&#45;significant&#45;first order." alt="" coords="546,5,750,32"/>
+<area shape="poly" id="edge4_Node000002_Node000003" title=" " alt="" coords="454,53,561,34,557,37,456,58"/>
+<area shape="rect" id="Node000004" href="$dc/d6d/structbigint__test_1_1Inspector.html#a514a3a70e55e44d933e6378f5bcfb9a4" title="Returns the sign flag stored in the bigint." alt="" coords="537,56,758,83"/>
+<area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="489,67,524,69,519,70,490,72"/>
+<area shape="rect" id="Node000006" href="$da/d5b/classBigInt.html#ac0ea695e4944c59e97187943df8cf449" title="Retrieves the last, Most Significant, limb of the Bigint." alt="" coords="811,133,946,160"/>
+<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="717,161,798,155,793,156,718,166"/>
+<area shape="rect" id="Node000007" href="$da/d5b/classBigInt.html#a364f902e99cfe9e85fdb8629f1a36393" title="Returns the number of stored limbs." alt="" coords="806,259,951,285"/>
+<area shape="poly" id="edge8_Node000005_Node000007" title=" " alt="" coords="718,178,760,194,775,206,785,219,794,232,808,245,817,252,812,251,805,249,790,236,781,222,772,210,757,198,718,183"/>
+<area shape="rect" id="Node000008" href="$da/d5b/classBigInt.html#a95f4a2cafc7ab33729f40d0415831044" title="Inspects the stored sign flag, independently of normalization." alt="" coords="816,83,941,109"/>
+<area shape="poly" id="edge9_Node000005_Node000008" title=" " alt="" coords="698,154,757,136,805,119,821,116,826,114,807,124,759,141,700,159"/>
+<area shape="poly" id="edge17_Node000009_Node000005" title=" " alt="" coords="447,206,565,186,560,188,448,211"/>
+<area shape="poly" id="edge16_Node000009_Node000008" title=" " alt="" coords="404,205,462,173,536,143,605,125,675,112,803,100,798,101,676,117,606,130,538,148,465,178,406,210"/>
+<area shape="rect" id="Node000010" href="$da/d5b/classBigInt.html#a52a3dd47c689978179bc84b233c1145e" title="Counts the decimal digits of the magnitude, excluding the sign." alt="" coords="576,208,719,235"/>
+<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="447,219,563,221,558,222,448,224"/>
+<area shape="rect" id="Node000012" href="$da/d5b/classBigInt.html#ab090d1656a4ea58f01ab2fdf37b3af9c" title="Checks whether a normalized BigInt represents zero." alt="" coords="598,259,697,285"/>
+<area shape="poly" id="edge18_Node000009_Node000012" title=" " alt="" coords="448,231,585,259,580,260,447,237"/>
+<area shape="rect" id="Node000014" href="$da/d5b/classBigInt.html#ac6f515fa92e43a7ee60bb32201efcd36" title="Writes leading decimal magnitude digits without sign or rounding." alt="" coords="561,309,734,336"/>
+<area shape="poly" id="edge21_Node000009_Node000014" title=" " alt="" coords="407,233,466,264,538,295,564,305,558,305,536,300,463,269,406,238"/>
+<area shape="poly" id="edge14_Node000010_Node000006" title=" " alt="" coords="719,205,757,194,781,182,805,170,819,167,824,165,807,174,784,187,759,198,720,210"/>
+<area shape="poly" id="edge15_Node000010_Node000007" title=" " alt="" coords="712,233,802,255,797,255,712,238"/>
+<area shape="rect" id="Node000011" href="$d8/dbb/namespacebigint.html#a55abf4d8ce9a144ff4c6b227f24bad4d" title="Counts the decimal digits needed to represent an integer&#39;s magnitude." alt="" coords="819,208,938,235"/>
+<area shape="poly" id="edge12_Node000010_Node000011" title=" " alt="" coords="720,219,806,221,801,222,720,224"/>
+<area shape="poly" id="edge13_Node000011_Node000011" title=" " alt="" coords="839,207,833,199,837,189,853,183,879,181,906,184,922,193,917,193,905,189,878,187,854,189,841,193,838,199,844,208"/>
+<area shape="poly" id="edge20_Node000012_Node000007" title=" " alt="" coords="698,269,793,272,788,272,698,275"/>
+<area shape="rect" id="Node000013" href="$da/d5b/classBigInt.html#ab2a52efd44c2e7057cc5397dba711ef8" title="Returns the first, Least Significant, limb of the Bigint." alt="" coords="811,309,946,336"/>
+<area shape="poly" id="edge19_Node000012_Node000013" title=" " alt="" coords="698,280,802,305,797,305,698,286"/>
+<area shape="poly" id="edge23_Node000014_Node000007" title=" " alt="" coords="711,306,797,290,802,289,712,311"/>
+<area shape="rect" id="Node000015" href="$da/d5b/classBigInt.html#ab1daffa824bd573240330ea9aea5dbbc" title="Retrieves the limb value at the given index, 0&#45;based." alt="" coords="824,360,933,387"/>
+<area shape="poly" id="edge22_Node000014_Node000015" title=" " alt="" coords="712,334,811,358,806,358,712,339"/>
+</map>

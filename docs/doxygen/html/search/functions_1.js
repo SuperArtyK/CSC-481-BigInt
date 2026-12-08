@@ -1,8 +1,5 @@
 var searchData=
 [
-  ['clear_0',['clear',['../da/d5b/classBigInt.html#a8edccd25a50ff5ea287c7697973f8f1f',1,'BigInt']]],
-  ['copyfromfloat_1',['copyFromFloat',['../da/d5b/classBigInt.html#a4851523d218ff463fee18e9de91b8e4c',1,'BigInt']]],
-  ['copyfromint_2',['copyFromInt',['../da/d5b/classBigInt.html#a30248041550a3cf0c0ab10fca8a77a78',1,'BigInt']]],
-  ['copyfromstring_3',['copyFromString',['../da/d5b/classBigInt.html#afb9ba08a51cfa8ed3803d7cec6c30eb3',1,'BigInt']]],
-  ['copyfromvalidstring_4',['copyFromValidString',['../da/d5b/classBigInt.html#ae38c234c844ed1ac80dbc472e35cbb78',1,'BigInt']]]
+  ['bigint_0',['BigInt',['../da/d5b/classBigInt.html#af677021c0987fc2a48da06837ed29c58',1,'BigInt::BigInt()'],['../da/d5b/classBigInt.html#adf7c2ffb0aa3ccee9ee814997f673bf0',1,'BigInt::BigInt(const BigInt &amp;bint)'],['../da/d5b/classBigInt.html#a99aac4833a74238bb036b2334c6cc79e',1,'BigInt::BigInt(BigInt &amp;&amp;bint) noexcept(0==0 &amp;&amp;std::is_nothrow_move_constructible_v&lt; std::deque&lt; limb_t &gt; &gt;)'],['../da/d5b/classBigInt.html#a1bd57fa96f0281cd0200351d579fc9aa',1,'BigInt::BigInt(const T num)'],['../da/d5b/classBigInt.html#a1bd57fa96f0281cd0200351d579fc9aa',1,'BigInt::BigInt(const T num)'],['../da/d5b/classBigInt.html#a93ea9ab2119406fcc1dfdc18924be036',1,'BigInt::BigInt(const std::string_view str)']]],
+  ['booltostring_1',['boolToString',['../d8/dbb/namespacebigint.html#aef61d15f52231184508cb7493f5ae603',1,'bigint']]]
 ];

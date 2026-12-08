@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['digitcounttypedtest_0',['DigitCountTypedTest',['../da/d9f/classDigitCountTypedTest.html',1,'']]]
+  ['calculator_0',['Calculator',['../d8/dbe/classCalculator.html',1,'']]]
 ];

@@ -1,3 +1,5 @@
+/// @file
+/// @brief Playground executable demonstrating BigInt Core operations.
 
 #include <iostream>
 #include <string_view>
@@ -6,6 +8,8 @@
 
 using std::cout;
 
+/// @brief Runs representative BigInt Core calculations and displays their results.
+/// @return Zero on successful completion.
 int main() {
     const BigInt a("123456789012345678901");
     const BigInt b(7);

@@ -1,0 +1,12 @@
+<map id="BigInt::compareDecimalString" name="BigInt::compareDecimalString">
+<area shape="rect" id="Node000001" title="Compares this value with prepared decimal numeric components." alt="" coords="5,56,201,83"/>
+<area shape="rect" id="Node000002" href="$da/d5b/classBigInt.html#a364f902e99cfe9e85fdb8629f1a36393" title="Returns the number of stored limbs." alt="" coords="262,5,406,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="167,53,258,35,253,37,168,58"/>
+<area shape="rect" id="Node000003" href="$da/d5b/classBigInt.html#a95f4a2cafc7ab33729f40d0415831044" title="Inspects the stored sign flag, independently of normalization." alt="" coords="272,56,397,83"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="201,67,259,69,253,70,202,72"/>
+<area shape="rect" id="Node000004" href="$da/d5b/classBigInt.html#a48a216026c3ea0e142ad78958a4469b6" title="Converts a validated decimal digit group into a magnitude limb." alt="" coords="249,107,420,133"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="168,81,258,102,253,104,167,86"/>
+<area shape="rect" id="Node000005" href="$da/d5b/classBigInt.html#a1548b187ceb1e94a8484b3bde6f9928c" title="Converts a compile&#45;time fixed&#45;width decimal digit group into an integer." alt="" coords="468,107,677,133"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="420,117,455,120,449,120,420,123"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="532,105,525,98,530,88,546,82,573,80,601,83,618,92,613,91,600,88,573,85,548,87,534,92,531,97,537,107"/>
+</map>

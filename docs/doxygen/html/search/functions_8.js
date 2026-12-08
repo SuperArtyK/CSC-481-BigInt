@@ -1,7 +1,7 @@
 var searchData=
 [
-  ['setlimb_0',['setLimb',['../da/d5b/classBigInt.html#ab1bc8c3de6ef5084e64c564e67cc72a7',1,'BigInt']]],
-  ['setlimbraw_1',['setLimbRaw',['../da/d5b/classBigInt.html#a91f23442d1a1f5ee68f2ae4b92fe760f',1,'BigInt']]],
-  ['setnegative_2',['setNegative',['../da/d5b/classBigInt.html#ae66e5ab12ec81c5066a3d23207c500f7',1,'BigInt']]],
-  ['settozero_3',['setToZero',['../da/d5b/classBigInt.html#aed7862704019b417cb9754feb5e5edec',1,'BigInt']]]
+  ['main_0',['main',['../de/d55/BigInt_2main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4',1,'main.cpp']]],
+  ['makeempty_1',['makeEmpty',['../dc/d6d/structbigint__test_1_1Inspector.html#a7d4dfb2650a6ef07de49ee999f9be6bd',1,'bigint_test::Inspector::makeEmpty()'],['../db/d9c/structInspector.html#a7d4dfb2650a6ef07de49ee999f9be6bd',1,'Inspector::makeEmpty()']]],
+  ['multiplylimbs_2',['multiplyLimbs',['../d8/dbb/namespacebigint.html#afc77093cdb95ceadf24d87cbe5d19c2e',1,'bigint']]],
+  ['multiplymagnitudebylimb_3',['multiplyMagnitudeByLimb',['../da/d5b/classBigInt.html#a25071fc5f19ae58c77b2bcfceab85eec',1,'BigInt']]]
 ];

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['valstatus_0',['ValStatus',['../d2/da3/structStrValidation.html#a2a98b2557943574ad7e3e3709b050100',1,'StrValidation']]]
+  ['valstatus_0',['ValStatus',['../de/d09/structbigint_1_1StrValidation.html#ab9a1bd7cdfec9a7ea661b4d9c60969ed',1,'bigint::StrValidation']]]
 ];
