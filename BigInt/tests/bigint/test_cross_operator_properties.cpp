@@ -99,7 +99,7 @@ TEST(BigintCrossOperator, ArithmeticIdentitiesAndCanonicalResults) {
         ++stepped;
         ASSERT_TRUE(stepped.isNormalised());
         --stepped;
-        expectSameValue(stepped, a);
+        ASSERT_NO_FATAL_FAILURE(expectSameValue(stepped, a));
         const BigInt before = stepped--;
         expectSameValue(before, a);
         ASSERT_TRUE(stepped.isNormalised());
