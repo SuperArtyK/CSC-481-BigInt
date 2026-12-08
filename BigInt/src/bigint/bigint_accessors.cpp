@@ -217,7 +217,7 @@ void BigInt::normalise() {
 		this->m_lstDigits.pop_back();
 	}
 
-	if (this->isZero()) {
+	if (this->getLimbCount() == 1 && this->getFirstLimb() == 0) {
 		cdbg << "number's magnitude is zero; setting negativity to false (just in case lol)" << NLC;
 		this->setNegative(false);
 	}
