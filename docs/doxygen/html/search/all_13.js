@@ -22,6 +22,8 @@ var searchData=
   ['operator_3e_3e_19',['operator&gt;&gt;',['../da/d5b/classBigInt.html#a88a0a306f8aead9ed066fccc834f8a42',1,'BigInt::operator&gt;&gt;(const BigInt &amp;count) const'],['../da/d5b/classBigInt.html#afa2367871f21bf2f2a1558b57a3c4060',1,'BigInt::operator&gt;&gt;(T) const =delete'],['../da/d5b/classBigInt.html#a64ddfdcf271b677c28d310eb321378cb',1,'BigInt::operator&gt;&gt;(std::istream &amp;is, BigInt &amp;value)'],['../d6/d3f/bigint__decimal_8hpp.html#a64ddfdcf271b677c28d310eb321378cb',1,'operator&gt;&gt;():&#160;bigint_decimal.hpp']]],
   ['operator_3e_3e_3d_20',['operator&gt;&gt;=',['../da/d5b/classBigInt.html#aa583fb384a7b902738c6226bd9301f36',1,'BigInt::operator&gt;&gt;=(const BigInt &amp;count)'],['../da/d5b/classBigInt.html#aa6374607022d9551b12f9ae80dc293c8',1,'BigInt::operator&gt;&gt;=(T)=delete']]],
   ['optional_20extensions_21',['5. Optional extensions',['../d9/df7/md_docs_2SRS.html#autotoc_md5-optional-extensions',1,'']]],
-  ['output_20and_20formatting_22',['4.3 Output and formatting',['../d9/df7/md_docs_2SRS.html#autotoc_md43-output-and-formatting',1,'']]],
-  ['overview_23',['1. Overview',['../d9/df7/md_docs_2SRS.html#autotoc_md1-overview',1,'']]]
+  ['organization_22',['Source and build organization',['../d2/dc1/md_CONTRIBUTING.html#source-and-build-organization',1,'']]],
+  ['output_23',['Diagnostic output',['../index.html#diagnostic-output',1,'']]],
+  ['output_20and_20formatting_24',['4.3 Output and formatting',['../d9/df7/md_docs_2SRS.html#autotoc_md43-output-and-formatting',1,'']]],
+  ['overview_25',['1. Overview',['../d9/df7/md_docs_2SRS.html#autotoc_md1-overview',1,'']]]
 ];

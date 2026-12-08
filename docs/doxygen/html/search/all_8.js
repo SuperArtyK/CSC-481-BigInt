@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['bigint_0',['BigInt',['../da/d5b/classBigInt.html',1,'BigInt'],['../da/d5b/classBigInt.html#af677021c0987fc2a48da06837ed29c58',1,'BigInt::BigInt()'],['../da/d5b/classBigInt.html#adf7c2ffb0aa3ccee9ee814997f673bf0',1,'BigInt::BigInt(const BigInt &amp;bint)'],['../da/d5b/classBigInt.html#a99aac4833a74238bb036b2334c6cc79e',1,'BigInt::BigInt(BigInt &amp;&amp;bint) noexcept(0==0 &amp;&amp;std::is_nothrow_move_constructible_v&lt; std::deque&lt; limb_t &gt; &gt;)'],['../da/d5b/classBigInt.html#a1bd57fa96f0281cd0200351d579fc9aa',1,'BigInt::BigInt(const T num)'],['../da/d5b/classBigInt.html#a1bd57fa96f0281cd0200351d579fc9aa',1,'BigInt::BigInt(const T num)'],['../da/d5b/classBigInt.html#a93ea9ab2119406fcc1dfdc18924be036',1,'BigInt::BigInt(const std::string_view str)']]],
+  ['bigint_0',['BigInt',['../da/d5b/classBigInt.html',1,'BigInt'],['../da/d5b/classBigInt.html#af677021c0987fc2a48da06837ed29c58',1,'BigInt::BigInt()'],['../da/d5b/classBigInt.html#adf7c2ffb0aa3ccee9ee814997f673bf0',1,'BigInt::BigInt(const BigInt &amp;bint)'],['../da/d5b/classBigInt.html#a99aac4833a74238bb036b2334c6cc79e',1,'BigInt::BigInt(BigInt &amp;&amp;bint) noexcept(0==0 &amp;&amp;std::is_nothrow_move_constructible_v&lt; std::deque&lt; limb_t &gt; &gt;)'],['../da/d5b/classBigInt.html#a1bd57fa96f0281cd0200351d579fc9aa',1,'BigInt::BigInt(const T num)'],['../da/d5b/classBigInt.html#a1bd57fa96f0281cd0200351d579fc9aa',1,'BigInt::BigInt(const T num)'],['../da/d5b/classBigInt.html#a93ea9ab2119406fcc1dfdc18924be036',1,'BigInt::BigInt(const std::string_view str)'],['../index.html',1,'CSC-481-BigInt']]],
   ['bigint_1',['bigint',['../d8/dbb/namespacebigint.html',1,'']]],
   ['bigint_20requirements_2',['3. BigInt requirements',['../d9/df7/md_docs_2SRS.html#autotoc_md3-bigint-requirements',1,'']]],
   ['bigint_2ehpp_3',['bigint.hpp',['../d8/d09/bigint_8hpp.html',1,'']]],
@@ -22,5 +22,8 @@ var searchData=
   ['biginteger_20—_20software_20requirements_20specification_19',['BigInteger — Software Requirements Specification',['../d9/df7/md_docs_2SRS.html',1,'']]],
   ['booltostring_20',['boolToString',['../d8/dbb/namespacebigint.html#aef61d15f52231184508cb7493f5ae603',1,'bigint']]],
   ['branch_21',['1. Create a feature branch',['../d4/d0d/md_CLION__WORKFLOW.html#autotoc_md1-create-a-feature-branch',1,'']]],
-  ['build_20and_20run_20tests_22',['2. Build and run tests',['../d4/d0d/md_CLION__WORKFLOW.html#autotoc_md2-build-and-run-tests',1,'']]]
+  ['build_20and_20run_20tests_22',['2. Build and run tests',['../d4/d0d/md_CLION__WORKFLOW.html#autotoc_md2-build-and-run-tests',1,'']]],
+  ['build_20and_20test_23',['Build and test',['../index.html#build-and-test',1,'']]],
+  ['build_20organization_24',['Source and build organization',['../d2/dc1/md_CONTRIBUTING.html#source-and-build-organization',1,'']]],
+  ['build_20without_20development_20tests_25',['Build without development tests',['../index.html#build-without-development-tests',1,'']]]
 ];

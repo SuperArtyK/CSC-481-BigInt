@@ -28,7 +28,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">CSC_481-BigInt<span id="projectnumber">&#160;v0.7</span>
+   <div id="projectname">CSC_481-BigInt<span id="projectnumber">&#160;v0.8</span>
    </div>
    <div id="projectbrief">Arbitrary precision arithmetics implementation using standard C++ tools</div>
   </td>
@@ -122,19 +122,19 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d4/d0d/md_CLIO
 <h1 class="doxsection"><a class="anchor" id="autotoc_md1-create-a-feature-branch"></a>
 1. Create a feature branch</h1>
 <ol type="1">
-<li>Use the branch widget in CLion to switch to <span class="tt"><a class="el" href="../../de/d55/BigInt_2main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="Runs representative BigInt Core calculations and displays their results.">main</a></span>.</li>
+<li>Use the branch widget in CLion to switch to <span class="tt"><a class="el" href="../../de/d55/BigInt_2main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="Runs representative BigInt Core calculations and displays their results.">main</a></span> for independent work, or the parent feature branch for work depending on an unmerged PR.</li>
 <li>Update it using <b>Git → Update Project</b> (<span class="tt">Ctrl+T</span>).</li>
-<li>Open the branch widget and select <b>New Branch from 'main'</b>.</li>
+<li>Open the branch widget and create a new branch from the selected base.</li>
 <li>Enter a descriptive name, such as <span class="tt">feature/addition</span> or <span class="tt">fix/division</span>.</li>
 <li>Enable <b>Checkout branch</b> and create the branch.</li>
 </ol>
-<p>Confirm that the new branch is selected before making changes.</p>
+<p>Confirm that the new branch is selected before making changes. For stacked work, note the immediate parent branch and its PR number; do not base dependent work directly on <span class="tt"><a class="el" href="../../de/d55/BigInt_2main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="Runs representative BigInt Core calculations and displays their results.">main</a></span> if the prerequisite changes are not there yet.</p>
 <p><b>Important:</b> If you already have uncommitted changes, commit or safely preserve them before switching branches. You can also create and check out a new branch from your current branch to carry those changes over.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md2-build-and-run-tests"></a>
 2. Build and run tests</h1>
 <p>Before committing or requesting review:</p>
 <ol type="1">
-<li>Select a CMake profile compatible with your compiler, such as <span class="tt">gcc-native-debug</span>.</li>
+<li>Select a CMake profile compatible with your compiler, such as <span class="tt">gcc-native-debug</span>, and ensure <span class="tt">BUILD_TESTING=ON</span>. On Windows, configure the MSVC toolchain and use the corresponding MSVC preset. See <a class="el" href="../../index.html#md_README" title="CSC-481-BigInt">the README</a> for the command-line equivalents and CI matrix.</li>
 <li>Build the project using <b>Build → Build Project</b> (<span class="tt">Ctrl+F9</span>).</li>
 <li>In the Run/Debug configuration selector, choose <b>All CTest</b> and click <b>Run</b> (<span class="tt">Shift+F10</span>).</li>
 <li>Inspect the results in the test runner. All tests should pass.</li>
@@ -148,7 +148,11 @@ Running individual tests</h2>
 <li>When adding tests, place new <span class="tt">.cpp</span> files under the appropriate module's <span class="tt">tests/</span> directory. CMake discovers them automatically.</li>
 <li>GoogleTest is downloaded by CMake; no separate installation is needed.</li>
 </ul>
-<p>The playground executables (<span class="tt"><a class="el" href="../../da/d5b/classBigInt.html" title="Signed arbitrary-precision integer backed by decimal magnitude limbs.">BigInt</a></span>, <span class="tt">BigInt_Math</span>, <span class="tt">EvaluatorDemo</span>) can be run separately using their own configurations. CTest does not execute these playgrounds.</p>
+<p>The playground executables (<span class="tt"><a class="el" href="../../da/d5b/classBigInt.html" title="Signed arbitrary-precision integer backed by decimal magnitude limbs.">BigInt</a></span>, <span class="tt">BigInt_Math</span>, <span class="tt">EvaluatorDemo</span>) can be run separately using their own configurations. CTest builds and links these targets but does not execute their entry points. The Core diagnostic and resource-failure checks have dedicated test targets; use the CTest runner to include them in the test run.</p>
+<h2 class="doxsection"><a class="anchor" id="module-targets-and-configuration"></a>
+Module targets and configuration</h2>
+<p>CMake's <span class="tt">*_sources</span> INTERFACE targets propagate implementation sources and include directories into consuming executables. Core also exports C++23 and its diagnostic configuration. Do not manually add inherited Core source files to an executable that already links <span class="tt">BigInt_sources</span>. Use <span class="tt">src/</span> for reusable implementation, <span class="tt">private/</span> for executable-only code, and <span class="tt">tests/</span> for ordinary unit tests.</p>
+<p>Diagnostics are disabled independently of the build type. To enable them, add <span class="tt">-DBIGINT_ENABLE_DIAGNOSTICS=ON</span> to a separate CMake profile's options and reload CMake. Use a different build directory for that profile; do not add conflicting <span class="tt"><a class="el" href="../../de/dd5/bigint__config_8hpp.html#a9c4d4f46e70cc3b7dee9a2fe9c1bbf4d" title="Enables or disables BigInt diagnostic output (0 disables it, 1 enables it).">DEBUGMODE</a></span> definitions to individual files or consumers.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md3-commit-and-push-changes"></a>
 3. Commit and push changes</h1>
 <ol type="1">
@@ -165,12 +169,12 @@ Running individual tests</h2>
 <ol type="1">
 <li>Push your feature branch.</li>
 <li>Choose <b>Git → GitHub → Create Pull Request</b>, or open the repository on GitHub.</li>
-<li>Set the base branch to <span class="tt"><a class="el" href="../../de/d55/BigInt_2main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="Runs representative BigInt Core calculations and displays their results.">main</a></span> and the head branch to your feature branch.</li>
-<li>Provide a title, a description of the changes, and how you tested them.</li>
+<li>Set the base branch to <span class="tt"><a class="el" href="../../de/d55/BigInt_2main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="Runs representative BigInt Core calculations and displays their results.">main</a></span> for independent work, or the immediate parent feature branch for stacked work. Set the head to your own branch. Verify the changed-files view contains only the intended changes.</li>
+<li>Provide a title, a description of the changes, and how you tested them. Reference the parent PR for stacked work. Use <span class="tt">Refs #number</span> for related/partial work and <span class="tt">Closes #number</span> only for completed issues; automatic closure happens when closing work reaches the default branch.</li>
 <li>Request team review. Use a <b>draft PR</b> for unfinished work.</li>
 </ol>
 <p>New commits pushed to the feature branch automatically update the existing PR.</p>
-<p>GitHub Actions runs CI for pull requests targeting <span class="tt"><a class="el" href="../../de/d55/BigInt_2main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="Runs representative BigInt Core calculations and displays their results.">main</a></span>. Check the workflow results and resolve failures before merging.</p>
+<p>GitHub Actions runs CI for pull requests targeting <span class="tt"><a class="el" href="../../de/d55/BigInt_2main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="Runs representative BigInt Core calculations and displays their results.">main</a></span> and pushes to <span class="tt"><a class="el" href="../../de/d55/BigInt_2main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="Runs representative BigInt Core calculations and displays their results.">main</a></span>. Stacked PRs targeting other feature branches require local verification and can be tested using a manually dispatched workflow. Check workflow results and resolve failures before merging to <span class="tt"><a class="el" href="../../de/d55/BigInt_2main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="Runs representative BigInt Core calculations and displays their results.">main</a></span>.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md5-review-someone-elses-pull-request"></a>
 5. Review someone else's pull request</h1>
 <ol type="1">
@@ -189,14 +193,24 @@ Running individual tests</h2>
 <p>The worktree has its own working files, so your original project's uncommitted changes remain untouched. Do not push experimental changes to the author's branch without permission.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md6-merge-and-finish"></a>
 6. Merge and finish</h1>
-<p>When the team agrees, the required approvals are present, review discussions are resolved, and <b>CI / Required</b> passes:</p>
+<p>Review dependent PRs in parent-first order. When the team agrees, approvals are present, discussions are resolved, and required CI passes for the PR targeting <span class="tt"><a class="el" href="../../de/d55/BigInt_2main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="Runs representative BigInt Core calculations and displays their results.">main</a></span>:</p>
 <ol type="1">
 <li>Merge using the pull request interface in CLion or GitHub.</li>
-<li>Delete the completed feature branch when no longer needed.</li>
+<li>Retarget dependent PRs to the surviving base after their parent merges. Check changed files and commits; reconcile ancestry if necessary after a squash or rebase merge. Delete the completed feature branch only once dependents no longer need it.</li>
 <li>Remove temporary review worktrees after confirming that they contain no work you need to keep.</li>
-<li>Switch back to <span class="tt"><a class="el" href="../../de/d55/BigInt_2main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="Runs representative BigInt Core calculations and displays their results.">main</a></span> and update it before starting another task.</li>
+<li>Switch back to <span class="tt"><a class="el" href="../../de/d55/BigInt_2main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="Runs representative BigInt Core calculations and displays their results.">main</a></span> and update it before starting independent work, or switch to the updated parent branch for dependent work.</li>
 </ol>
 <p>Do not merge locally into <span class="tt"><a class="el" href="../../de/d55/BigInt_2main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="Runs representative BigInt Core calculations and displays their results.">main</a></span> and push it as a substitute for a reviewed PR.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md7-preview-and-regenerate-doxygen"></a>
+7. Preview and regenerate Doxygen</h1>
+<p>From the repository root, use Doxygen 1.18.0 and Graphviz to generate a preview into a separate directory. For example, from a Bash terminal:</p>
+<div class="fragment"><div class="line">doxy_preview=$(mktemp -d)</div>
+<div class="line">set -o pipefail</div>
+<div class="line">{</div>
+<div class="line">    cat Doxyfile</div>
+<div class="line">    printf &#39;\nOUTPUT_DIRECTORY = &quot;%s&quot;\n&#39; &quot;$doxy_preview&quot;</div>
+<div class="line">} | doxygen - 2&gt;&amp;1 | tee /tmp/bigint-doxygen.log</div>
+</div><!-- fragment --><p>Open <span class="tt">html/index.html</span> under the preview directory and check the warnings, landing page, links and API pages. The repository README is the landing page once the updated Doxyfile is in use. For checked-in regeneration, follow <a class="el" href="../../d2/dc1/md_CONTRIBUTING.html" title="Contributing">Contributing</a>: normally use a separate stacked documentation PR for generated output, remove obsolete files, and keep source changes separate from generated files. Do not stage <span class="tt">docs/doxygen/</span> as part of unrelated code changes.</p>
 <h1 class="doxsection"><a class="anchor" id="safety-reminders"></a>
 Safety reminders</h1>
 <ul>

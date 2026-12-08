@@ -28,7 +28,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">CSC_481-BigInt<span id="projectnumber">&#160;v0.7</span>
+   <div id="projectname">CSC_481-BigInt<span id="projectnumber">&#160;v0.8</span>
    </div>
    <div id="projectbrief">Arbitrary precision arithmetics implementation using standard C++ tools</div>
   </td>
@@ -120,23 +120,51 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('d2/dc1/md_CONT
 <h1 class="doxsection"><a class="anchor" id="development-workflow"></a>
 Development workflow</h1>
 <ol type="1">
-<li><b>Create a branch.</b> Start from an up-to-date <span class="tt"><a class="el" href="../../de/d55/BigInt_2main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="Runs representative BigInt Core calculations and displays their results.">main</a></span>. Use a separate branch for each feature, bug fix, or task.</li>
+<li><b>Create a branch.</b> Start from an up-to-date <span class="tt"><a class="el" href="../../de/d55/BigInt_2main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="Runs representative BigInt Core calculations and displays their results.">main</a></span> for independent work, or from the required parent feature branch for dependent work. Use a separate branch for each feature, bug fix, or task.</li>
 <li><b>Develop and commit.</b> Make focused changes and commit regularly. Push your branch to GitHub whenever needed.</li>
 <li><b>Build and test.</b> Verify that the project builds and all relevant CTest tests pass locally before requesting review. Add or update unit tests when changing functionality.</li>
-<li><b>Open a pull request.</b> Target <span class="tt"><a class="el" href="../../de/d55/BigInt_2main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="Runs representative BigInt Core calculations and displays their results.">main</a></span>, describe your changes, reference relevant issues, and explain how you tested them. Use a draft PR if the changes aren't ready for review.</li>
+<li><b>Open a pull request.</b> Target the branch on which the work depends (normally <span class="tt"><a class="el" href="../../de/d55/BigInt_2main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="Runs representative BigInt Core calculations and displays their results.">main</a></span>), describe your changes, reference relevant issues, and explain how you tested them. Use a draft PR if the changes aren't ready for review.</li>
 <li><b>Review and revise.</b> Discuss feedback in the PR. Make corrections on the same branch and push them to update the PR automatically.</li>
 <li><b>Merge.</b> Merge only after the team agrees, review requirements are met, all discussions are resolved, and CI passes. Merge through the GitHub or CLion PR interface, not by pushing directly to <span class="tt"><a class="el" href="../../de/d55/BigInt_2main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="Runs representative BigInt Core calculations and displays their results.">main</a></span>.</li>
 </ol>
-<p>After merging, delete the completed feature branch when no longer needed and update your local <span class="tt"><a class="el" href="../../de/d55/BigInt_2main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="Runs representative BigInt Core calculations and displays their results.">main</a></span>.</p>
+<p>After merging, update your local branches. Delete a completed feature branch only after any dependent pull requests have been retargeted and no longer need it.</p>
+<h2 class="doxsection"><a class="anchor" id="stacked-pull-requests"></a>
+Stacked pull requests</h2>
+<p>Use a stack when a task depends on changes that have not yet merged. For example, an independent branch <span class="tt">features/core</span> targets <span class="tt"><a class="el" href="../../de/d55/BigInt_2main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="Runs representative BigInt Core calculations and displays their results.">main</a></span>; a dependent branch <span class="tt">features/core-tests</span> starts from <span class="tt">features/core</span> and targets it in its own PR.</p>
+<ul>
+<li>Keep each PR focused on the changes relative to its immediate base. Reference the parent PR (for example, <span class="tt">Stacked on #42</span>) and explain the dependency.</li>
+<li>Review the parent before merging its dependents. Coordinate updates with the authors if a parent changes during review.</li>
+<li>After the parent merges, retarget the child PR to the appropriate surviving base, normally <span class="tt"><a class="el" href="../../de/d55/BigInt_2main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="Runs representative BigInt Core calculations and displays their results.">main</a></span> for the next PR in the stack. Check its changed files and commit list; if a squash or rebase merge changed ancestry, reconcile the child's branch with the new base before merging. Do not assume retargeting alone removes duplicated changes.</li>
+<li>Preserve dependent branches until they are reviewed, retargeted and integrated. Avoid force-pushing shared branches without coordination.</li>
+<li>Run relevant tests locally for stacked PRs. Automatic CI currently runs on PRs targeting <span class="tt"><a class="el" href="../../de/d55/BigInt_2main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="Runs representative BigInt Core calculations and displays their results.">main</a></span> and pushes to <span class="tt"><a class="el" href="../../de/d55/BigInt_2main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="Runs representative BigInt Core calculations and displays their results.">main</a></span>, not on arbitrary feature-to-feature PRs; the workflow can also be dispatched manually. Verify required CI after retargeting to <span class="tt"><a class="el" href="../../de/d55/BigInt_2main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="Runs representative BigInt Core calculations and displays their results.">main</a></span> before merging.</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="issue-references"></a>
+Issue references</h2>
+<p>Use <span class="tt">Refs #number</span> for partial work, related changes or prerequisites. Use <span class="tt">Closes #number</span> only when the PR fulfills the issue's acceptance criteria. GitHub's automatic closure keywords take effect when the closing work is merged into the default branch; a stacked PR targeting another feature branch does not automatically close the issue at that stage. Ensure the final default-branch integration closes the issue, or close it explicitly after verifying completion.</p>
 <h1 class="doxsection"><a class="anchor" id="testing-requirements"></a>
 Testing requirements</h1>
 <ul>
 <li><b>All automated tests must pass</b> before merging, including the required GitHub CI checks.</li>
-<li>GitHub Actions builds and tests the project using GCC, Clang, and MSVC across Debug/ASan and Release configurations.</li>
+<li>GitHub Actions uses GCC and Clang Debug/AddressSanitizer and Release configurations on Linux, and MSVC Debug and Release on Windows. See <a class="el" href="../../index.html#md_README" title="CSC-481-BigInt">the README</a> for the exact presets and commands.</li>
 <li>New functionality and bug fixes should include appropriate unit tests.</li>
-<li>Tests belong in the relevant subproject's <span class="tt">tests/</span> directory and are automatically discovered through CMake and GoogleTest.</li>
+<li>Ordinary unit tests belong in the relevant subproject's <span class="tt">tests/</span> directory and are automatically discovered through CMake and GoogleTest. Core diagnostic and allocation-failure tests have dedicated targets and must remain isolated as configured.</li>
 <li>Playground <span class="tt">main.cpp</span> files are for development and experimentation. They must compile successfully but are not executed by automated CI.</li>
 </ul>
+<h1 class="doxsection"><a class="anchor" id="source-and-build-organization"></a>
+Source and build organization</h1>
+<p>The module <span class="tt">*_sources</span> targets are CMake INTERFACE targets. They propagate implementation source files and headers to each consuming executable, not a separately compiled static or shared library. Core's <span class="tt">BigInt_sources</span> also exports the C++23 requirement and selected diagnostic configuration.</p>
+<ul>
+<li>Place reusable implementation in <span class="tt">src/</span> and public headers in <span class="tt">include/</span>.</li>
+<li>Keep executable-only implementation in <span class="tt">private/</span> and the executable entry point in <span class="tt">main.cpp</span>.</li>
+<li><span class="tt">BigInt_Math_sources</span> depends on Core; <span class="tt">EvaluatorDemo_sources</span> depends on the library targets. Core does not depend on either extension.</li>
+<li>Do not add inherited source files a second time to a consuming target, or mix isolated test allocators or diagnostic configurations into production targets.</li>
+<li>Keep <span class="tt">BUILD_TESTING=ON</span> for development and use <span class="tt">BUILD_TESTING=OFF</span> when tests are not needed.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="doxygen-documentation"></a>
+Doxygen documentation</h1>
+<p>Update API comments alongside the code they describe, and update the SRS when a contract changes. Preview Doxygen locally and review warnings; do not suppress unrelated warnings to make a task appear complete.</p>
+<p>Normally, commit source/comment and Doxyfile changes in their own focused PR and regenerate the checked-in <span class="tt">docs/doxygen/</span> output in a separate documentation PR based on the source changes (or their merged base). This keeps generated diffs out of implementation reviews. If a team-agreed documentation-only PR includes regeneration, keep the generated output in distinct commits.</p>
+<p>Generate using the repository Doxyfile from the repository root; use Doxygen 1.18.0 for consistency with the existing output and Graphviz for diagrams. Start with clean output so obsolete generated files are removed. Review the new index, API pages, links and warnings before committing generated changes. Do not hand-edit generated HTML. Explicitly record any known warnings deferred to another task.</p>
 <h1 class="doxsection"><a class="anchor" id="code-review"></a>
 Code review</h1>
 <ul>

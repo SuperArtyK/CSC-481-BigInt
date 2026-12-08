@@ -11,5 +11,6 @@ var searchData=
   ['isnormalised_8',['isNormalised',['../da/d5b/classBigInt.html#a6f7132b05022dfd943a8d1836308886c',1,'BigInt']]],
   ['isodd_9',['isOdd',['../da/d5b/classBigInt.html#ab67f4a248880a10a2c83505b276e380a',1,'BigInt']]],
   ['ispositive_10',['isPositive',['../da/d5b/classBigInt.html#a9939bbbc7055680cf2871e897a307b46',1,'BigInt']]],
-  ['iszero_11',['isZero',['../da/d5b/classBigInt.html#ab090d1656a4ea58f01ab2fdf37b3af9c',1,'BigInt']]]
+  ['issue_20references_11',['Issue references',['../d2/dc1/md_CONTRIBUTING.html#issue-references',1,'']]],
+  ['iszero_12',['isZero',['../da/d5b/classBigInt.html#ab090d1656a4ea58f01ab2fdf37b3af9c',1,'BigInt']]]
 ];

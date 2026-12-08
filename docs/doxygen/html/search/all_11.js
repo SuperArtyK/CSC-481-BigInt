@@ -8,6 +8,7 @@ var searchData=
   ['merge_20and_20finish_5',['6. Merge and finish',['../d4/d0d/md_CLION__WORKFLOW.html#autotoc_md6-merge-and-finish',1,'']]],
   ['mod0_6',['mod0',['../df/d93/utils_8hpp.html#a0b18554cc402bdf206516c506cc83ce6',1,'utils.hpp']]],
   ['mode_7',['5.2 Fractional-literal calculator mode',['../d9/df7/md_docs_2SRS.html#autotoc_md52-fractional-literal-calculator-mode',1,'']]],
-  ['multiplylimbs_8',['multiplyLimbs',['../d8/dbb/namespacebigint.html#afc77093cdb95ceadf24d87cbe5d19c2e',1,'bigint']]],
-  ['multiplymagnitudebylimb_9',['multiplyMagnitudeByLimb',['../da/d5b/classBigInt.html#a25071fc5f19ae58c77b2bcfceab85eec',1,'BigInt']]]
+  ['module_20targets_20and_20configuration_8',['Module targets and configuration',['../d4/d0d/md_CLION__WORKFLOW.html#module-targets-and-configuration',1,'']]],
+  ['multiplylimbs_9',['multiplyLimbs',['../d8/dbb/namespacebigint.html#afc77093cdb95ceadf24d87cbe5d19c2e',1,'bigint']]],
+  ['multiplymagnitudebylimb_10',['multiplyMagnitudeByLimb',['../da/d5b/classBigInt.html#a25071fc5f19ae58c77b2bcfceab85eec',1,'BigInt']]]
 ];

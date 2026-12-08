@@ -10,5 +10,6 @@ var searchData=
   ['4_20commands_7',['4.4 Commands',['../d9/df7/md_docs_2SRS.html#autotoc_md44-commands',1,'']]],
   ['4_20create_20a_20pull_20request_8',['4. Create a pull request',['../d4/d0d/md_CLION__WORKFLOW.html#autotoc_md4-create-a-pull-request',1,'']]],
   ['4_20evaluatordemo_20requirements_9',['4. EvaluatorDemo requirements',['../d9/df7/md_docs_2SRS.html#autotoc_md4-evaluatordemo-requirements',1,'']]],
-  ['4_20value_20semantics_10',['3.4 Value semantics',['../d9/df7/md_docs_2SRS.html#autotoc_md34-value-semantics',1,'']]]
+  ['4_20value_20semantics_10',['3.4 Value semantics',['../d9/df7/md_docs_2SRS.html#autotoc_md34-value-semantics',1,'']]],
+  ['481_20bigint_11',['CSC-481-BigInt',['../index.html',1,'']]]
 ];
