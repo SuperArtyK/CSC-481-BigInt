@@ -53,6 +53,9 @@ namespace bigint_test {
     // This executable is independent of the GoogleTest executable and has its
     // own test-only Inspector definition. Empty storage is a permitted state.
     struct Inspector {
+        /// @brief Establishes empty storage with a negative sign for restoration tests.
+        /// @param value BigInt whose stored representation is replaced.
+        /// @note Leaves a valid but non-normalized object; restore normalization before numerical use.
         static void makeEmpty(BigInt& value) {
             value.m_lstDigits.clear();
             value.m_bNegative = true;

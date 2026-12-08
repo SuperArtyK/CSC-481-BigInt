@@ -13,6 +13,8 @@
 namespace bigint_test {
 
     /// @brief Checks an exact decimal oracle and its independently decoded limb representation.
+    /// @param value Result under test.
+    /// @param expected Independently established canonical decimal representation.
     inline void expectArithmeticValue(const BigInt& value, const std::string_view expected) {
         ASSERT_FALSE(expected.empty());
         const bool negative = expected.front() == '-';
@@ -36,6 +38,13 @@ namespace bigint_test {
     }
 
     /// @brief Verifies binary and compound arithmetic against an independent exact result.
+    /// @tparam Binary Callable implementing the binary operation.
+    /// @tparam Compound Callable implementing the corresponding compound assignment.
+    /// @param left Decimal text for the left operand.
+    /// @param right Decimal text for the right operand.
+    /// @param expected Independently established canonical decimal result.
+    /// @param binary Operation returning an independent BigInt from two const operands.
+    /// @param compound Operation modifying the left operand and returning its reference.
     /// @note Also verifies return types, operand preservation, and independent result storage.
     template <typename Binary, typename Compound>
     void expectArithmeticCase(const std::string_view left, const std::string_view right,
@@ -71,6 +80,12 @@ namespace bigint_test {
     }
 
     /// @brief Verifies arithmetic when both operands are the same object.
+    /// @tparam Binary Callable implementing the binary operation.
+    /// @tparam Compound Callable implementing the corresponding compound assignment.
+    /// @param input Decimal text for the shared operand.
+    /// @param expected Independently established canonical decimal result.
+    /// @param binary Operation returning a BigInt from two const operands.
+    /// @param compound Operation modifying the left operand and returning its reference.
     template <typename Binary, typename Compound>
     void expectSelfArithmetic(const std::string_view input, const std::string_view expected,
                               Binary binary, Compound compound) {
