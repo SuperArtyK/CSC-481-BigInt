@@ -255,7 +255,7 @@ public:
 	/// @note Constant time with respect to the source magnitude.
 	/// @see BigInt::getDigitCountExact()
 	[[nodiscard]] inline std::uintmax_t getDigitCount() const noexcept;
-	
+
 	/// @brief Counts the decimal digits without native integer range limitations.
 	/// @pre The BigInt is normalized.
 	/// @return Normalized, positive BigInt containing the exact decimal digit count.
@@ -477,7 +477,7 @@ public:
 	[[nodiscard]] bool operator==(const T num) const;
 
 	//alright, time to work on all the magic :3
-	
+
 	/// @brief Multiplies this BigInt by 2 raised to count.
 	/// @param count Nonnegative shift count.
 	/// @note Built-in integral counts convert implicitly to BigInt; floating-point and direct decimal-text counts
@@ -498,7 +498,7 @@ public:
 	/// @throws std::domain_error If count is negative.
 	/// @throws std::length_error If the result is determined to exceed storage capacity.
 	[[nodiscard]] BigInt operator<<(const BigInt& count) const;
-	
+
 	/// @brief Divides this BigInt by 2 raised to count, rounding toward negative infinity.
 	/// @param count Nonnegative shift count.
 	/// @pre Both operands are normalized.
@@ -508,7 +508,7 @@ public:
 	/// @note Sufficiently large counts produce zero or negative one, depending on the original sign.
 	/// @note Resource failures may leave this BigInt changed or non-normalized.	
 	BigInt& operator>>=(const BigInt& count);
-	
+
 	/// @brief Calculates floor division of this BigInt by 2 raised to count.
 	/// @param count Nonnegative shift count.
 	/// @pre Both operands are normalized.
@@ -516,9 +516,9 @@ public:
 	/// @throws std::domain_error If count is negative.
 	/// @note Sufficiently large counts produce zero or negative one.
 	[[nodiscard]] BigInt operator>>(const BigInt& count) const;
-	
+
 	// "You do not fit in here"
-	
+
 	/// @brief Prohibits floating-point shift counts.
 	/// @tparam T Floating-point operand type.
 	template <std::floating_point T>
@@ -533,7 +533,7 @@ public:
 	/// @tparam T Floating-point operand type.
 	template <std::floating_point T>
 	BigInt& operator>>=(T) = delete;
-	
+
 	/// @brief Prohibits floating-point shift counts.
 	/// @tparam T Floating-point operand type.
 	template <std::floating_point T>
@@ -545,21 +545,21 @@ public:
 	/// @note Zero is even. The sign does not affect parity.
 	/// @see BigInt::isOdd()
 	[[nodiscard]] inline bool isEven() const noexcept;
-	
+
 	/// @brief Checks whether the mathematical value is odd.
 	/// @pre The BigInt is normalized.
 	/// @return True if the value is not divisible by two.
 	/// @note The sign does not affect parity.
 	/// @see BigInt::isEven()
 	[[nodiscard]] inline bool isOdd() const noexcept;
-	
+
 	/// @brief Returns the mathematical sign of the value.
 	/// @pre The BigInt is normalized.
 	/// @return -1 for negative values, 0 for zero, and 1 for positive values.
 	/// @see BigInt::isNegative()
 	/// @see BigInt::isZero()
 	[[nodiscard]] inline int sign() const noexcept;
-	
+
 	/// @brief Exchanges the stored representations of two BigInt objects.
 	/// @param other BigInt with which to exchange storage and sign.
 	/// @note Normalization is not required for either object.
@@ -568,7 +568,7 @@ public:
 	/// @note Performs no magnitude copying and requires constant time.
 	/// @note Self-swapping preserves the stored representation.
 	inline void swap(BigInt& other) noexcept;
-	
+
 	/// @brief Checks whether the mathematical value is strictly positive.
 	/// @pre The BigInt is normalized.
 	/// @return True if the value is greater than zero; false otherwise.
@@ -588,7 +588,7 @@ public:
 	/// @see BigInt::operator bool()
 	template <std::integral T>
 	[[nodiscard]] std::optional<T> toInt() const noexcept;
-	
+
 	/// @brief Converts the mathematical value to a native floating-point type.
 	/// @tparam T Destination floating-point type.
 	/// @pre The BigInt is normalized.
@@ -621,7 +621,7 @@ public:
 	/// @see BigInt::toFloat()
 	template <std::floating_point T>
 	[[nodiscard]] inline std::optional<T> toFloatExact() const;
-	
+
 	/// @brief Calculates the integer quotient and remainder simultaneously.
 	/// @param rhs Divisor.
 	/// @pre Both operands are normalized.
@@ -637,7 +637,7 @@ public:
 	/// @see BigInt::operator/()
 	/// @see BigInt::operator%()
 	[[nodiscard]] bigint::DivModResult divmod(const BigInt& rhs) const;
-	
+
 private:
 	/// @brief Compares two magnitudes independently of their signs.
 	/// @param rhs Right-hand operand.
@@ -682,20 +682,20 @@ private:
 	/// @return True if the discarded remainder is nonzero.
 	/// @note Normalizes the result without performing signed floor rounding.
 	[[nodiscard]] bool shiftMagnitudeRight(unsigned int bits);
-	
+
 	/// @brief Consumes up to one chunk of an arbitrary-precision shift count.
 	/// @param remaining Remaining shift count, modified in place.
 	/// @pre remaining is normalized and nonnegative.
 	/// @return Number of consumed bits.
 	/// @note Preserves normalization and nonnegativity on success.
 	[[nodiscard]] static unsigned int consumeShiftChunk(BigInt& remaining);
-	
+
 	/// @brief Validates the mathematical domain of a shift count.
 	/// @param count Shift count to validate.
 	/// @pre count is normalized.
 	/// @throws std::domain_error If count is negative.
 	inline static void validateShiftCount(const BigInt& count);
-	
+
 	/// @brief Rejects left shifts that provably exceed container capacity.
 	/// @param count Nonnegative shift count.
 	/// @pre Both operands are normalized.
@@ -703,7 +703,7 @@ private:
 	/// @note Uses a conservative integer bound rather than an exact capacity threshold.
 	/// @note Passing validation does not guarantee sufficient storage resources.
 	inline void validateLeftShiftCapacity(const BigInt& count) const;
-	
+
 	/// @brief Validates the mathematical domain of a divisor.
 	/// @param rhs Divisor to validate.
 	/// @pre rhs is normalized.
@@ -726,7 +726,7 @@ private:
 	/// @note Quotient storage is allocated only when requested.
 	/// @note The provided remainder destination is reused as working storage.
 	/// If no remainder is requested, temporary remainder storage is used.
-	void divide(const BigInt& rhs,BigInt* quotient,BigInt* remainder) const;
+	void divide(const BigInt& rhs, BigInt* quotient, BigInt* remainder) const;
 
 	/// @brief Replaces the value with a normalized integral value.
 	/// @tparam T Integral operand type.
@@ -848,7 +848,7 @@ namespace bigint {
 	struct DivModResult {
 		/// @brief Integer quotient truncated toward zero.
 		BigInt quotient;
-		
+
 		/// @brief Integer remainder, with the dividend's sign when nonzero.
 		BigInt remainder;
 	};

@@ -88,7 +88,7 @@ inline bool BigInt::isOdd() const noexcept {
 }
 
 inline int BigInt::sign() const noexcept {
-	return (this->isZero()) ? 0 : (this->isNegative()) ? -1 : 1;
+	return ( this->isZero() ) ? 0 : ( this->isNegative() ) ? -1 : 1;
 }
 
 //why not
@@ -123,7 +123,7 @@ inline std::uintmax_t BigInt::getDigitCount() const noexcept {
 	constexpr auto maxCount =
 		std::numeric_limits<std::uintmax_t>::max();
 
-	if (fullLimbs > (maxCount - leadingDigits) / LIMB_DIGITS) {
+	if (fullLimbs > ( maxCount - leadingDigits ) / LIMB_DIGITS) {
 		return 0;
 	}
 

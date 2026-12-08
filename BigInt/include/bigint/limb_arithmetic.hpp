@@ -59,7 +59,7 @@ namespace bigint {
 		limb_t carry;
 	};
 
-	
+
 	/// @brief Shifts a magnitude limb left with an incoming carry.
 	/// @param limb Input magnitude limb.
 	/// @param bits Number of bits to shift.

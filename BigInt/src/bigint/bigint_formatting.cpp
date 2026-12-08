@@ -15,7 +15,7 @@ void BigInt::writeDecimalDigits(char* destination, std::size_t count) const {
 
 	for (std::size_t i = limbCount; i > 0 && count > 0; --i) {
 		const auto conversion = std::to_chars(
-			buffer, buffer + sizeof(buffer), this->getLimb(i - 1)
+			buffer, buffer + sizeof( buffer ), this->getLimb(i - 1)
 		);
 		if (conversion.ec != std::errc{}) {
 			throw std::runtime_error("Failed to format BigInt limb");
