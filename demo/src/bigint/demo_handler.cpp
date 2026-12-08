@@ -1,13 +1,11 @@
 #include "bigint/demo_accessors.hpp"
 #include <string>
 #include <iostream>
-
-Calculator::Calculator() : ans(0), hasAnswer(false) {}
 #include <algorithm>
 #include <cctype>
 #include <stdexcept>
 
-Calculator::Calculator() : ans(0){}
+Calculator::Calculator() : ans(0) {}
 
 bool exitCommand(const std::string& equation) {
     static const std::regex exit_pattern(R"(\s*@exit\s*)", std::regex_constants::icase);

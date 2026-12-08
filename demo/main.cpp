@@ -56,6 +56,7 @@ int main(){
             {
                 std::cerr << "ERROR:" << error.what() << std::endl;
             }
+            continue;
         }
         if (showScientific(equation, varName, precision, pad)) {
             try {
@@ -67,6 +68,7 @@ int main(){
             {
                 std::cerr << "ERROR:" << error.what() << std::endl;
             }
+            continue;
         }
 
         std::smatch parts;
