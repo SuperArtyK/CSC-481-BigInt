@@ -196,6 +196,32 @@ public:
 	/// @return Independent, normalized difference; neither operand is modified.
 	[[nodiscard]] BigInt operator-(const BigInt& rhs) const;
 
+	/// @brief Increments this BigInt by one.
+	/// @pre The BigInt is normalized.
+	/// @return Reference to this BigInt containing the normalized incremented value.
+	/// @note Resource failures may leave this BigInt non-normalized or with a changed value.
+	inline BigInt& operator++();
+	
+	/// @brief Increments this BigInt by one, returning its previous value.
+	/// @pre The BigInt is normalized.
+	/// @return Independent, normalized copy of the original value.
+	/// @note The unnamed int parameter distinguishes postfix from prefix increment.
+	/// @note Resource failures may leave this BigInt non-normalized or with a changed value.
+	inline BigInt operator++(int);
+
+	/// @brief Decrements this BigInt by one.
+	/// @pre The BigInt is normalized.
+	/// @return Reference to this BigInt containing the normalized decremented value.
+	/// @note Resource failures may leave this BigInt non-normalized or with a changed value.
+	inline BigInt& operator--();
+
+	/// @brief Decrements this BigInt by one, returning its previous value.
+	/// @pre The BigInt is normalized.
+	/// @return Independent, normalized copy of the original value.
+	/// @note The unnamed int parameter distinguishes postfix from prefix decrement.
+	/// @note Resource failures may leave this BigInt non-normalized or with a changed value.
+	inline BigInt operator--(int);
+
 	/// @brief Multiplies this BigInt by rhs in place.
 	/// @param rhs Right-hand operand.
 	/// @pre Both operands are normalized.
