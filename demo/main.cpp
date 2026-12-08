@@ -7,6 +7,9 @@
 int main(){
     Calculator calc;
     std::string equation;
+    std::size_t precision;
+    bool pad;
+    int ans = 0;
 
     while (true)
     {
@@ -25,6 +28,41 @@ int main(){
             try
             {
                 std::cout <<  varName << "=" << calc.getVariable(varName) << std::endl;
+            }
+            catch (const std::exception& error)
+            {
+                std::cerr << "ERROR:" << error.what() << std::endl;
+            }
+            continue;
+        }
+
+        if (dumpVars(equation))
+        {
+            calc.dumpVars();
+            continue;
+        }
+
+        //@showDigits uses the same code for @show because it essentially does the same thing but uses toSt
+        if (showDigits(equation, varName))
+        {
+            try
+            {
+                int value = calc.getVariable(varName);
+                std::cout << varName << "=" << value << std::endl;
+                //std::cout << varName << "=" << calc.toStringDec() << std::endl;
+
+            }
+            catch (const std::exception& error)
+            {
+                std::cerr << "ERROR:" << error.what() << std::endl;
+            }
+            continue;
+        }
+        if (showScientific(equation, varName, precision, pad)) {
+            try {
+                int value = calc.getVariable(varName);
+                std::cout << varName << "=" << calc.getVariable(varName) << std::endl;
+                //std::cout << varName << "=" << calc.toStringSci(precision, pad) << std::endl;
             }
             catch (const std::exception& error)
             {
@@ -63,6 +101,5 @@ int main(){
             std::cerr << "ERROR:" << error.what() << std::endl;
         }
     }
-
     return 0;
 }
