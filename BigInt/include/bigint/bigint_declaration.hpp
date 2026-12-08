@@ -795,8 +795,7 @@ private:
 	/// @pre A zero operand (intPart == "0" and no fraction) must be nonnegative.
 	/// @return Exact strong ordering of this value relative to the prepared decimal operand.
 	/// @note Does not validate the supplied components or construct a temporary BigInt.
-	[[nodiscard]] std::strong_ordering compareDecimalString(std::string_view intPart, bool negative,
-	                                                        bool hasFraction) const noexcept;
+	[[nodiscard]] std::strong_ordering compareDecimalString(std::string_view intPart, bool negative, bool hasFraction) const noexcept;
 
 	/// Magnitude limbs stored least significant first.
 	/// @see limb_t

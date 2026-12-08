@@ -142,11 +142,7 @@ namespace bigint {
 	/// @note Always writes the prefix when called; debug-mode control is handled by cdbg.
 	/// @note Does not append a newline.
 	/// @see cdbg
-	inline std::ostream& debugStream(
-		const char* file,
-		const char* function,
-		int line
-	) {
+	inline std::ostream& debugStream(const char* file, const char* function, int line) {
 		return std::cout
 			<< "[DEBUG] [" << file << "] ["
 			<< function << "()::" << line
@@ -308,9 +304,7 @@ namespace bigint {
 
 			// Generate a binary search tree at compile time.
 			const auto search =
-				[&]<std::size_t lo, std::size_t hi>(
-				auto&& self
-			) -> std::size_t {
+				[&]<std::size_t lo, std::size_t hi>(auto&& self) -> std::size_t {
 				if constexpr (lo == hi) {
 					return lo;
 				}
