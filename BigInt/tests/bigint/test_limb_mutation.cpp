@@ -4,6 +4,7 @@
 
 #include <gtest/gtest.h>
 #include <limits>
+#include <stdexcept>
 #include "bigint/bigint.hpp"
 #include "test_helpers.hpp"
 
@@ -126,16 +127,20 @@ TEST(BigintSetLimbRaw, NonzeroWriteToNegativeEmptyStorage) {
 
 TEST(BigintSetLimbRaw, MaximumIndexThrowsInsteadOfOverflowing) {
 	BigInt value;
+	tester::load(value, {123, 0}, true);
 	const std::size_t maximum = std::numeric_limits<std::size_t>::max();
 
-	EXPECT_ANY_THROW(value.setLimbRaw(maximum, 1));
+	EXPECT_THROW(value.setLimbRaw(maximum, 1), std::length_error);
+	expectRepresentation(value, {123, 0}, true);
 }
 
 TEST(BigintSetLimbRaw, MaximumIndexZeroThrows) {
 	BigInt value;
+	tester::load(value, {0}, true);
 	const std::size_t maximum = std::numeric_limits<std::size_t>::max();
 
-	EXPECT_ANY_THROW(value.setLimbRaw(maximum, 0));
+	EXPECT_THROW(value.setLimbRaw(maximum, 0), std::length_error);
+	expectRepresentation(value, {0}, true);
 }
 
 TEST(BigintSetLimbRaw, MaximumIndexInvalidValueReturnsFalse) {
@@ -227,10 +232,12 @@ TEST(BigintSetLimb, MaximumIndexZeroIsNoOp) {
 
 TEST(BigintSetLimb, MaximumIndexNonzeroThrows) {
 	BigInt value;
+	tester::load(value, {123, 0}, true);
 
-	EXPECT_ANY_THROW(
-		value.setLimb(std::numeric_limits<std::size_t>::max(), 1)
+	EXPECT_THROW(
+		value.setLimb(std::numeric_limits<std::size_t>::max(), 1), std::length_error
 	);
+	expectRepresentation(value, {123, 0}, true);
 }
 
 TEST(BigintSetLimb, RejectsInvalidValueWithoutMutation) {
