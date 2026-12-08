@@ -1,7 +1,0 @@
-<map id="BigInt::isOdd" name="BigInt::isOdd">
-<area shape="rect" id="Node000001" title="Checks whether the mathematical value is odd." alt="" coords="5,5,103,32"/>
-<area shape="rect" id="Node000002" href="$da/d5b/classBigInt.html#a8bb7d29dccf2529490a97b7e25beec98" title="Checks whether the mathematical value is even." alt="" coords="151,5,254,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,16,138,18,132,19,103,21"/>
-<area shape="rect" id="Node000003" href="$da/d5b/classBigInt.html#ab2a52efd44c2e7057cc5397dba711ef8" title="Returns the first, Least Significant, limb of the Bigint." alt="" coords="302,5,437,32"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="254,16,289,19,284,19,254,21"/>
-</map>

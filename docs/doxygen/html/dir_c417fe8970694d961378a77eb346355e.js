@@ -1,4 +1,0 @@
-var dir_c417fe8970694d961378a77eb346355e =
-[
-    [ "bigint", "dir_b88f1b3766648e91911e4f2d6723a8ca.html", "dir_b88f1b3766648e91911e4f2d6723a8ca" ]
-];

@@ -1,4 +1,0 @@
-var searchData=
-[
-  ['rightshiftcount_0',['RightShiftCount',['../dc/dd4/concept_0d011057351105205202157241240236356226364270343172_1_1RightShiftCount.html',1,'@011057351105205202157241240236356226364270343172']]]
-];

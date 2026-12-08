@@ -1,5 +1,0 @@
-<map id="bigint::LimbProduct" name="bigint::LimbProduct">
-<area shape="rect" id="Node000001" title="Exact unsigned product represented as two base&#45;STORAGE_MASK limbs." alt="" coords="5,168,128,237"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="38,5,95,75"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="68,72,69,151,64,151,65,77"/>
-</map>
