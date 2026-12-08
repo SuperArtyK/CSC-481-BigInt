@@ -687,6 +687,9 @@ private:
 	/// @brief Adds rhs's magnitude to this magnitude without changing the sign.
 	/// @param rhs Right-hand operand; may alias this BigInt.
 	/// @pre Both operands are normalized.
+	/// @note The sum of two limbs and a carry is at most 2 * STORAGE_MASK - 1.
+	/// The carry is either zero or one; a final carry may require extending storage.
+	/// @note The result is normalized on success. An allocation failure can occur after lower limbs have changed.
 	void addMagnitude(const BigInt& rhs);
 
 	/// @brief Replaces this magnitude with the absolute difference of the magnitudes.
@@ -694,19 +697,28 @@ private:
 	/// @param rhsGreater True if rhs's magnitude is strictly greater than this magnitude.
 	/// @pre Both operands are normalized and rhsGreater correctly describes their magnitude ordering.
 	/// @note Preserves the original sign unless the result is canonical zero.
+	/// @note Equal magnitudes require rhsGreater == false. Self-aliasing is supported in that case.
+	/// The borrow is either zero or one and must be exhausted at the most significant limb.
+	/// Normalization removes redundant high zero limbs and clears the sign of zero.
 	void subtractMagnitude(const BigInt& rhs, bool rhsGreater);
 
 	/// @brief Adds or subtracts rhs in place using signed magnitude arithmetic.
 	/// @param rhs Right-hand operand; may alias this BigInt.
 	/// @param subtract True for subtraction; false for addition.
 	/// @pre Both operands are normalized.
+	/// @note Subtraction is treated as addition with an inverted effective right-hand sign.
+	/// Equal opposing magnitudes cancel to canonical zero; otherwise the larger magnitude determines the sign.
+	/// @note The class exception contract applies to partial mutations on failure.
 	void addOrSubtract(const BigInt& rhs, bool subtract);
 
 	/// @brief Writes the unsigned product of this magnitude and a single limb into result.
 	/// @param multiplier Magnitude limb in [0, STORAGE_MAX].
 	/// @param result Independent scratch destination; previous contents are replaced.
 	/// @pre This BigInt is normalized and result does not alias this BigInt.
+	/// @pre multiplier is in [0, STORAGE_MAX].
 	/// @note The result is normalized and nonnegative on success; scratch storage is reused.
+	/// The outgoing carry is at most STORAGE_MAX. The source is unchanged; scratch contents
+	/// may be partially replaced if allocation fails.
 	void multiplyMagnitudeByLimb(limb_t multiplier, BigInt& result) const;
 
 	/// @brief Shifts the magnitude left by a single chunk.
@@ -727,6 +739,8 @@ private:
 	/// @pre remaining is normalized and nonnegative.
 	/// @return Number of consumed bits.
 	/// @note Preserves normalization and nonnegativity on success.
+	/// Consumes min(remaining, bigint::SHIFT_CHUNK_BITS) exactly; a positive count always makes progress.
+	/// Only the consumed chunk is converted to a native count.
 	[[nodiscard]] static unsigned int consumeShiftChunk(BigInt& remaining);
 
 	/// @brief Validates the mathematical domain of a shift count.
@@ -807,7 +821,8 @@ private:
 	/// @param count Number of leading magnitude digits to write.
 	/// @pre This BigInt is normalized; count does not exceed the magnitude's digit count.
 	/// @pre destination points to at least count writable characters when count is nonzero.
-	/// @note Stops after count digits, without allocation or a null terminator.
+	/// @note Visits limbs from most to least significant, padding every nonleading limb to LIMB_DIGITS digits.
+	/// Stops after count digits, without allocation or a null terminator; count == 0 performs no writes.
 	/// @throws std::runtime_error If internal limb formatting fails.
 	void writeDecimalDigits(char* destination, std::size_t count) const;
 
@@ -834,6 +849,7 @@ private:
 	/// @pre A zero operand (intPart == "0" and no fraction) must be nonnegative.
 	/// @return Exact strong ordering of this value relative to the prepared decimal operand.
 	/// @note Does not validate the supplied components or construct a temporary BigInt.
+	/// Unlike the public partial-ordering comparisons, this helper receives only validated, ordered values.
 	[[nodiscard]] std::strong_ordering compareDecimalString(std::string_view intPart, bool negative, bool hasFraction) const noexcept;
 
 	/// Magnitude limbs stored least significant first.

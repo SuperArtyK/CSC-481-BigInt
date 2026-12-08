@@ -86,6 +86,8 @@ std::string BigInt::toStringSci(const std::size_t maxSigDig, const bool pad) con
 	}
 	else {
 		// Only the first maxSigDig digits and one rounding digit are needed.
+		// Reserve room for the sign and rounding digit before forming maxSigDig + 1.
+		// Later punctuation and exponent appends retain the string's own capacity checks.
 		if (maxSigDig >= result.max_size() - signOffset) {
 			throw std::length_error("BigInt scientific mantissa exceeds string capacity");
 		}
@@ -123,6 +125,8 @@ std::string BigInt::toStringSci(const std::size_t maxSigDig, const bool pad) con
 			}
 
 			if (i == signOffset) {
+				// Carry through every retained digit increases the exponent from digCount - 1
+				// to digCount, which is still within the checked native digit-count range.
 				result[signOffset] = '1';
 				++exponent;
 			}

@@ -50,6 +50,12 @@ inline void BigInt::validateLeftShiftCapacity(const BigInt& count) const {
 		return;
 	}
 
+	// Let B be STORAGE_MASK, L the current limb count, M the maximum limb count,
+	// w = bit_width(B - 1), and h = floor(log2(the leading limb)).
+	// The magnitude is at least 2^h * B^(L - 1), and B <= 2^w.
+	// A count n >= (M - L + 1) * w - h therefore gives a magnitude >= B^M.
+	// This proves rejection at the bound, but smaller counts can also exceed capacity.
+	// Use BigInt for the threshold so the native size arithmetic cannot overflow.
 	constexpr auto limbBitWidth = std::bit_width(STORAGE_MAX);
 
 	const auto leadingBits = std::bit_width(getLastLimb()) - 1;

@@ -1,5 +1,5 @@
 /// @file
-/// @brief BigInt binary arithmetic and compound arithmetic assignment.
+/// @brief BigInt binary arithmetic, compound assignment, signed division and bit shifts.
 
 #include "bigint/bigint.hpp"
 #include "bigint/limb_arithmetic.hpp"
@@ -498,8 +498,13 @@ BigInt& BigInt::operator>>=(const BigInt& count) {
 		return *this;
 	}
 
+	// Save the original sign: truncating the magnitude can produce canonical zero.
 	const bool negative = this->isNegative();
 
+	// If B = STORAGE_MASK and w = bit_width(B - 1), an L-limb magnitude is
+	// strictly less than 2^((L - 1) * w + bit_width(the leading limb)).
+	// At or beyond that count, floor division is zero for positive values and -1
+	// for negative values. The threshold is independent of the smaller shift chunk width.
 	constexpr auto limbBitWidth = std::bit_width(STORAGE_MAX);
 
 	BigInt saturationThreshold = this->getLimbCount() - 1;
@@ -519,6 +524,7 @@ BigInt& BigInt::operator>>=(const BigInt& count) {
 	while (!remaining.isZero()) {
 		const unsigned int bits = BigInt::consumeShiftChunk(remaining);
 
+		// Retain a sticky remainder flag across all chunks, not just the final chunk.
 		discardedNonzero |= shiftMagnitudeRight(bits);
 
 		if (this->isZero()) {
@@ -526,6 +532,7 @@ BigInt& BigInt::operator>>=(const BigInt& count) {
 		}
 	}
 
+	// Magnitude truncation rounds toward zero; subtract one exactly once to obtain floor division.
 	if (negative && discardedNonzero) {
 		--( *this );
 	}
