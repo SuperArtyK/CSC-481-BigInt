@@ -482,6 +482,13 @@ private:
 	/// @pre Both operands are normalized.
 	void addOrSubtract(const BigInt& rhs, bool subtract);
 
+	/// @brief Writes the unsigned product of this magnitude and a single limb into result.
+	/// @param multiplier Magnitude limb in [0, STORAGE_MAX].
+	/// @param result Independent scratch destination; previous contents are replaced.
+	/// @pre This BigInt is normalized and result does not alias this BigInt.
+	/// @note The result is normalized and nonnegative on success; scratch storage is reused.
+	void multiplyMagnitudeByLimb(limb_t multiplier, BigInt& result) const;
+
 	/// @brief Selects the result of the shared integer division algorithm.
 	enum class DivisionResult {
 		Quotient, ///< Integer quotient truncated toward zero.

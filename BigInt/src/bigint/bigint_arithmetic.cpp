@@ -2,10 +2,12 @@
 /// @brief BigInt binary arithmetic and compound arithmetic assignment.
 
 #include "bigint/bigint.hpp"
+#include "bigint/limb_arithmetic.hpp"
 #include <utility>
 #include <stdexcept>
 #include <algorithm>
 #include <limits>
+#include <vector>
 
 // Addition, borrow handling and half-limb multiplication must fit in limb_t.
 static_assert(STORAGE_MAX <= ( std::numeric_limits<limb_t>::max() - 1 ) / 2,
@@ -114,77 +116,111 @@ BigInt BigInt::operator-(const BigInt& rhs) const {
 }
 
 //--------------------------Multiplication-------------------------------
+static_assert(STORAGE_MAX <= std::numeric_limits<limb_t>::max() / 3,
+              "Multiplication requires room for three limbs");
+
+void BigInt::multiplyMagnitudeByLimb(const limb_t multiplier, BigInt& result) const {
+	if (multiplier == 0 || isZero()) {
+		result.m_lstDigits.resize(1);
+		result.m_lstDigits.front() = 0;
+		result.m_bNegative = false;
+		return;
+	}
+
+	const std::size_t count = getLimbCount();
+	result.m_lstDigits.resize(count);
+	limb_t carry = 0;
+	for (std::size_t i = 0; i < count; ++i) {
+		const bigint::LimbProduct partial = bigint::multiplyLimbs(m_lstDigits[i], multiplier);
+		const limb_t sum = partial.low + carry;
+		result.m_lstDigits[i] = sum % STORAGE_MASK;
+		carry = partial.high + sum / STORAGE_MASK;
+	}
+	if (carry != 0) {
+		result.m_lstDigits.push_back(carry);
+	}
+	result.m_bNegative = false;
+}
+
 BigInt& BigInt::operator*=(const BigInt& rhs) {
+	if (isZero()) {
+		return *this;
+	}
+	if (rhs.isZero()) {
+		m_lstDigits.resize(1);
+		m_lstDigits.front() = 0;
+		m_bNegative = false;
+		return *this;
+	}
+	if (rhs.getLimbCount() == 1 && rhs.getFirstLimb() == 1) {
+		m_bNegative = m_bNegative != rhs.m_bNegative;
+		return *this;
+	}
+
 	BigInt product = *this * rhs;
 	*this = std::move(product);
 	return *this;
 }
 
 BigInt BigInt::operator*(const BigInt& rhs) const {
-	BigInt result;
+	if (isZero() || rhs.isZero()) {
+		return BigInt();
+	}
+
 	const std::size_t leftLimbCount = getLimbCount();
 	const std::size_t rightLimbCount = rhs.getLimbCount();
-	// The chunk buffer uses the same container type as the limb storage.
-	const std::size_t maxCombinedLimbCount = result.m_lstDigits.max_size() / 2;
+	const bool negative = m_bNegative != rhs.m_bNegative;
+	if (leftLimbCount == 1 && getFirstLimb() == 1) {
+		BigInt result = rhs;
+		result.m_bNegative = negative;
+		return result;
+	}
+	if (rightLimbCount == 1 && rhs.getFirstLimb() == 1) {
+		BigInt result = *this;
+		result.m_bNegative = negative;
+		return result;
+	}
+
+	BigInt result;
+	if (rightLimbCount == 1) {
+		multiplyMagnitudeByLimb(rhs.getFirstLimb(), result);
+		result.m_bNegative = negative;
+		return result;
+	}
+	if (leftLimbCount == 1) {
+		rhs.multiplyMagnitudeByLimb(getFirstLimb(), result);
+		result.m_bNegative = negative;
+		return result;
+	}
+
+	std::vector<limb_t> product;
+	const std::size_t maxCombinedLimbCount =
+		std::min(product.max_size(), result.m_lstDigits.max_size());
 	if (leftLimbCount > maxCombinedLimbCount || rightLimbCount > maxCombinedLimbCount - leftLimbCount) {
-		throw std::length_error("Product exceeds result chunk storage");
+		throw std::length_error("Product exceeds result limb storage");
 	}
+	product.resize(leftLimbCount + rightLimbCount, 0);
 
-	const std::size_t resultChunksCounter = 2 * ( leftLimbCount + rightLimbCount );
-	std::deque<limb_t> resultChunks(resultChunksCounter, 0);
-	static_assert(LIMB_DIGITS % 2 == 0,
-	              "Multiplication requires an even number of decimal digits per limb");
-	constexpr limb_t chunkBase = powersOf10[LIMB_DIGITS / 2];
-	const auto addAt = [&resultChunks](std::size_t index, limb_t value) {
-		//safety check
-		while (value != 0) {
-			if (index >= resultChunks.size()) {
-				throw std::length_error("Product exceeds result chunk storage");
-			}
-
-			const limb_t total = resultChunks[index] + value;
-			resultChunks[index] = total % chunkBase;
-			value = total / chunkBase;
-			++index;
+	// Accumulate a full radix-B row at a time, retaining a single carry.
+	for (std::size_t i = 0; i < leftLimbCount; ++i) {
+		const limb_t left = m_lstDigits[i];
+		limb_t carry = 0;
+		for (std::size_t j = 0; j < rightLimbCount; ++j) {
+			const bigint::LimbProduct partial = bigint::multiplyLimbs(left, rhs.m_lstDigits[j]);
+			const limb_t sum = partial.low + product[i + j] + carry;
+			product[i + j] = sum % STORAGE_MASK;
+			carry = partial.high + sum / STORAGE_MASK;
 		}
-	};
-
-	for (std::size_t i = 0; i < getLimbCount(); i++) {
-		const limb_t leftLimb = getLimb(i);
-		//call me moses the way i split these BigInts
-		const limb_t a_low = leftLimb % chunkBase;
-		const limb_t a_high = leftLimb / chunkBase;
-		for (std::size_t j = 0; j < rhs.getLimbCount(); j++) {
-			const limb_t rightLimb = rhs.getLimb(j);
-			const limb_t b_low = rightLimb % chunkBase;
-			const limb_t b_high = rightLimb / chunkBase;
-
-			const limb_t front = a_low * b_low;
-			const limb_t middle = ( a_low * b_high ) + ( a_high * b_low );
-			const limb_t end = a_high * b_high;
-
-			const std::size_t baseOffset = 2 * ( i + j );
-			const std::size_t frontIndex = baseOffset;
-			const std::size_t middleIndex = baseOffset + 1;
-			const std::size_t endIndex = baseOffset + 2;
-
-			addAt(frontIndex, front);
-			addAt(middleIndex, middle);
-			addAt(endIndex, end);
-		}
+		// Earlier rows never reach this position.
+		product[i + rightLimbCount] = carry;
 	}
 
-	result.m_lstDigits.clear();
-
-	for (std::size_t i = 0; i < resultChunks.size(); i += 2) {
-		const limb_t low = resultChunks[i];
-		const limb_t high = ( i + 1 < resultChunks.size() ) ? resultChunks[i + 1] : 0;
-		result.m_lstDigits.push_back(low + high * chunkBase);
+	// Nonzero normalized operands require either n+m or n+m-1 limbs.
+	if (product.back() == 0) {
+		product.pop_back();
 	}
-
-	//negative flag check
-	result.m_bNegative = ( m_bNegative != rhs.m_bNegative );
-	result.normalise();
+	result.m_lstDigits.assign(product.begin(), product.end());
+	result.m_bNegative = negative;
 	return result;
 }
 
@@ -225,21 +261,18 @@ BigInt BigInt::divide(const BigInt& rhs, const DivisionResult requestedResult) c
 		return BigInt(m_bNegative != rhs.m_bNegative ? -1 : 1);
 	}
 
-	BigInt dividend = *this;
-	BigInt divisor = rhs;
-	dividend.setNegative(false);
-	divisor.setNegative(false);
-
 	BigInt result;
 	if (calculateQuotient) {
-		result.m_lstDigits.assign(dividend.getLimbCount(), 0);
+		result.m_lstDigits.assign(getLimbCount(), 0);
 	}
 
 	BigInt remainder;
+	BigInt trialProduct;
 
-	for (std::size_t i = dividend.getLimbCount(); i > 0; --i) {
+	// The magnitude helpers ignore signs, so the original operands need no copies.
+	for (std::size_t i = getLimbCount(); i > 0; --i) {
 		// Multiply the remainder by the storage radix and append the next limb.
-		const limb_t nextLimb = dividend.getLimb(i - 1);
+		const limb_t nextLimb = getLimb(i - 1);
 		if (remainder.isZero()) {
 			remainder.m_lstDigits.front() = nextLimb;
 		}
@@ -249,7 +282,7 @@ BigInt BigInt::divide(const BigInt& rhs, const DivisionResult requestedResult) c
 
 		// A smaller partial remainder gives a zero quotient limb.
 		// If requested, the quotient storage is already initialized to zero.
-		if (remainder.compareMagnitude(divisor) < 0) {
+		if (remainder.compareMagnitude(rhs) < 0) {
 			continue;
 		}
 
@@ -258,7 +291,7 @@ BigInt BigInt::divide(const BigInt& rhs, const DivisionResult requestedResult) c
 
 		while (lowerBound < higherBound) {
 			const limb_t middle = lowerBound + ( higherBound - lowerBound ) / 2 + 1;
-			const BigInt trialProduct = divisor * BigInt(middle);
+			rhs.multiplyMagnitudeByLimb(middle, trialProduct);
 
 			if (trialProduct.compareMagnitude(remainder) <= 0) {
 				lowerBound = middle;
@@ -273,8 +306,8 @@ BigInt BigInt::divide(const BigInt& rhs, const DivisionResult requestedResult) c
 		}
 
 		if (lowerBound != 0) {
-			const BigInt product = divisor * BigInt(lowerBound);
-			remainder.subtractMagnitude(product, false);
+			rhs.multiplyMagnitudeByLimb(lowerBound, trialProduct);
+			remainder.subtractMagnitude(trialProduct, false);
 		}
 	}
 
