@@ -88,6 +88,11 @@ namespace bigint {
 /// @note Raw storage operations may leave a non-normalized representation. Normalize before numerical operations
 /// that require it. Copying and moving preserve the stored representation.
 /// @note Magnitude is limited by available storage and container capacity, not a fixed decimal digit count.
+/// @note Documented input/domain rejections preserve the existing representation. Resource failures may leave
+/// an existing object non-normalized or with a changed value; it remains valid, destructible and assignable.
+/// Restore normalization before further numerical use. Enabled diagnostics may propagate stream exceptions.
+/// @note Arithmetic uses a BigInt left operand. Native integral and floating-point right operands convert
+/// implicitly (floating-point values truncate toward zero); decimal text requires explicit conversion.
 /// @note Numerical comparisons support either operand order for BigInt, integral, floating-point and decimal-text operands.
 /// An unordered comparison (NaN or invalid numeric text) makes equality and all relational operators false,
 /// and inequality true.
@@ -301,6 +306,7 @@ public:
 	/// @note Uses native arithmetic when the digit count is representable
 	/// in std::uintmax_t, and arbitrary-precision arithmetic otherwise.
 	/// @note Constant time with respect to the source magnitude.
+	/// @note Constructing the result may allocate, even on the native fast path.
 	/// @see BigInt::getDigitCount()
 	[[nodiscard]] inline BigInt getDigitCountExact() const;
 
@@ -402,6 +408,8 @@ public:
 	/// @brief Restores a canonical magnitude and sign representation.
 	/// @note Removes redundant most significant zero limbs, replaces empty storage with zero,
 	/// and clears the negative sign for zero.
+	/// @note Normalization is guaranteed only on successful completion. A resource failure may leave
+	/// a valid but non-normalized object, including empty storage.
 	void normalise();
 
 	/// @brief Checks whether the stored representation is normalized.
@@ -514,6 +522,8 @@ public:
 	
 	/// @brief Multiplies this BigInt by 2 raised to count.
 	/// @param count Nonnegative shift count.
+	/// @note Built-in integral counts convert implicitly to BigInt; floating-point and direct decimal-text counts
+	/// are not supported by any of the four shift operators.
 	/// @pre Both operands are normalized.
 	/// @return Reference to this BigInt containing the normalized result.
 	/// @throws std::domain_error If count is negative; this BigInt remains unchanged.
@@ -847,6 +857,7 @@ private:
 	/// @return Reference to the output stream.
 	/// @pre The BigInt is normalised.
 	/// @note Uses toString(); numeric formatting manipulators do not customize the BigInt's numeric representation.
+	/// @note Ordinary string field width, fill and alignment apply. Use toStringDec() for lossless decimal output.
 	/// @throws std::logic_error If the BigInt is not normalised.
 	/// @see BigInt::toString()
 	friend inline std::ostream& operator<<(std::ostream& os, const BigInt& value);
@@ -855,12 +866,13 @@ private:
 	/// @param is Input stream to read from.
 	/// @param value BigInt to receive the extracted value.
 	/// @return Reference to the input stream.
-	/// @note Reads one whitespace-delimited token using the string-conversion rules.
+	/// @note Reads one locale-delimited token using the decimal-string grammar.
+	/// @note Empty and space/tab-only tokens are rejected, unlike direct string assignment.
 	/// @note Fractional digits are truncated toward zero.
 	/// @note Missing or invalid tokens set failbit without modifying the BigInt.
 	/// @note Successful extraction produces a normalised BigInt.
 	/// @throws std::ios_base::failure If stream failure exceptions are enabled.
-	/// @see BigInt::copyFromString()
+	/// @see bigint::strIsNum()
 	friend inline std::istream& operator>>(std::istream& is, BigInt& value);
 };
 
