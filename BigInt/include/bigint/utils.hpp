@@ -37,6 +37,8 @@
 /// @note When DEBUGMODE is 0, streamed expressions are not evaluated at runtime.
 /// @note Streamed expressions must still be valid C++ even when debugging is disabled.
 /// @note Does not append a newline; the caller must provide one if needed.
+/// @note Enabled output uses the same std::cout stream as ordinary output and follows its state and
+/// exception mask. Diagnostic stream errors may propagate. Whole-message atomicity is not guaranteed.
 /// @see DEBUGMODE
 /// @see bigint::debugStream()
 #define cdbg \
@@ -44,9 +46,10 @@
 	else ::bigint::debugStream(__FILE__, __func__, __LINE__)
 
 /// @brief Namespace for the BigInt library's free functions and supporting types.
-/// @details Provides general-purpose numeric, text-processing and diagnostic utilities, and serves as the
-/// namespace for mathematical functions associated with the library. Utilities can be used independently of BigInt objects.
-/// The BigInt class, limb-related types and constants are declared in the global namespace;
+/// @details Contains general-purpose numeric, text-processing and diagnostic utilities, limb arithmetic
+/// primitives and the combined division result type. Utilities and limb primitives can be used without
+/// constructing BigInt objects. This is also the namespace for associated mathematical functions.
+/// The BigInt class, limb_t and the representation constants are in the global namespace;
 /// preprocessor macros are not namespace members.
 namespace bigint {
 	/// @brief Result of validating and canonicalizing decimal numeric text.
@@ -139,8 +142,10 @@ namespace bigint {
 	/// @param function Name of the calling function.
 	/// @param line Source line containing the diagnostic statement.
 	/// @return Reference to std::cout after writing the prefix.
-	/// @note Always writes the prefix when called; debug-mode control is handled by cdbg.
-	/// @note Does not append a newline.
+	/// @pre file and function point to valid null-terminated strings.
+	/// @note Always attempts to write the prefix when called, regardless of DEBUGMODE.
+	/// Debug-mode control is handled by cdbg, not this function.
+	/// @note Does not append a newline. Output follows std::cout stream state and exception settings.
 	/// @see cdbg
 	inline std::ostream& debugStream(const char* file, const char* function, int line) {
 		return std::cout
@@ -254,10 +259,11 @@ namespace bigint {
 	}
 
 	/// @brief Counts the decimal digits needed to represent an integer's magnitude.
-/// @tparam T A bounded integer type with specialized std::numeric_limits.
-/// @param value Integer value to inspect.
-/// @return Number of decimal digits, excluding the sign. Zero has one digit.
-/// @note Supports signed minimum values without negating them.
+	/// @tparam T A bounded integer type with specialized std::numeric_limits.
+	/// @param value Integer value to inspect.
+	/// @return Number of decimal digits, excluding the sign. Zero has one digit.
+	/// @note Supports signed minimum values without negating them.
+	/// @note Uses a compile-time-generated binary search over representable powers of ten.
 	template <typename T>
 		requires (
 			std::numeric_limits<std::remove_cv_t<T>>::is_specialized &&
