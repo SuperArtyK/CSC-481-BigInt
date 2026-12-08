@@ -3,7 +3,7 @@
 //
 
 /// @file
-/// @brief BigInt class declaration, limb type and storage constants.
+/// @brief BigInt class declaration.
 
 #ifndef CSC_481_BIGINT_BIGINT_DECLARATION_HPP
 #define CSC_481_BIGINT_BIGINT_DECLARATION_HPP
@@ -27,50 +27,6 @@
 #include <type_traits>
 #include <compare>
 #include <optional>
-
-/// @brief Unsigned integer type used to store a decimal magnitude limb.
-/// @see BigInt
-typedef std::uint64_t limb_t;
-
-/// @brief Number of decimal digits represented by a full magnitude limb.
-/// @see limb_t
-constexpr std::size_t LIMB_DIGITS = std::numeric_limits<limb_t>::digits10 - 1;
-
-/// @brief List of powers of 10 that would be used when working with the limb type.
-/// @todo Create a system to fill the table programmatically for each type
-/// @warning This table is only valid for std::uint64_t
-constexpr limb_t powersOf10[]{
-	1,
-	10,
-	100,
-	1000,
-	10000,
-	100000,
-	1000000,
-	10000000,
-	100000000,
-	1000000000,
-	10000000000,
-	100000000000,
-	1000000000000,
-	10000000000000,
-	100000000000000,
-	1000000000000000,
-	10000000000000000,
-	100000000000000000,
-	1000000000000000000,
-	10000000000000000000ull
-};
-
-/// @brief Radix of the magnitude representation (10 raised to LIMB_DIGITS).
-/// @note value % STORAGE_MASK extracts the least significant decimal limb.
-/// @see limb_t
-constexpr limb_t STORAGE_MASK = powersOf10[LIMB_DIGITS];
-
-/// @brief The maximum value that the limb can store
-/// @see limb_t
-/// @see STORAGE_MASK
-constexpr limb_t STORAGE_MAX = STORAGE_MASK - 1;
 
 namespace bigint_test {
 	struct Inspector;
