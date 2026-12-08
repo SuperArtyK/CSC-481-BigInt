@@ -70,4 +70,12 @@ if(BUILD_TESTING)
     set_tests_properties(BigInt.Diagnostics.Core PROPERTIES
         LABELS "BigInt" TIMEOUT 60
     )
+
+    # Keep allocation replacement isolated from the ordinary test executable.
+    add_executable(BigInt_resource_failure_tests resource_tests/test_resource_failures.cpp)
+    target_link_libraries(BigInt_resource_failure_tests PRIVATE BigInt_sources)
+    add_test(NAME BigInt.ResourceFailures COMMAND BigInt_resource_failure_tests)
+    set_tests_properties(BigInt.ResourceFailures PROPERTIES
+        LABELS "BigInt" TIMEOUT 120 SKIP_RETURN_CODE 77
+    )
 endif()
