@@ -25,7 +25,7 @@ int main(){
         {
             try {
                 BigInt result = calc.factorialHandle(factorialParts[1].str());
-                std::cout << equation << " = " << result.toStringDec() << std::endl;
+                std::cout << equation << " = " << result << std::endl;
             }
             catch (const std::exception& error) {
                 std::cout << "ERROR: " << error.what() << std::endl;
