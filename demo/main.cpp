@@ -57,16 +57,17 @@ int main(){
             }
             continue;
         }
-        if (showScientific(equation, varName, precision, pad)) {
-            try {
+        try {
+            if (showScientific(equation, varName, precision, pad)) {
                 BigInt value = calc.getVariable(varName);
-                //std::cout << varName << "=" << calc.getVariable(varName) << std::endl;
-                std::cout << varName << "=" << value.toStringSci(precision, pad) << std::endl;
+
+                std::cout << varName << " = "<< value.toStringSci(precision, pad) << std::endl;
+
+                continue;
             }
-            catch (const std::exception& error)
-            {
-                std::cout << "ERROR:" << error.what() << std::endl;
-            }
+        }
+        catch (const std::exception& error) {
+            std::cout << "ERROR: " << error.what() << std::endl;
             continue;
         }
 

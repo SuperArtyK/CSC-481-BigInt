@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cctype>
 #include <stdexcept>
+#include <limits>
 
 Calculator::Calculator() : ans(0) {}
 
@@ -63,13 +64,29 @@ bool showScientific(const std::string& equation, std::string& varName, std::size
 
     //Checks for second argument if it exist
     if (match[2].matched) {
-        //If pad is in second argument then pad is true
-        if (match[2].str() == "pad") {
+        std::string argument = match[2].str();
+
+        // Check whether the optional argument is "pad".
+        if (normalizeName(argument) == "pad") {
             pad = true;
         }
         else {
-            //If second argument is a number then its a precision #
-            givenPrecision = std::stoi(match[2].str());
+            // Parse precision safely without std::stoi().
+            try {
+                std::size_t position = 0;
+                unsigned long long precision =
+                    std::stoull(argument, &position);
+
+                if (position != argument.size() ||
+                    precision > std::numeric_limits<std::size_t>::max()) {
+                    throw std::out_of_range("Precision is too large");
+                    }
+
+                givenPrecision = static_cast<std::size_t>(precision);
+            }
+            catch (const std::exception&) {
+                throw std::invalid_argument("Invalid or excessively large precision");
+            }
         }
     }
     if (match[3].matched) {
