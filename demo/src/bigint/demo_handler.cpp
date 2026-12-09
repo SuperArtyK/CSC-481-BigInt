@@ -1,9 +1,12 @@
 #include "bigint/demo_accessors.hpp"
+#include <sstream>
 #include <string>
 #include <iostream>
 #include <algorithm>
 #include <cctype>
 #include <stdexcept>
+#include <limits>
+#include <regex>
 
 Calculator::Calculator() : ans(0) {}
 
@@ -48,29 +51,50 @@ bool showDigits(const std::string& equation, std::string& varName) {
     return false;
 }
 
-bool showScientific(const std::string& equation, std::string& varName, std::size_t&givenPrecision, bool& pad) {
-    static const std::regex showScientific_pattern(R"(^[ \t]*@showscientific[ \t]+([a-zA-Z_][a-zA-Z0-9_]*)([ \t]+([0-9]+|pad))?([ \t]+(pad))?[ \t]*$)", std::regex_constants::icase);
-    std::smatch match;
-    std::regex_match(equation, showScientific_pattern);
-    if (!std::regex_match(equation, match, showScientific_pattern)) {
+bool showScientific(const std::string& equation, std::string& varName, std::size_t& givenPrecision,bool& pad) {
+    // Check whether this is an @showscientific command.
+    static const std::regex commandStart(R"(^\s*@showscientific(?:\s|$))",std::regex_constants::icase);
+
+    if (!std::regex_search(equation, commandStart)) {
         return false;
     }
-    //Implement variables
+    // Checks for identifier, precision and pad pieces
+    static const std::regex scientificPattern(
+        R"(^\s*@showscientific\s+([a-zA-Z_][a-zA-Z0-9_]*)(?:\s+([0-9]+))?(?:\s+(pad))?\s*$)",std::regex_constants::icase);
+
+    std::smatch match;
+
+    if (!std::regex_match(equation, match, scientificPattern)) {
+        throw std::invalid_argument("Invalid @showscientific arguments");
+    }
+
     varName = match[1].str();
     givenPrecision = 20;
     pad = false;
 
-    //Checks for second argument if it exist
+    // Process an optional precision argument.
     if (match[2].matched) {
-        //If pad is in second argument then pad is true
-        if (match[2].str() == "pad") {
-            pad = true;
+        const std::string precisionText = match[2].str();
+        std::size_t precision = 0;
+
+        // Convert the digits while checking for overflow.
+        for (char digit : precisionText) {
+            std::size_t value = digit - '0';
+
+            if (precision >
+                (std::numeric_limits<std::size_t>::max() - value) / 10) {
+                throw std::out_of_range("Precision is too large");
+                }
+
+            precision = precision * 10 + value;
         }
-        else {
-            //If second argument is a number then its a precision #
-            givenPrecision = std::stoi(match[2].str());
+
+        if (precision == 0) {
+            throw std::invalid_argument("Precision must be greater than zero");
         }
+        givenPrecision = precision;
     }
+    // Process the optional pad argument.
     if (match[3].matched) {
         pad = true;
     }
@@ -84,12 +108,9 @@ bool dumpVars(const std::string& equation) {
 
 void Calculator::dumpVars() const {
     //Prints ans first by checking if ans exist if not print ans = 0.
-    if (customVars.contains("ans")) {
-        std::cout << "ans = " << customVars.at("ans") << std::endl;
-    } else {
         std::cout << "ans = " << ans << std::endl;
-    }
-    for (const std::pair<const std::string, int>& entry : customVars) {
+
+    for (const std::pair<const std::string, BigInt>& entry : customVars) {
         //Prints other vars besides ans since that was printed first already.
         if (entry.first != "ans") {
             std::cout << entry.first << " = " << entry.second << std::endl;
@@ -98,25 +119,26 @@ void Calculator::dumpVars() const {
 }
 
 //filter through allowed symbols
-static int parseNumber(const std::string& text) {
-    try {
-        std::size_t charactersRead = 0;
-        int value = std::stoi(text, &charactersRead);
-        if (charactersRead != text.size()) {
-            throw std::invalid_argument("Invalid number");
-        }
-        return value;
-    }
-    catch (const std::invalid_argument&) {
-        throw std::invalid_argument("Cannot convert '" + text + "' to a number");
-    }
-    catch (const std::out_of_range&)
+static BigInt parseNumber(const std::string& text) {
+    std::istringstream input(text);
+    BigInt value;
+
+    input >> value;
+
+    if (!input)
     {
-        throw std::out_of_range("Number out of range");
+        throw std::invalid_argument("Cannot convert " + text + " to a number");
     }
+    input >> std::ws;
+
+    if (input.bad()||!input.eof())
+    {
+        throw std::invalid_argument("Invalid number ");
+    }
+    return value;
 }
 
-static int resolveOperand(const std::string& text, int ans,const std::map<std::string, int>& customVars){
+static BigInt resolveOperand(const std::string& text, BigInt ans,const std::map<std::string, BigInt>& customVars){
     bool negative = false;
     std::string name = text;
 
@@ -127,7 +149,7 @@ static int resolveOperand(const std::string& text, int ans,const std::map<std::s
     }
     name = normalizeName(name);
 
-    int result;
+    BigInt result;
 
     if (name == "ans") {
         result = ans;
@@ -142,15 +164,15 @@ static int resolveOperand(const std::string& text, int ans,const std::map<std::s
     return negative ? -result : result;
 }
 
-int Calculator::evaluate(const std::string& expression){
-    int result = resolveOperand(expression, ans, customVars);
+BigInt Calculator::evaluate(const std::string& expression){
+    BigInt result = resolveOperand(expression, ans, customVars);
 
     ans = result;
 
     return result;
 }
 
-int Calculator::operationHandle(const std::string& num1, char op, const std::string& num2) {
+BigInt Calculator::operationHandle(const std::string& num1, char op, const std::string& num2) {
     if (op == '=') {
         std:: string normalizedName = normalizeName(num1);
 
@@ -163,33 +185,23 @@ int Calculator::operationHandle(const std::string& num1, char op, const std::str
             throw std::invalid_argument("Invalid assignment variable");
         }
 
-        value =resolveOperand(num2, ans, customVars);
+        BigInt assignedvalue =resolveOperand(num2, ans, customVars);
 
-        customVars[normalizedName] = value;
+        customVars[normalizedName] = assignedvalue;
 
-        return value;
+        return assignedvalue;
     }
     left = resolveOperand(num1, ans, customVars);
     right = resolveOperand(num2, ans, customVars);
 
-    int result;
+    BigInt result;
 
     switch (op) {
         case '+': result = left + right; break;
         case '-': result = left - right; break;
         case '*': result = left * right; break;
-        case '%':
-        if (right == 0) {
-            throw std::invalid_argument("Cannot divide by zero");
-        }
-        result = left % right;
-        break;
-        case '/':
-            if (right == 0) {
-                throw std::invalid_argument("Cannot divide by zero");
-            }
-            result = left/right;
-            break;
+        case '%': result = left % right; break;
+        case '/': result = left / right; break;
         default:
             throw std::invalid_argument("Unrecognized operation");
     }
@@ -198,7 +210,7 @@ int Calculator::operationHandle(const std::string& num1, char op, const std::str
     return ans;
 }
 
-int Calculator::getVariable(const std::string& name) const{
+BigInt Calculator::getVariable(const std::string& name) const{
     std::string normalizedName = normalizeName(name);
 
     if (normalizedName == "ans"){
