@@ -239,6 +239,9 @@ public:
 	/// @throws std::length_error If intermediate product storage exceeds container capacity.
 	[[nodiscard]] BigInt operator*(const BigInt& rhs) const;
 
+	///@brief calculates the exact factorial of one BigInt value
+	[[nodiscard]] BigInt factorial() const;
+
 	/// @brief Divides this BigInt by rhs in place, truncating toward zero.
 	/// @param rhs Divisor.
 	/// @pre Both operands are normalized.

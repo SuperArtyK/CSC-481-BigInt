@@ -3,7 +3,6 @@
 #include <iostream>
 #include <regex>
 #include <bigint/bigint.hpp>
-//ToDo: cleanup main.cpp code
 int main(){
     Calculator calc;
     std::string equation;
@@ -20,6 +19,18 @@ int main(){
 
         if (exitCommand(equation)) {
             break;
+        }
+
+        if (std::smatch factorialParts; std::regex_match(equation, factorialParts, factorialFormat))
+        {
+            try {
+                BigInt result = calc.factorialHandle(factorialParts[1].str());
+                std::cout << equation << " = " << result.toStringDec() << std::endl;
+            }
+            catch (const std::exception& error) {
+                std::cout << "ERROR: " << error.what() << std::endl;
+            }
+            continue;
         }
 
         std::string varName;

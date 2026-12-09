@@ -171,6 +171,12 @@ BigInt Calculator::evaluate(const std::string& expression){
 
     return result;
 }
+BigInt Calculator::factorialHandle(const std::string& operand){
+    BigInt value = resolveOperand(operand, ans, customVars);
+    BigInt result = value.factorial();
+    ans = result;
+    return ans;
+}
 
 BigInt Calculator::operationHandle(const std::string& num1, char op, const std::string& num2) {
     if (op == '=') {

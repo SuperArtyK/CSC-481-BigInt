@@ -225,7 +225,23 @@ BigInt BigInt::operator*(const BigInt& rhs) const {
 	result.m_bNegative = negative;
 	return result;
 }
+//--------------------------Factorial----------------------------------
+BigInt BigInt::factorial() const
+{
+	if (isNegative()) {
+		throw std::domain_error(
+			"UNDEFINED"
+		);
+	}
 
+	BigInt result = 1;
+	BigInt current = *this;
+	while (!current.isZero()) {
+		result = result * current;
+		--current;
+	}
+	return result;
+}
 //------------------------Division------------------------------------
 
 void BigInt::validateDivisor(const BigInt& rhs) {

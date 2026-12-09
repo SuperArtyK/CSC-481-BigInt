@@ -8,6 +8,7 @@
 
 //filter through allowed symbols
 inline const std::regex format(R"(^\s*([+-]?(?:[a-zA-Z][a-zA-Z0-9]*|\d+(?:\.\d*)?|\.\d+))\s*([+*%/=-])\s*([+-]?(?:[a-zA-Z][a-zA-Z0-9]*|\d+(?:\.\d*)?|\.\d+))\s*$)");
+inline const std::regex factorialFormat(R"(^\s*([+-]?(?:[a-zA-Z][a-zA-Z0-9]*|\d+))\s*!\s*$)");
 
 bool exitCommand(const std::string& equation);
 bool showVar(const std::string& equation, std::string& varName);
@@ -25,6 +26,7 @@ private:
 public:
     Calculator();
     BigInt operationHandle(const std::string& num1, char op, const std::string& num2);
+    BigInt factorialHandle(const std::string& operand);
     BigInt evaluate(const std::string& expression);
     BigInt getVariable(const std::string& name) const;
     void dumpVars() const;
