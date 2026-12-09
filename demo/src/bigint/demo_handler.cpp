@@ -1,4 +1,5 @@
 #include "bigint/demo_accessors.hpp"
+#include <sstream>
 #include <string>
 #include <iostream>
 #include <algorithm>
@@ -84,12 +85,9 @@ bool dumpVars(const std::string& equation) {
 
 void Calculator::dumpVars() const {
     //Prints ans first by checking if ans exist if not print ans = 0.
-    if (customVars.contains("ans")) {
-        std::cout << "ans = " << customVars.at("ans") << std::endl;
-    } else {
         std::cout << "ans = " << ans << std::endl;
-    }
-    for (const std::pair<const std::string, int>& entry : customVars) {
+
+    for (const std::pair<const std::string, BigInt>& entry : customVars) {
         //Prints other vars besides ans since that was printed first already.
         if (entry.first != "ans") {
             std::cout << entry.first << " = " << entry.second << std::endl;
@@ -98,25 +96,26 @@ void Calculator::dumpVars() const {
 }
 
 //filter through allowed symbols
-static int parseNumber(const std::string& text) {
-    try {
-        std::size_t charactersRead = 0;
-        int value = std::stoi(text, &charactersRead);
-        if (charactersRead != text.size()) {
-            throw std::invalid_argument("Invalid number");
-        }
-        return value;
-    }
-    catch (const std::invalid_argument&) {
-        throw std::invalid_argument("Cannot convert '" + text + "' to a number");
-    }
-    catch (const std::out_of_range&)
+static BigInt parseNumber(const std::string& text) {
+    std::istringstream input(text);
+    BigInt value;
+
+    input >> value;
+
+    if (!input)
     {
-        throw std::out_of_range("Number out of range");
+        throw std::invalid_argument("Cannot convert " + text + " to a number");
     }
+    input >> std::ws;
+
+    if (input.bad()||!input.eof())
+    {
+        throw std::invalid_argument("Invalid number ");
+    }
+    return value;
 }
 
-static int resolveOperand(const std::string& text, int ans,const std::map<std::string, int>& customVars){
+static BigInt resolveOperand(const std::string& text, BigInt ans,const std::map<std::string, BigInt>& customVars){
     bool negative = false;
     std::string name = text;
 
@@ -127,7 +126,7 @@ static int resolveOperand(const std::string& text, int ans,const std::map<std::s
     }
     name = normalizeName(name);
 
-    int result;
+    BigInt result;
 
     if (name == "ans") {
         result = ans;
@@ -142,15 +141,15 @@ static int resolveOperand(const std::string& text, int ans,const std::map<std::s
     return negative ? -result : result;
 }
 
-int Calculator::evaluate(const std::string& expression){
-    int result = resolveOperand(expression, ans, customVars);
+BigInt Calculator::evaluate(const std::string& expression){
+    BigInt result = resolveOperand(expression, ans, customVars);
 
     ans = result;
 
     return result;
 }
 
-int Calculator::operationHandle(const std::string& num1, char op, const std::string& num2) {
+BigInt Calculator::operationHandle(const std::string& num1, char op, const std::string& num2) {
     if (op == '=') {
         std:: string normalizedName = normalizeName(num1);
 
@@ -163,7 +162,7 @@ int Calculator::operationHandle(const std::string& num1, char op, const std::str
             throw std::invalid_argument("Invalid assignment variable");
         }
 
-        value =resolveOperand(num2, ans, customVars);
+        BigInt value =resolveOperand(num2, ans, customVars);
 
         customVars[normalizedName] = value;
 
@@ -172,24 +171,14 @@ int Calculator::operationHandle(const std::string& num1, char op, const std::str
     left = resolveOperand(num1, ans, customVars);
     right = resolveOperand(num2, ans, customVars);
 
-    int result;
+    BigInt result;
 
     switch (op) {
         case '+': result = left + right; break;
         case '-': result = left - right; break;
         case '*': result = left * right; break;
-        case '%':
-        if (right == 0) {
-            throw std::invalid_argument("Cannot divide by zero");
-        }
-        result = left % right;
-        break;
-        case '/':
-            if (right == 0) {
-                throw std::invalid_argument("Cannot divide by zero");
-            }
-            result = left/right;
-            break;
+        case '%': result = left % right; break;
+        case '/': result = left / right; break;
         default:
             throw std::invalid_argument("Unrecognized operation");
     }
@@ -198,7 +187,7 @@ int Calculator::operationHandle(const std::string& num1, char op, const std::str
     return ans;
 }
 
-int Calculator::getVariable(const std::string& name) const{
+BigInt Calculator::getVariable(const std::string& name) const{
     std::string normalizedName = normalizeName(name);
 
     if (normalizedName == "ans"){

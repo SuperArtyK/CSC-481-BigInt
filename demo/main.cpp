@@ -9,7 +9,6 @@ int main(){
     std::string equation;
     std::size_t precision;
     bool pad;
-    int ans = 0;
 
     while (true)
     {
@@ -31,7 +30,7 @@ int main(){
             }
             catch (const std::exception& error)
             {
-                std::cerr << "ERROR:" << error.what() << std::endl;
+                std::cout << "ERROR:" << error.what() << std::endl;
             }
             continue;
         }
@@ -47,26 +46,26 @@ int main(){
         {
             try
             {
-                int value = calc.getVariable(varName);
+                BigInt value = calc.getVariable(varName);
                 std::cout << varName << "=" << value << std::endl;
                 //std::cout << varName << "=" << calc.toStringDec() << std::endl;
 
             }
             catch (const std::exception& error)
             {
-                std::cerr << "ERROR:" << error.what() << std::endl;
+                std::cout << "ERROR:" << error.what() << std::endl;
             }
             continue;
         }
         if (showScientific(equation, varName, precision, pad)) {
             try {
-                int value = calc.getVariable(varName);
+                BigInt value = calc.getVariable(varName);
                 std::cout << varName << "=" << calc.getVariable(varName) << std::endl;
                 //std::cout << varName << "=" << calc.toStringSci(precision, pad) << std::endl;
             }
             catch (const std::exception& error)
             {
-                std::cerr << "ERROR:" << error.what() << std::endl;
+                std::cout << "ERROR:" << error.what() << std::endl;
             }
             continue;
         }
@@ -79,26 +78,29 @@ int main(){
             std::string num2 = parts[3].str();
 
             try {
-                int result = calc.operationHandle(num1, op, num2);
-
-                std::cout << "result: " << result << std::endl;
+                BigInt result = calc.operationHandle(num1, op, num2);
+                if (op == '='){
+                    std::cout << num1 << " = " << result << std::endl;
+                }
+                else{
+                    std::cout << "ans = " << result << std::endl;
+                }
             }
             catch (const std::exception& error) {
-                std::cerr << "ERROR:" << error.what() << std::endl;
+                std::cout << "ERROR:" << error.what() << std::endl;
             }
 
             continue;
         }
 
-        // NEW: Handle standalone literals, unary expressions,
-        // and bare variable references
+        // Handle standalone literals, unary expressions,and bare variable references
         try {
-            int result = calc.evaluate(equation);
+            BigInt result = calc.evaluate(equation);
 
-            std::cout << "result: " << result << std::endl;
+            std::cout << "ans = " << result << std::endl;
         }
         catch (const std::exception& error) {
-            std::cerr << "ERROR:" << error.what() << std::endl;
+            std::cout << "ERROR:" << error.what() << std::endl;
         }
     }
     return 0;

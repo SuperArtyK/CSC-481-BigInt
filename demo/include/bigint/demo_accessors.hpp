@@ -1,6 +1,7 @@
 #ifndef DEMO_ACCESSORS_HPP
 #define DEMO_ACCESSORS_HPP
 
+#include "bigint/bigint.hpp"
 #include <string>
 #include <regex>
 #include <map>
@@ -16,16 +17,16 @@ bool showScientific(const std::string& equation, std::string& varName, std::size
 
 class Calculator {
 private:
-    int ans, value, left, right;
+    BigInt ans, value, left, right;
     std::string varString;
-    std::map<std::string, int> customVars;
+    std::map<std::string, BigInt> customVars;
 
 
 public:
     Calculator();
-    int operationHandle(const std::string& num1, char op, const std::string& num2);
-    int evaluate(const std::string& expression);
-    int getVariable(const std::string& name) const;
+    BigInt operationHandle(const std::string& num1, char op, const std::string& num2);
+    BigInt evaluate(const std::string& expression);
+    BigInt getVariable(const std::string& name) const;
     void dumpVars() const;
 };
 
