@@ -172,25 +172,42 @@ BigInt Calculator::evaluate(const std::string& expression){
     return result;
 }
 
+
 BigInt Calculator::operationHandle(const std::string& num1, char op, const std::string& num2) {
+    if (op == '!') {
+        if (!num2.empty()) {
+            throw std::invalid_argument("Factorial cannot have a second operand");
+        }
+
+        BigInt value = resolveOperand(num1, ans, customVars);
+        ans = value.factorial();
+        return ans;
+    }
+
     if (op == '=') {
-        std:: string normalizedName = normalizeName(num1);
+        std::string normalizedName = normalizeName(num1);
 
         if (normalizedName == "ans"){
             throw std::invalid_argument("Cannot assign to predefined variable 'ans'");
         }
 
-        if (!num1.empty() && (num1[0]== '+'|| num1[0] == '-'))
+        if (!num1.empty() && (num1[0] == '+' || num1[0] == '-'))
         {
             throw std::invalid_argument("Invalid assignment variable");
         }
 
-        BigInt assignedvalue =resolveOperand(num2, ans, customVars);
+        BigInt assignedvalue = resolveOperand(num2, ans, customVars);
 
         customVars[normalizedName] = assignedvalue;
 
         return assignedvalue;
     }
+
+    //catch empty num2 when non-factorial ops used
+    if (num2.empty()) {
+        throw std::invalid_argument("Missing right operand");
+    }
+
     left = resolveOperand(num1, ans, customVars);
     right = resolveOperand(num2, ans, customVars);
 

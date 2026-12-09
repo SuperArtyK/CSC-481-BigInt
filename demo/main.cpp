@@ -3,7 +3,6 @@
 #include <iostream>
 #include <regex>
 #include <bigint/bigint.hpp>
-//ToDo: cleanup main.cpp code
 int main(){
     Calculator calc;
     std::string equation;
@@ -21,7 +20,6 @@ int main(){
         if (exitCommand(equation)) {
             break;
         }
-
         std::string varName;
         if (showVar(equation,varName)) {
             try
