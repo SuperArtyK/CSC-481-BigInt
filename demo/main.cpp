@@ -20,19 +20,6 @@ int main(){
         if (exitCommand(equation)) {
             break;
         }
-
-        if (std::smatch factorialParts; std::regex_match(equation, factorialParts, factorialFormat))
-        {
-            try {
-                BigInt result = calc.factorialHandle(factorialParts[1].str());
-                std::cout << equation << " = " << result << std::endl;
-            }
-            catch (const std::exception& error) {
-                std::cout << "ERROR: " << error.what() << std::endl;
-            }
-            continue;
-        }
-
         std::string varName;
         if (showVar(equation,varName)) {
             try
