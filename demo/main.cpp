@@ -2,7 +2,7 @@
 #include <exception>
 #include <iostream>
 #include <regex>
-
+#include <bigint/bigint.hpp>
 //ToDo: cleanup main.cpp code
 int main(){
     Calculator calc;
@@ -47,8 +47,8 @@ int main(){
             try
             {
                 BigInt value = calc.getVariable(varName);
-                std::cout << varName << "=" << value << std::endl;
-                //std::cout << varName << "=" << calc.toStringDec() << std::endl;
+                //std::cout << varName << "=" << value << std::endl;
+                std::cout << varName << "=" << value.toStringDec() << std::endl;
 
             }
             catch (const std::exception& error)
@@ -60,8 +60,8 @@ int main(){
         if (showScientific(equation, varName, precision, pad)) {
             try {
                 BigInt value = calc.getVariable(varName);
-                std::cout << varName << "=" << calc.getVariable(varName) << std::endl;
-                //std::cout << varName << "=" << calc.toStringSci(precision, pad) << std::endl;
+                //std::cout << varName << "=" << calc.getVariable(varName) << std::endl;
+                std::cout << varName << "=" << value.toStringSci(precision, pad) << std::endl;
             }
             catch (const std::exception& error)
             {
@@ -78,18 +78,20 @@ int main(){
             std::string num2 = parts[3].str();
 
             try {
+                if (op == '=' && !std::regex_match(num1, std::regex(R"([a-zA-Z][a-zA-Z0-9]*)"))) {
+                    throw std::invalid_argument("Invalid assignment variable");
+                }
                 BigInt result = calc.operationHandle(num1, op, num2);
-                if (op == '='){
+                if (op == '=') {
                     std::cout << num1 << " = " << result << std::endl;
                 }
-                else{
+                else {
                     std::cout << "ans = " << result << std::endl;
                 }
             }
             catch (const std::exception& error) {
-                std::cout << "ERROR:" << error.what() << std::endl;
+                std::cout << "ERROR: " << error.what() << std::endl;
             }
-
             continue;
         }
 
