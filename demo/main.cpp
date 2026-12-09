@@ -26,7 +26,7 @@ int main(){
         if (showVar(equation,varName)) {
             try
             {
-                std::cout <<  varName << "=" << calc.getVariable(varName) << std::endl;
+                std::cout <<  varName << " = " << calc.getVariable(varName) << std::endl;
             }
             catch (const std::exception& error)
             {
@@ -48,7 +48,7 @@ int main(){
             {
                 BigInt value = calc.getVariable(varName);
                 //std::cout << varName << "=" << value << std::endl;
-                std::cout << varName << "=" << value.toStringDec() << std::endl;
+                std::cout << varName << " = "  << value.toStringDec() << std::endl;
 
             }
             catch (const std::exception& error)
