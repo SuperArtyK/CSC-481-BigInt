@@ -233,10 +233,17 @@ BigInt BigInt::factorial() const
 			"UNDEFINED"
 		);
 	}
+	if (*this > std::numeric_limits<std::uint64_t>::max()) {
+		throw std::length_error(
+			"Factorial overflow, bigint too big"
+		);
+	}
 
 	BigInt result = 1;
-	BigInt current = *this;
-	while (!current.isZero()) {
+	//BigInt current = *this;
+	std::uint64_t current = toInt<std::uint64_t>().value();
+	//while (!current.isZero()) {
+	while (current) {
 		result = result * current;
 		--current;
 	}
