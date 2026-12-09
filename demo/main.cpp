@@ -61,7 +61,7 @@ int main(){
             if (showScientific(equation, varName, precision, pad)) {
                 BigInt value = calc.getVariable(varName);
 
-                std::cout << varName << " = "<< value.toStringSci(precision, pad) << std::endl;
+                std::cout << varName << " = " << value.toStringSci(precision, pad)<< std::endl;
 
                 continue;
             }
