@@ -11,24 +11,38 @@ namespace bigint {
 	
 	inline BigInt pow(const BigInt& val, const BigInt& exponent) {
 		
-		if (exponent.isNegative()) {
-			return 0;
-		}
-		if (!exponent) {
-			return 1;
-		}
-		if (exponent == 1) {
-			return val;
-		}
-		if (val == 0) {
+		if (!val) {
+			if (exponent.isNegative()) {
+				throw std::domain_error{
+					"Zero to the power of negative values is undefined"
+				};
+			}
+			if (!exponent) {
+				return 1;
+			}
 			return 0;
 		}
 		if (val == 1) {
 			return 1;
 		}
-		if (val == 2) {
-			return val << exponent;
+		if (val == -1) {
+			if (exponent.isOdd()) {
+				return -1;
+			}
+			return 1;
 		}
+		
+		if (exponent.isNegative()) {
+			return 0;
+		}
+		if (!exponent) {
+			return val;
+		}
+		
+		if (val == 2) {
+			return BigInt(1) << exponent;
+		}
+		
 		
 		BigInt x = val, y = 1;
 		BigInt exp = exponent;
@@ -53,6 +67,7 @@ namespace bigint {
 		}
 		return val;
 	}
+	
 	
 	
 }
