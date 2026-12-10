@@ -410,7 +410,14 @@ bigint::DivModResult BigInt::divmod(const BigInt& rhs) const {
 
 BigInt BigInt::operator%(const BigInt& rhs) const {
 	BigInt::validateDivisor(rhs);
-
+	
+	if (rhs == 1) {
+		return 0;
+	}
+	if (rhs == 2) {
+		return this->isOdd();
+	}
+	
 	BigInt remainder;
 
 	this->divide(rhs, nullptr, &remainder);
