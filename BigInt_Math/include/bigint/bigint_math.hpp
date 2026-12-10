@@ -9,7 +9,7 @@
 
 namespace bigint {
 	
-	BigInt pow(const BigInt& val, const BigInt& exponent) {
+	inline BigInt pow(const BigInt& val, const BigInt& exponent) {
 		
 		if (exponent.isNegative()) {
 			return 0;
@@ -44,6 +44,14 @@ namespace bigint {
 		
 		
 		return x*y;
+	}
+	
+	
+	inline BigInt abs(const BigInt& val) {
+		if (val.isNegative()) {
+			return -val;
+		}
+		return val;
 	}
 	
 	
