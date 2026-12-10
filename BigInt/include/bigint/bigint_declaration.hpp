@@ -282,6 +282,12 @@ public:
 	/// @return Stored limb count, including redundant leading zero limbs; may be zero.
 	[[nodiscard]] inline std::size_t getLimbCount() const noexcept;
 
+	/// @brief Returns the maximum supported limb count.
+	/// @return Maximum number of limbs supported by the underlying container.
+	/// @note Does not guarantee that sufficient memory is available.
+	/// @see BigInt::getLimbCount()
+	[[nodiscard]] inline std::size_t getMaxLimbCount() const noexcept;
+
 	/// @brief Counts the decimal digits of the magnitude, excluding the sign.
 	/// @pre The BigInt is normalized.
 	/// @return Exact decimal digit count, or zero if the count
