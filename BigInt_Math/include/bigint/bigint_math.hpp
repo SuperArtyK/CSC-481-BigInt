@@ -187,6 +187,22 @@ namespace bigint {
 
 		return num.getDigitCountExact() - 1;
 	}
+	
+	[[nodiscard]]
+	inline BigInt gcd(BigInt a, BigInt b) {
+		while (!b.isZero()) {
+			BigInt rem = a % b;
+			a = std::move(b);
+			b = std::move(rem);
+		}
+
+		if (a.isNegative()) {
+			a.negate();
+		}
+
+		return a;
+	}
+	
 }
 
 
