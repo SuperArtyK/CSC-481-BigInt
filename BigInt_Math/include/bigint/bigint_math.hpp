@@ -7,6 +7,11 @@
 
 #include "bigint/bigint.hpp"
 #include <stdexcept>
+#include <bit>
+#include <cstdint>
+#include <utility>
+#include <vector>
+
 
 namespace bigint {
 	inline BigInt pow(const BigInt& val, const BigInt& exponent) {
@@ -204,7 +209,7 @@ namespace bigint {
 
 		return num.getDigitCountExact() - 1;
 	}
-	
+
 	[[nodiscard]] inline BigInt gcd(BigInt a, BigInt b) {
 		while (!b.isZero()) {
 			BigInt rem = a % b;
@@ -218,17 +223,17 @@ namespace bigint {
 
 		return a;
 	}
-	
+
 	[[nodiscard]] inline BigInt lcm(const BigInt& a, const BigInt& b) {
 		if (a.isZero() || b.isZero()) {
 			return 0;
 		}
 
 		return bigint::abs(
-			(a / bigint::gcd(a, b)) * b
+			( a / bigint::gcd(a, b) ) * b
 		);
 	}
-	
+
 	[[nodiscard]] inline BigInt log(const BigInt& num, const BigInt& base) {
 		if (!num.isPositive() || base <= 1) {
 			throw std::domain_error{
@@ -257,7 +262,7 @@ namespace bigint {
 			if (powerLimbs >= numLimbs - powerLimbs &&
 				power > num / power) {
 				break;
-				}
+			}
 
 			powers.push_back(power * power);
 		}
@@ -279,7 +284,7 @@ namespace bigint {
 
 		return result;
 	}
-	
+
 	[[nodiscard]] inline BigInt mod(const BigInt& num, const BigInt& modulus) {
 		if (!modulus.isPositive()) {
 			throw std::domain_error{
@@ -295,7 +300,7 @@ namespace bigint {
 
 		return result;
 	}
-	
+
 	[[nodiscard]] inline BigInt fdim(const BigInt& a, const BigInt& b) {
 		if (a <= b) {
 			return 0;
@@ -303,11 +308,11 @@ namespace bigint {
 
 		return a - b;
 	}
-	
+
 	[[nodiscard]] inline BigInt fma(const BigInt& a, const BigInt& b, const BigInt& c) {
 		return a * b + c;
 	}
-	
+
 	[[nodiscard]] inline BigInt copysign(BigInt a, const BigInt& b) {
 		if (a.isNegative() != b.isNegative()) {
 			a.negate();
@@ -315,7 +320,7 @@ namespace bigint {
 
 		return a;
 	}
-	
+
 	[[nodiscard]] inline BigInt exp2(const BigInt& num) {
 		if (num.isNegative()) {
 			return 0;
@@ -323,13 +328,13 @@ namespace bigint {
 
 		return BigInt(1) << num;
 	}
-	
+
 	struct ExtendedGcdResult {
 		BigInt gcd;
 		BigInt x;
 		BigInt y;
 	};
-	
+
 	[[nodiscard]] inline ExtendedGcdResult extendedGcd(BigInt a, BigInt b) {
 		if (a.isZero() && b.isZero()) {
 			return {0, 0, 0};
@@ -383,8 +388,109 @@ namespace bigint {
 			std::move(y0)
 		};
 	}
+
+	struct FibonacciPair {
+		BigInt current;
+		BigInt previous;
+	};
+
+	// Precondition: n is normalised and nonnegative.
+	[[nodiscard]] inline FibonacciPair fibonacciPair(const BigInt& n) {
+		if (n.isZero()) {
+			return {0, 1};
+		}
+
+		BigInt current = 1;
+		BigInt previous = 0;
+
+		bool oddIndex = true;
+
+		const auto advance = [&](const bool bit) {
+			const BigInt a2 = current * current;
+			const BigInt b2 = previous * previous;
+
+			// Cassini's identity:
+			// F(k) * F(k-1) = F(k)^2 - F(k-1)^2 + (-1)^k
+			BigInt cross = a2 - b2;
+
+			if (oddIndex) {
+				--cross;
+			}
+			else {
+				++cross;
+			}
+
+			BigInt even = a2 + cross * 2;
+			BigInt previousOdd = a2 + b2;
+
+			if (bit) {
+				// Advance to (F(2k+1), F(2k)).
+				previousOdd += even;
+
+				current.swap(previousOdd);
+				previous.swap(even);
+			}
+			else {
+				// Advance to (F(2k), F(2k-1)).
+				current.swap(even);
+				previous.swap(previousOdd);
+			}
+
+			oddIndex = bit;
+		};
+
+		// Native integer fast path.
+		if (const auto native = n.toInt<std::uintmax_t>()) {
+			auto bit = std::bit_width(*native) - 1;
+
+			while (bit > 0) {
+				--bit;
+				advance(( ( *native >> bit ) & 1u ) != 0);
+			}
+		}
+		else {
+			// Arbitrary-precision index fallback.
+			BigInt remaining = n;
+			std::vector<bool> bits;
+
+			while (remaining > 1) {
+				bits.push_back(remaining.isOdd());
+				remaining /= 2;
+			}
+
+			for (auto it = bits.rbegin(); it != bits.rend(); ++it) {
+				advance(*it);
+			}
+		}
+
+		return {
+			std::move(current),
+			std::move(previous)
+		};
+	}
 	
+	[[nodiscard]] inline BigInt fibonacci(const BigInt& n) {
+		BigInt result = bigint::fibonacciPair(bigint::abs(n)).current;
+
+		if (n.isNegative() && n.isEven()) {
+			result.negate();
+		}
+
+		return result;
+	}
 	
+	[[nodiscard]] inline BigInt lucas(const BigInt& n) {
+		auto [current, previous] =
+			bigint::fibonacciPair(bigint::abs(n));
+
+		current += previous * 2;
+
+		if (n.isNegative() && n.isOdd()) {
+			current.negate();
+		}
+
+		return current;
+	}
 }
 
 
