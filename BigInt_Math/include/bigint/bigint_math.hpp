@@ -280,7 +280,21 @@ namespace bigint {
 		return result;
 	}
 	
-	
+	[[nodiscard]] inline BigInt mod(const BigInt& num, const BigInt& modulus) {
+		if (!modulus.isPositive()) {
+			throw std::domain_error{
+				"Modulus must be positive"
+			};
+		}
+
+		BigInt result = num % modulus;
+
+		if (result.isNegative()) {
+			result += modulus;
+		}
+
+		return result;
+	}
 }
 
 
