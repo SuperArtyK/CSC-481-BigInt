@@ -34,7 +34,7 @@ namespace bigint {
 			return 0;
 		}
 		if (!exponent) {
-			return val;
+			return 1;
 		}
 
 		if (val == 2) {
