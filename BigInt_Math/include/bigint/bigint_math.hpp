@@ -5,12 +5,10 @@
 #ifndef CSC_481_BIGINT_BIGINT_MATH_HPP
 #define CSC_481_BIGINT_BIGINT_MATH_HPP
 
-#include  "bigint/bigint.hpp"
+#include "bigint/bigint.hpp"
 
 namespace bigint {
-	
 	inline BigInt pow(const BigInt& val, const BigInt& exponent) {
-		
 		if (!val) {
 			if (exponent.isNegative()) {
 				throw std::domain_error{
@@ -31,22 +29,22 @@ namespace bigint {
 			}
 			return 1;
 		}
-		
+
 		if (exponent.isNegative()) {
 			return 0;
 		}
 		if (!exponent) {
 			return val;
 		}
-		
+
 		if (val == 2) {
 			return BigInt(1) << exponent;
 		}
-		
-		
+
+
 		BigInt x = val, y = 1;
 		BigInt exp = exponent;
-		
+
 		while (exp > 1) {
 			if (exp.isOdd()) {
 				y *= x;
@@ -55,20 +53,20 @@ namespace bigint {
 			x *= x;
 			exp /= 2;
 		}
-		
-		
-		return x*y;
+
+
+		return x * y;
 	}
-	
-	
+
+
 	inline BigInt abs(const BigInt& val) {
 		if (val.isNegative()) {
 			return -val;
 		}
 		return val;
 	}
-	
-	
+
+
 	inline BigInt factorial(const BigInt& val) {
 		if (val.isNegative()) {
 			throw std::domain_error{
@@ -76,29 +74,29 @@ namespace bigint {
 			};
 		}
 		const auto facI = val.toInt<std::size_t>();
-		
+
 		if (!facI) {
 			throw std::domain_error{
 				"Factorial value is too large, will overflow!"
 			};
 		}
-		
+
 		BigInt result = 1;
 		for (std::size_t i = facI.value(); i > 1; i--) {
 			result *= i;
 		}
 		return result;
 	}
-	
+
 	inline BigInt gamma(const BigInt& val) {
 		if (val < 0) {
 			throw std::domain_error{
 				"Gamma of 0 or negative values is undefined"
 			};
 		}
-		factorial(val+1);
+		factorial(val + 1);
 	}
-	
+
 	inline BigInt sqrt(const BigInt& num) {
 		if (num.isNegative()) {
 			throw std::domain_error{
@@ -108,34 +106,35 @@ namespace bigint {
 		if (num.isZero() || num == 1) {
 			return num;
 		}
-		
-		BigInt val[2] = { num,0 };
+
+		BigInt val[2] = {num, 0};
 		const BigInt two = 2;
-		
+
 		do {
 			val[1] = val[0];
-			val[0] = (val[0] + num / val[0]) / two;
-		} while (val[0] < val[1]);
-		
-		return val[1];
-	}
-	
-	inline BigInt cbrt(const BigInt& num)  {
-		if (num.isZero() || num == 1 || num == -1) {
-			return num;
+			val[0] = ( val[0] + num / val[0] ) / two;
 		}
-		
-		BigInt val[2] = { num,0 };
-		const BigInt two = 2, three = 3;
-		do {
-			val[1] = val[0];
-			val[0] = (two * val[0] + (num / (val[0] * val[0]))) / three;
-		} while (val[0] < val[1]);
+		while (val[0] < val[1]);
+
 		return val[1];
 	}
 
-	
-	
+	inline BigInt cbrt(const BigInt& num) {
+		if (num.isZero() || num == 1 || num == -1) {
+			return num;
+		}
+
+		BigInt val[2] = {num, 0};
+		const BigInt two = 2, three = 3;
+		do {
+			val[1] = val[0];
+			val[0] = ( two * val[0] + ( num / ( val[0] * val[0] ) ) ) / three;
+		}
+		while (val[0] < val[1]);
+		return val[1];
+	}
+
+
 	inline BigInt root(const BigInt& num, const BigInt& rtNum) {
 		if (rtNum.isNegative()) {
 			return 0;
@@ -154,32 +153,40 @@ namespace bigint {
 		if (rtNum == 3) {
 			return bigint::cbrt(num);
 		}
-		
+
 		if (num.isNegative() && rtNum.isEven()) {
 			throw std::domain_error{
 				"Root of negative number of even order is undefined"
 			};
 		}
-		
+
 		if (num.isZero() || num == 1) {
 			return num;
 		}
-		
-		
+
+
 		const BigInt rtMinusOne = rtNum - 1;
-		BigInt val[2] = { num,0 };
-		
+		BigInt val[2] = {num, 0};
+
 		do {
 			val[1] = val[0];
-			val[0] = (rtMinusOne * val[0] + (num / bigint::pow(val[0], rtMinusOne))) / rtNum;
-			
-		} while (val[0] < val[1]);
-		
-		
+			val[0] = ( rtMinusOne * val[0] + ( num / bigint::pow(val[0], rtMinusOne) ) ) / rtNum;
+		}
+		while (val[0] < val[1]);
+
+
 		return val[1];
 	}
 
-	
+	BigInt log10(const BigInt& num) {
+		if (num.isNegative() || num.isZero()) {
+			throw std::domain_error(
+				"Logarithm requires a positive argument"
+			);
+		}
+
+		return num.getDigitCountExact() - 1;
+	}
 }
 
 
