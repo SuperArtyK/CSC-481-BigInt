@@ -75,7 +75,7 @@ namespace bigint {
 		}
 		const auto facI = val.toInt<std::size_t>();
 
-		if (!facI) {
+		if (!facI || facI.value() > MAX_LIMB_COUNT_ESTIMATE) {
 			throw std::domain_error{
 				"Factorial value is too large, will overflow!"
 			};
