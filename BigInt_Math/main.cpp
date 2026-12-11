@@ -4,7 +4,9 @@
 
 int main() {
     std::cout << "Hello from BigInt_Math!\n";
-    std::cout << bigint::pow(2,16384)<<NLC;
+    std::cout << bigint::factorial(5)<<NLC;
+    std::deque<limb_t> a;
+    std::cout <<a.max_size()<<NLC;
     
     
     

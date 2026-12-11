@@ -69,6 +69,27 @@ namespace bigint {
 	}
 	
 	
+	inline BigInt factorial(const BigInt& val) {
+		if (val.isNegative()) {
+			throw std::domain_error{
+				"Factorial of negative values is undefined"
+			};
+		}
+		const auto facI = val.toInt<std::size_t>();
+		
+		if (!facI) {
+			throw std::domain_error{
+				"Factorial value is too large, will overflow!"
+			};
+		}
+		
+		BigInt result = 1;
+		for (std::size_t i = facI.value(); i > 1; i--) {
+			result *= i;
+		}
+		return result;
+	}
+	
 	
 }
 

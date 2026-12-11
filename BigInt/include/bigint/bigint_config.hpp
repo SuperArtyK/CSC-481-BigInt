@@ -77,4 +77,8 @@ constexpr limb_t STORAGE_MASK = powersOf10[LIMB_DIGITS];
 /// @see STORAGE_MASK
 constexpr limb_t STORAGE_MAX = STORAGE_MASK - 1;
 
+inline constexpr std::size_t MAX_LIMB_COUNT_ESTIMATE = std::numeric_limits<std::size_t>::max() / sizeof(limb_t);
+
+
+
 #endif //CSC_481_BIGINT_BIGINT_CONFIG_HPP
