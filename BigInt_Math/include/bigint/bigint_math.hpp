@@ -90,6 +90,15 @@ namespace bigint {
 		return result;
 	}
 	
+	inline BigInt gamma(const BigInt& val) {
+		if (val < 0) {
+			throw std::domain_error{
+				"Gamma of 0 or negative values is undefined"
+			};
+		}
+		factorial(val+1);
+	}
+	
 	
 }
 
