@@ -316,6 +316,14 @@ namespace bigint {
 		return a;
 	}
 	
+	[[nodiscard]] inline BigInt exp2(const BigInt& num) {
+		if (num.isNegative()) {
+			return 0;
+		}
+
+		return BigInt(1) << num;
+	}
+	
 }
 
 
