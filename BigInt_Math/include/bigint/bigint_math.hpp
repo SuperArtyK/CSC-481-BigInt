@@ -188,8 +188,7 @@ namespace bigint {
 		return num.getDigitCountExact() - 1;
 	}
 	
-	[[nodiscard]]
-	inline BigInt gcd(BigInt a, BigInt b) {
+	[[nodiscard]] inline BigInt gcd(BigInt a, BigInt b) {
 		while (!b.isZero()) {
 			BigInt rem = a % b;
 			a = std::move(b);
@@ -201,6 +200,16 @@ namespace bigint {
 		}
 
 		return a;
+	}
+	
+	[[nodiscard]] inline BigInt lcm(const BigInt& a, const BigInt& b) {
+		if (a.isZero() || b.isZero()) {
+			return 0;
+		}
+
+		return bigint::abs(
+			(a / bigint::gcd(a, b)) * b
+		);
 	}
 	
 }
