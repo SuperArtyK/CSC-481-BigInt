@@ -295,6 +295,15 @@ namespace bigint {
 
 		return result;
 	}
+	
+	[[nodiscard]] inline BigInt fdim(const BigInt& a, const BigInt& b) {
+		if (a <= b) {
+			return 0;
+		}
+
+		return a - b;
+	}
+	
 }
 
 
