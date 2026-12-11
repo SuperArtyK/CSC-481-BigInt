@@ -89,12 +89,12 @@ namespace bigint {
 	}
 
 	inline BigInt gamma(const BigInt& val) {
-		if (val < 0) {
+		if (!val.isPositive()) {
 			throw std::domain_error{
 				"Gamma of 0 or negative values is undefined"
 			};
 		}
-		factorial(val + 1);
+		return factorial(val + 1);
 	}
 
 	inline BigInt sqrt(const BigInt& num) {
