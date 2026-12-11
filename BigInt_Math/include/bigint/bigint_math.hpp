@@ -229,6 +229,58 @@ namespace bigint {
 		);
 	}
 	
+	[[nodiscard]] inline BigInt log(const BigInt& num, const BigInt& base) {
+		if (!num.isPositive() || base <= 1) {
+			throw std::domain_error{
+				"Logarithm requires a positive argument and a base greater than one"
+			};
+		}
+		if (base == 10) {
+			return bigint::log10(num);
+		}
+		if (num < base) {
+			return 0;
+		}
+
+		// Build successive powers base^(2^i),
+		// never exceeding num.
+		std::deque<BigInt> powers;
+		powers.push_back(base);
+		const auto numLimbs = num.getLimbCount();
+
+		while (true) {
+			const BigInt& power = powers.back();
+			const auto powerLimbs = power.getLimbCount();
+
+			// Only divide when the limb counts cannot
+			// guarantee that the square fits.
+			if (powerLimbs >= numLimbs - powerLimbs &&
+				power > num / power) {
+				break;
+				}
+
+			powers.push_back(power * power);
+		}
+
+		// Extract exponent bits from most to least significant.
+		BigInt remaining = num;
+		BigInt result = 0;
+
+		while (!powers.empty()) {
+			result *= 2;
+
+			if (remaining >= powers.back()) {
+				remaining /= powers.back();
+				++result;
+			}
+
+			powers.pop_back();
+		}
+
+		return result;
+	}
+	
+	
 }
 
 
