@@ -1,4 +1,5 @@
 #include "bigint/demo_accessors.hpp"
+#include "bigint/bigint_math.hpp"
 #include <sstream>
 #include <string>
 #include <iostream>
@@ -180,7 +181,7 @@ BigInt Calculator::operationHandle(const std::string& num1, char op, const std::
         }
 
         BigInt value = resolveOperand(num1, ans, customVars);
-        ans = value.factorial();
+        ans = bigint::factorial(value);
         return ans;
     }
 
