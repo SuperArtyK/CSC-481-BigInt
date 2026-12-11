@@ -324,6 +324,67 @@ namespace bigint {
 		return BigInt(1) << num;
 	}
 	
+	struct ExtendedGcdResult {
+		BigInt gcd;
+		BigInt x;
+		BigInt y;
+	};
+	
+	[[nodiscard]] inline ExtendedGcdResult extendedGcd(BigInt a, BigInt b) {
+		if (a.isZero() && b.isZero()) {
+			return {0, 0, 0};
+		}
+
+		const bool negativeA = a.isNegative();
+		const bool negativeB = b.isNegative();
+
+		if (negativeA) {
+			a.negate();
+		}
+		if (negativeB) {
+			b.negate();
+		}
+
+		BigInt x0 = 1, x1 = 0;
+		BigInt y0 = 0, y1 = 1;
+
+		while (!b.isZero()) {
+			auto [quotient, remainder] = a.divmod(b);
+
+			// The current b already contains the GCD.
+			// Avoid calculating coefficients for a zero remainder.
+			if (remainder.isZero()) {
+				a.swap(b);
+				x0.swap(x1);
+				y0.swap(y1);
+				break;
+			}
+
+			a.swap(b);
+			b.swap(remainder);
+
+			x0 -= quotient * x1;
+			x0.swap(x1);
+
+			y0 -= quotient * y1;
+			y0.swap(y1);
+		}
+
+		if (negativeA) {
+			x0.negate();
+		}
+		if (negativeB) {
+			y0.negate();
+		}
+
+		return {
+			std::move(a),
+			std::move(x0),
+			std::move(y0)
+		};
+	}
+	
+	
 }
 
 
