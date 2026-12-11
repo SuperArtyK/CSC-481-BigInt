@@ -308,6 +308,14 @@ namespace bigint {
 		return a * b + c;
 	}
 	
+	[[nodiscard]] inline BigInt copysign(BigInt a, const BigInt& b) {
+		if (a.isNegative() != b.isNegative()) {
+			a.negate();
+		}
+
+		return a;
+	}
+	
 }
 
 
