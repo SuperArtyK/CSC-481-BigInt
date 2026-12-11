@@ -99,6 +99,34 @@ namespace bigint {
 		factorial(val+1);
 	}
 	
+	inline BigInt sqrt(const BigInt& num) {
+		if (num < 0) {
+			throw std::domain_error{
+				"Square root of negative values is undefined"
+			};
+		}
+		
+		BigInt val[2] = { num,0 };
+		const BigInt two = 2;
+		
+		do {
+			val[1] = val[0];
+			val[0] = (val[0] + num / val[0]) / two;
+		} while (val[1] > val[0]);
+		
+		/*
+		while (val[0] != val[1]) {
+		//while (val[0] > val[1]) {
+			val[1] = val[0];
+			val[0] = (val[0] + num / val[0]) / two;
+			if (val[1] < val[0]) {
+				break;
+			}
+		}
+		*/
+		return val[1];
+	}
+
 	
 }
 
