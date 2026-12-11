@@ -6,6 +6,7 @@
 #define CSC_481_BIGINT_BIGINT_MATH_HPP
 
 #include "bigint/bigint.hpp"
+#include <stdexcept>
 
 namespace bigint {
 	inline BigInt pow(const BigInt& val, const BigInt& exponent) {
@@ -94,7 +95,7 @@ namespace bigint {
 				"Gamma of 0 or negative values is undefined"
 			};
 		}
-		return factorial(val + 1);
+		return factorial(val - 1);
 	}
 
 	inline BigInt sqrt(const BigInt& num) {
@@ -123,6 +124,9 @@ namespace bigint {
 		if (num.isZero() || num == 1 || num == -1) {
 			return num;
 		}
+		if (num.isNegative()) {
+			return -bigint::cbrt(-num);
+		}
 
 		BigInt val[2] = {num, 0};
 		const BigInt two = 2, three = 3;
@@ -136,13 +140,26 @@ namespace bigint {
 
 
 	inline BigInt root(const BigInt& num, const BigInt& rtNum) {
-		if (rtNum.isNegative()) {
-			return 0;
-		}
 		if (rtNum.isZero()) {
 			throw std::domain_error{
 				"Root of order 0 is undefined"
 			};
+		}
+		if (num.isNegative() && rtNum.isEven()) {
+			throw std::domain_error{
+				"Root of negative number of even order is undefined"
+			};
+		}
+		if (rtNum.isNegative()) {
+			if (num.isZero()) {
+				throw std::domain_error{
+					"Root of zero of negative order is undefined"
+				};
+			}
+			if (num == 1 || num == -1) {
+				return num;
+			}
+			return 0;
 		}
 		if (rtNum == 1) {
 			return num;
@@ -153,17 +170,17 @@ namespace bigint {
 		if (rtNum == 3) {
 			return bigint::cbrt(num);
 		}
-
-		if (num.isNegative() && rtNum.isEven()) {
-			throw std::domain_error{
-				"Root of negative number of even order is undefined"
-			};
+		if (num.isNegative()) {
+			return -bigint::root(-num, rtNum);
 		}
-
 		if (num.isZero() || num == 1) {
 			return num;
 		}
 
+		// A d-digit positive integer is smaller than 2^(4*d).
+		if (rtNum >= num.getDigitCountExact() * 4) {
+			return 1;
+		}
 
 		const BigInt rtMinusOne = rtNum - 1;
 		BigInt val[2] = {num, 0};
@@ -178,7 +195,7 @@ namespace bigint {
 		return val[1];
 	}
 
-	BigInt log10(const BigInt& num) {
+	[[nodiscard]] inline BigInt log10(const BigInt& num) {
 		if (num.isNegative() || num.isZero()) {
 			throw std::domain_error(
 				"Logarithm requires a positive argument"

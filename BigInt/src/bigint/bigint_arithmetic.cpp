@@ -392,7 +392,10 @@ BigInt BigInt::operator%(const BigInt& rhs) const {
 		return 0;
 	}
 	if (rhs == 2) {
-		return this->isOdd();
+		if (this->isEven()) {
+			return 0;
+		}
+		return this->isNegative() ? -1 : 1;
 	}
 	
 	BigInt remainder;
