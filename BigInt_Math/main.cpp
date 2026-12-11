@@ -4,7 +4,7 @@
 
 int main() {
     std::cout << "Hello from BigInt_Math!\n";
-    std::cout << bigint::root(bigint::pow(3,3), 3)<<NLC;
+    std::cout << bigint::cbrt(bigint::pow(3,3))<<NLC;
     
     
     

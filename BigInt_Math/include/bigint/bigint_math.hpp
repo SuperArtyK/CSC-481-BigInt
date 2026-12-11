@@ -120,7 +120,23 @@ namespace bigint {
 		return val[1];
 	}
 	
-	inline BigInt root(const BigInt& num, const BigInt& rtNum) noexcept {
+	inline BigInt cbrt(const BigInt& num)  {
+		if (num.isZero() || num == 1 || num == -1) {
+			return num;
+		}
+		
+		BigInt val[2] = { num,0 };
+		const BigInt two = 2, three = 3;
+		do {
+			val[1] = val[0];
+			val[0] = (two * val[0] + (num / (val[0] * val[0]))) / three;
+		} while (val[0] < val[1]);
+		return val[1];
+	}
+
+	
+	
+	inline BigInt root(const BigInt& num, const BigInt& rtNum) {
 		if (rtNum.isNegative()) {
 			return 0;
 		}
@@ -135,6 +151,10 @@ namespace bigint {
 		if (rtNum == 2) {
 			return bigint::sqrt(num);
 		}
+		if (rtNum == 3) {
+			return bigint::cbrt(num);
+		}
+		
 		if (num.isNegative() && rtNum.isEven()) {
 			throw std::domain_error{
 				"Root of negative number of even order is undefined"
