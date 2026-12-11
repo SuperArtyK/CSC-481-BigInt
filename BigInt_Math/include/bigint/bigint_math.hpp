@@ -100,10 +100,13 @@ namespace bigint {
 	}
 	
 	inline BigInt sqrt(const BigInt& num) {
-		if (num < 0) {
+		if (num.isNegative()) {
 			throw std::domain_error{
 				"Square root of negative values is undefined"
 			};
+		}
+		if (num.isZero() || num == 1) {
+			return num;
 		}
 		
 		BigInt val[2] = { num,0 };
@@ -112,18 +115,47 @@ namespace bigint {
 		do {
 			val[1] = val[0];
 			val[0] = (val[0] + num / val[0]) / two;
-		} while (val[1] > val[0]);
+		} while (val[0] < val[1]);
 		
-		/*
-		while (val[0] != val[1]) {
-		//while (val[0] > val[1]) {
-			val[1] = val[0];
-			val[0] = (val[0] + num / val[0]) / two;
-			if (val[1] < val[0]) {
-				break;
-			}
+		return val[1];
+	}
+	
+	inline BigInt root(const BigInt& num, const BigInt& rtNum) noexcept {
+		if (rtNum.isNegative()) {
+			return 0;
 		}
-		*/
+		if (rtNum.isZero()) {
+			throw std::domain_error{
+				"Root of order 0 is undefined"
+			};
+		}
+		if (rtNum == 1) {
+			return num;
+		}
+		if (rtNum == 2) {
+			return bigint::sqrt(num);
+		}
+		if (num.isNegative() && rtNum.isEven()) {
+			throw std::domain_error{
+				"Root of negative number of even order is undefined"
+			};
+		}
+		
+		if (num.isZero() || num == 1) {
+			return num;
+		}
+		
+		
+		const BigInt rtMinusOne = rtNum - 1;
+		BigInt val[2] = { num,0 };
+		
+		do {
+			val[1] = val[0];
+			val[0] = (rtMinusOne * val[0] + (num / bigint::pow(val[0], rtMinusOne))) / rtNum;
+			
+		} while (val[0] < val[1]);
+		
+		
 		return val[1];
 	}
 
