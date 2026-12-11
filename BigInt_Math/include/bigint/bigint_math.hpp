@@ -304,6 +304,10 @@ namespace bigint {
 		return a - b;
 	}
 	
+	[[nodiscard]] inline BigInt fma(const BigInt& a, const BigInt& b, const BigInt& c) {
+		return a * b + c;
+	}
+	
 }
 
 
