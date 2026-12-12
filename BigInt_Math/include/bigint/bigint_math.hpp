@@ -12,7 +12,8 @@
 #include <utility>
 #include <vector>
 #include <optional>
-
+#include <array>
+#include <cstddef>
 
 namespace bigint {
 	inline BigInt pow(const BigInt& val, const BigInt& exponent) {
@@ -648,6 +649,62 @@ namespace bigint {
 
 		return bigint::sqrt(a * a + b * b + c * c);
 	}
+	
+	namespace detail {
+
+		template<std::size_t Modulus, unsigned int Order>
+		consteval auto makePowerResidueTable() {
+			static_assert(Modulus >= 2);
+			static_assert(Modulus <= (limb_t{1} << 32));
+			static_assert(STORAGE_MASK % Modulus == 0);
+			static_assert(Order >= 2);
+
+			std::array<bool, Modulus> table{};
+
+			for (limb_t base = 0; base < Modulus; ++base) {
+				limb_t residue = 1;
+
+				for (unsigned int i = 0; i < Order; ++i) {
+					residue = (residue * base) % Modulus;
+				}
+
+				table[residue] = true;
+			}
+
+			return table;
+		}
+
+		template<unsigned int Order>
+		[[nodiscard]] inline bool hasPowerResidue(const BigInt& num) {
+			static constexpr auto residues256 = makePowerResidueTable<256, Order>();
+
+			static constexpr auto residues100 = makePowerResidueTable<100, Order>();
+
+			const limb_t low = num.getFirstLimb();
+
+			return residues256[low % 256] && residues100[low % 100];
+		}
+
+	}
+	
+	[[nodiscard]] inline bool isPerfectSquare( const BigInt& num) {
+		if (num.isNegative()) {
+			return false;
+		}
+
+		if (num.isZero() || num == 1) {
+			return true;
+		}
+
+		if (!detail::hasPowerResidue<2>(num)) {
+			return false;
+		}
+
+		const BigInt candidate = bigint::sqrt(num);
+
+		return candidate * candidate == num;
+	}
+	
 	
 }
 
