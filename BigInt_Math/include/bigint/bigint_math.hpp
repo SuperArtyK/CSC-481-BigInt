@@ -624,6 +624,30 @@ namespace bigint {
 		return bigint::gcd(a, b) == 1;
 	}
 	
+	[[nodiscard]] inline BigInt hypot(const BigInt& a, const BigInt& b) {
+		if (a.isZero()) {
+			return bigint::abs(b);
+		}
+		if (b.isZero()) {
+			return bigint::abs(a);
+		}
+
+		return bigint::sqrt(a * a + b * b);
+	}
+	
+	[[nodiscard]] inline BigInt hypot(const BigInt& a, const BigInt& b, const BigInt& c) {
+		if (a.isZero()) {
+			return bigint::hypot(b, c);
+		}
+		if (b.isZero()) {
+			return bigint::hypot(a, c);
+		}
+		if (c.isZero()) {
+			return bigint::hypot(a, b);
+		}
+
+		return bigint::sqrt(a * a + b * b + c * c);
+	}
 	
 }
 
