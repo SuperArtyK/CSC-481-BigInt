@@ -491,6 +491,34 @@ namespace bigint {
 
 		return current;
 	}
+	
+	[[nodiscard]] inline BigInt exp10(const BigInt& num) {
+		if (num.isNegative()) {
+			return 0;
+		}
+
+		const auto [quotient, remainder] = num.divmod(LIMB_DIGITS);
+		const auto index = quotient.toInt<std::size_t>();
+
+		BigInt result = 0;
+
+		if (!index || *index >= result.getMaxLimbCount()) {
+			throw std::length_error{
+				"Decimal exponentiation exceeds maximum limb storage capacity"
+			};
+		}
+
+		const limb_t value = powersOf10[remainder.getFirstLimb()];
+
+		if (!result.setLimb(*index, value)) {
+			throw std::logic_error{
+				"Invalid limb value during decimal exponentiation"
+			};
+		}
+
+		return result;
+	}
+	
 }
 
 
