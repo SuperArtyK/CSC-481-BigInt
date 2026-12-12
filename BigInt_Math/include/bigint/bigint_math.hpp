@@ -920,6 +920,31 @@ namespace bigint {
 	}
 	
 	
+	[[nodiscard]] inline BigInt modInverse(const BigInt& num,const BigInt& modulus) {
+		if (!modulus.isPositive()) {
+			throw std::domain_error{
+				"Modulus must be positive"
+			};
+		}
+
+		if (modulus == 1) {
+			return 0;
+		}
+
+		const auto result = bigint::extendedGcd(
+			bigint::mod(num, modulus),
+			modulus
+		);
+
+		if (result.gcd != 1) {
+			throw std::domain_error{
+				"Modular inverse does not exist"
+			};
+		}
+
+		return bigint::mod(result.x, modulus);
+	}
+	
 }
 
 
