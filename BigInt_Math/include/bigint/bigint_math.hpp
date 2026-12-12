@@ -519,6 +519,33 @@ namespace bigint {
 		return result;
 	}
 	
+	[[nodiscard]] inline bool isPowerOfTwo(const BigInt& num) {
+		if (!num.isPositive()) {
+			return false;
+		}
+
+		if (const auto native = num.toInt<std::uintmax_t>()) {
+			return std::has_single_bit(*native);
+		}
+
+		constexpr auto chunkBits = std::countr_zero(STORAGE_MASK);
+		constexpr limb_t chunkBase = limb_t{1} << chunkBits;
+
+		BigInt remaining = num;
+
+		while (true) {
+			if (remaining.getFirstLimb() % chunkBase != 0) {
+				return false;
+			}
+
+			remaining >>= chunkBits;
+
+			if (const auto native = remaining.toInt<std::uintmax_t>()) {
+				return std::has_single_bit(*native);
+			}
+		}
+	}
+	
 }
 
 
