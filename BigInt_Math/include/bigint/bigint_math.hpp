@@ -11,6 +11,7 @@
 #include <cstdint>
 #include <utility>
 #include <vector>
+#include <optional>
 
 
 namespace bigint {
@@ -64,6 +65,83 @@ namespace bigint {
 		return x * y;
 	}
 
+	[[nodiscard]] inline std::optional<BigInt> powBounded(BigInt base, BigInt exponent, const BigInt& limit) {
+		if (base.isNegative() ||
+			exponent.isNegative() ||
+			limit.isNegative()) {
+			throw std::domain_error{
+				"Bounded exponentiation requires nonnegative arguments"
+			};
+			}
+
+		if (exponent.isZero()) {
+			if (limit.isZero()) {
+				return std::nullopt;
+			}
+			return BigInt(1);
+		}
+
+		if (base.isZero()) {
+			return BigInt(0);
+		}
+
+		if (base > limit) {
+			return std::nullopt;
+		}
+
+		if (base == 1) {
+			return BigInt(1);
+		}
+
+		const auto limitLimbs = limit.getLimbCount();
+
+		// Both operands must be positive and no greater than limit.
+		const auto exceedsLimit = [&](const BigInt& a, const BigInt& b) {
+			if (a == 1 || b == 1) {
+				return false;
+			}
+
+			const auto aLimbs = a.getLimbCount();
+			const auto bLimbs = b.getLimbCount();
+			const auto remainingLimbs = limitLimbs - bLimbs;
+
+			if (aLimbs < remainingLimbs) {
+				return false;
+			}
+
+			if (aLimbs - 1 > remainingLimbs) {
+				return true;
+			}
+
+			return a > limit / b;
+		};
+
+		BigInt result = 1;
+
+		while (!exponent.isZero()) {
+			if (exponent.isOdd()) {
+				if (exceedsLimit(result, base)) {
+					return std::nullopt;
+				}
+
+				result *= base;
+			}
+
+			exponent >>= 1;
+
+			if (exponent.isZero()) {
+				break;
+			}
+
+			if (exceedsLimit(base, base)) {
+				return std::nullopt;
+			}
+
+			base *= base;
+		}
+
+		return result;
+	}
 
 	inline BigInt abs(const BigInt& val) {
 		if (val.isNegative()) {
@@ -103,101 +181,93 @@ namespace bigint {
 		return factorial(val - 1);
 	}
 
-	inline BigInt sqrt(const BigInt& num) {
-		if (num.isNegative()) {
-			throw std::domain_error{
-				"Square root of negative values is undefined"
-			};
-		}
-		if (num.isZero() || num == 1) {
-			return num;
-		}
-
-		BigInt val[2] = {num, 0};
-		const BigInt two = 2;
-
-		do {
-			val[1] = val[0];
-			val[0] = ( val[0] + num / val[0] ) / two;
-		}
-		while (val[0] < val[1]);
-
-		return val[1];
-	}
-
-	inline BigInt cbrt(const BigInt& num) {
-		if (num.isZero() || num == 1 || num == -1) {
-			return num;
-		}
-		if (num.isNegative()) {
-			return -bigint::cbrt(-num);
-		}
-
-		BigInt val[2] = {num, 0};
-		const BigInt two = 2, three = 3;
-		do {
-			val[1] = val[0];
-			val[0] = ( two * val[0] + ( num / ( val[0] * val[0] ) ) ) / three;
-		}
-		while (val[0] < val[1]);
-		return val[1];
-	}
-
-
-	inline BigInt root(const BigInt& num, const BigInt& rtNum) {
-		if (rtNum.isZero()) {
+	[[nodiscard]] inline BigInt root(const BigInt& num, const BigInt& order) {
+		if (order.isZero()) {
 			throw std::domain_error{
 				"Root of order 0 is undefined"
 			};
 		}
-		if (num.isNegative() && rtNum.isEven()) {
+
+		if (num.isNegative() && order.isEven()) {
 			throw std::domain_error{
 				"Root of negative number of even order is undefined"
 			};
 		}
-		if (rtNum.isNegative()) {
+
+		if (order.isNegative()) {
 			if (num.isZero()) {
 				throw std::domain_error{
 					"Root of zero of negative order is undefined"
 				};
 			}
+
 			if (num == 1 || num == -1) {
 				return num;
 			}
+
 			return 0;
 		}
-		if (rtNum == 1) {
+
+		if (order == 1) {
 			return num;
 		}
-		if (rtNum == 2) {
-			return bigint::sqrt(num);
-		}
-		if (rtNum == 3) {
-			return bigint::cbrt(num);
-		}
+
 		if (num.isNegative()) {
-			return -bigint::root(-num, rtNum);
+			return -bigint::root(-num, order);
 		}
+
 		if (num.isZero() || num == 1) {
 			return num;
 		}
 
-		// A d-digit positive integer is smaller than 2^(4*d).
-		if (rtNum >= num.getDigitCountExact() * 4) {
+		const BigInt digits = num.getDigitCountExact();
+
+		// Since num < 10^digits < 2^(4*digits),
+		// sufficiently large root orders produce 1.
+		if (order >= digits * 4) {
 			return 1;
 		}
 
-		const BigInt rtMinusOne = rtNum - 1;
-		BigInt val[2] = {num, 0};
+		BigInt current = bigint::exp10(
+			(digits - 1) / order + 1
+		);
 
-		do {
-			val[1] = val[0];
-			val[0] = ( rtMinusOne * val[0] + ( num / bigint::pow(val[0], rtMinusOne) ) ) / rtNum;
+		const BigInt orderMinusOne = order - 1;
+		const bool squareRoot = order == 2;
+
+		while (true) {
+			BigInt quotient = 0;
+
+			if (squareRoot) {
+				quotient = num / current;
+			}
+			else if (const auto denominator =
+						 bigint::powBounded(
+							 current, orderMinusOne, num
+						 )) {
+				quotient = num / *denominator;
+						 }
+
+			if (quotient >= current) {
+				return current;
+			}
+
+			current -= (current - quotient - 1) / order + 1;
 		}
-		while (val[0] < val[1]);
+	}
+	
+	[[nodiscard]] inline BigInt sqrt(const BigInt& num) {
+		if (num.isNegative()) {
+			throw std::domain_error{
+				"Square root of negative values is undefined"
+			};
+		}
 
-
-		return val[1];
+		return bigint::root(num, 2);
+	}
+	
+	[[nodiscard]] inline BigInt cbrt(const BigInt& num) {
+		return bigint::root(num, 3);
 	}
 
 	[[nodiscard]] inline BigInt log10(const BigInt& num) {
