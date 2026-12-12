@@ -760,6 +760,56 @@ namespace bigint {
 		return power.has_value() && *power == magnitude;
 	}
 	
+	[[nodiscard]] inline BigInt binomial(const BigInt& n, BigInt k) {
+		if (n.isNegative() || k.isNegative()) {
+			throw std::domain_error{
+				"Binomial coefficients require nonnegative arguments"
+			};
+		}
+
+		if (k > n) {
+			return 0;
+		}
+
+		BigInt numerator = n - k;
+
+		// Apply symmetry while preserving numerator = n - k.
+		if (k > numerator) {
+			k.swap(numerator);
+		}
+
+		if (k.isZero()) {
+			return 1;
+		}
+
+		// First recurrence term has denominator 1.
+		++numerator;
+		BigInt result = numerator;
+
+		for (BigInt i = 2; i <= k; ++i) {
+			++numerator;
+
+			const BigInt common = bigint::gcd(numerator, i);
+
+			if (common == 1) {
+				result /= i;
+				result *= numerator;
+			}
+			else {
+				const BigInt denominator = i / common;
+
+				if (denominator != 1) {
+					result /= denominator;
+				}
+
+				result *= numerator / common;
+			}
+		}
+
+		return result;
+	}
+	
+	
 }
 
 
