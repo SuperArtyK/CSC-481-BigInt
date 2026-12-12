@@ -853,6 +853,72 @@ namespace bigint {
 		return result;
 	}
 	
+	[[nodiscard]] inline BigInt mulmod(const BigInt& a, const BigInt& b, const BigInt& modulus) {
+		if (!modulus.isPositive()) {
+			throw std::domain_error{
+				"Modulus must be positive"
+			};
+		}
+
+		if (modulus == 1) {
+			return 0;
+		}
+
+		BigInt left = bigint::mod(a, modulus);
+		BigInt right = bigint::mod(b, modulus);
+
+		if (left.isZero() || right.isZero()) {
+			return 0;
+		}
+
+		if (left == 1) {
+			return right;
+		}
+		if (right == 1) {
+			return left;
+		}
+
+		const auto maxProductLimbs = std::min(
+			left.getMaxLimbCount(),
+			std::vector<limb_t>{}.max_size()
+		);
+
+		const auto leftLimbs = left.getLimbCount();
+		const auto rightLimbs = right.getLimbCount();
+
+		// Prefer ordinary multiplication when its workspace fits.
+		if (leftLimbs <= maxProductLimbs &&
+			rightLimbs <= maxProductLimbs - leftLimbs) {
+			return bigint::mod(left * right, modulus);
+			}
+
+		// Use the smaller operand as the binary multiplier.
+		if (left < right) {
+			left.swap(right);
+		}
+
+		BigInt result = 0;
+
+		// Bounded double-and-add fallback.
+		while (!right.isZero()) {
+			if (right.isOdd()) {
+				result = detail::addmodReduced(
+					result, left, modulus
+				);
+			}
+
+			right >>= 1;
+
+			if (!right.isZero()) {
+				left = detail::addmodReduced(
+					left, left, modulus
+				);
+			}
+		}
+
+		return result;
+	}
+	
 	
 }
 
