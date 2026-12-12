@@ -719,6 +719,47 @@ namespace bigint {
 		return candidate * candidate * candidate == num;
 	}
 	
+	[[nodiscard]] inline bool isPerfectPower(const BigInt& num, const BigInt& order) {
+		if (order <= 1) {
+			throw std::domain_error{
+				"Perfect power detection requires an order of at least two"
+			};
+		}
+
+		if (num.isNegative() && order.isEven()) {
+			return false;
+		}
+
+		if (order == 2) {
+			return bigint::isPerfectSquare(num);
+		}
+
+		if (order == 3) {
+			return bigint::isPerfectCube(num);
+		}
+
+		if (num.isZero() || num == 1 || num == -1) {
+			return true;
+		}
+
+		// A nontrivial perfect power must have a base
+		// magnitude of at least two.
+		if (order >= num.getDigitCountExact() * 4) {
+			return false;
+		}
+
+		const BigInt magnitude = bigint::abs(num);
+		const BigInt candidate = bigint::root(magnitude, order);
+
+		if (candidate == 1) {
+			return false;
+		}
+
+		const auto power = bigint::powBounded(candidate, order, magnitude);
+
+		return power.has_value() && *power == magnitude;
+	}
+	
 }
 
 
