@@ -705,6 +705,19 @@ namespace bigint {
 		return candidate * candidate == num;
 	}
 	
+	[[nodiscard]] inline bool isPerfectCube(const BigInt& num) {
+		if (num.isZero() || num == 1 || num == -1) {
+			return true;
+		}
+
+		if (!detail::hasPowerResidue<3>(num)) {
+			return false;
+		}
+
+		const BigInt candidate = bigint::cbrt(num);
+
+		return candidate * candidate * candidate == num;
+	}
 	
 }
 
