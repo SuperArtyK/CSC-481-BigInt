@@ -284,6 +284,10 @@ namespace bigint {
 
 		return result;
 	}
+	
+	[[nodiscard]] inline BigInt log2(const BigInt& num) {
+		return bigint::log(num, 2);
+	}
 
 	[[nodiscard]] inline BigInt mod(const BigInt& num, const BigInt& modulus) {
 		if (!modulus.isPositive()) {
