@@ -546,6 +546,11 @@ namespace bigint {
 		}
 	}
 	
+	[[nodiscard]] inline bool isCoprime(const BigInt& a, const BigInt& b) {
+		return bigint::gcd(a, b) == 1;
+	}
+	
+	
 }
 
 
