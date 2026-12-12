@@ -945,6 +945,56 @@ namespace bigint {
 		return bigint::mod(result.x, modulus);
 	}
 	
+	[[nodiscard]] inline int jacobi(const BigInt& num, BigInt modulus) {
+		if (!modulus.isPositive() || modulus.isEven()) {
+			throw std::domain_error{
+				"Jacobi symbol requires a positive odd modulus"
+			};
+		}
+
+		BigInt numerator = bigint::mod(num, modulus);
+
+		int sign = 1;
+
+		constexpr auto chunkBits =
+			std::countr_zero(STORAGE_MASK);
+
+		static_assert(chunkBits >= 3);
+
+		while (!numerator.isZero()) {
+			const limb_t residue8 =
+				modulus.getFirstLimb() % 8;
+
+			const bool flipForTwo =
+				residue8 == 3 || residue8 == 5;
+
+			// Remove factors of two in safe binary chunks.
+			while (numerator.isEven()) {
+				const auto bits = std::min(
+					std::countr_zero(numerator.getFirstLimb()),
+					chunkBits
+				);
+
+				numerator >>= bits;
+
+				if (flipForTwo && bits % 2 != 0) {
+					sign = -sign;
+				}
+			}
+
+			// Apply quadratic reciprocity.
+			if (numerator.getFirstLimb() % 4 == 3 &&
+				modulus.getFirstLimb() % 4 == 3) {
+				sign = -sign;
+				}
+
+			numerator.swap(modulus);
+			numerator %= modulus;
+		}
+
+		return modulus == 1 ? sign : 0;
+	}
+	
 }
 
 
