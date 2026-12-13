@@ -16,6 +16,7 @@
 #include <cstddef>
 #include <algorithm>
 #include <vector>
+#include <type_traits>
 
 namespace bigint {
 	namespace detail {
@@ -925,6 +926,106 @@ namespace bigint {
 
 		return power.has_value() && *power == magnitude;
 	}
+
+	[[nodiscard]] inline bool isPerfectPower(const BigInt& num) {
+		if (num.isZero() || num == 1 || num == -1) {
+			return true;
+		}
+
+		const bool negative = num.isNegative();
+
+		// Test only distinct prime divisors of a known
+		// prime-factor multiplicity.
+		const auto testMultiplicity = [&](auto remaining) {
+			using Integer = decltype(remaining);
+
+			if (remaining % 2 == 0) {
+				if (!negative && bigint::isPerfectSquare(num)) {
+					return true;
+				}
+
+				do {
+					remaining /= 2;
+				}
+				while (remaining % 2 == 0);
+			}
+
+			for (Integer divisor = 3;
+			     divisor <= remaining / divisor;
+			     divisor += 2) {
+				if (remaining % divisor == 0) {
+					if (bigint::isPerfectPower(num, divisor)) {
+						return true;
+					}
+
+					do {
+						remaining /= divisor;
+					}
+					while (remaining % divisor == 0);
+				}
+			}
+
+			return remaining > 1 &&
+				bigint::isPerfectPower(num, remaining);
+		};
+
+		const limb_t low = num.getFirstLimb();
+
+		// Exploit prime factors of the storage radix.
+		if (low % 2 == 0 || low % 5 == 0) {
+			const BigInt multiplicity = low % 2 == 0
+				                            ? detail::powerMultiplicity<2>(num)
+				                            : detail::powerMultiplicity<5>(num);
+
+			if (const auto native =
+				multiplicity.toInt<std::uintmax_t>()) {
+				return testMultiplicity(*native);
+			}
+
+			return testMultiplicity(multiplicity);
+		}
+
+		// Calculate a conservative binary logarithm bound
+		// directly from the magnitude limbs.
+		BigInt maxOrder = num.getLimbCount() - 1;
+
+		maxOrder *= std::bit_width(STORAGE_MAX);
+		maxOrder += std::bit_width(num.getLastLimb()) - 1;
+
+		// No known prime multiplicity: enumerate prime orders.
+		const auto testOrders = [&](const auto& limit) {
+			using Integer = std::remove_cvref_t<decltype(limit)>;
+
+			if (!negative && limit >= 2 &&
+				bigint::isPerfectSquare(num)) {
+				return true;
+			}
+
+			for (Integer order = 3; order <= limit;) {
+				if (detail::isPrimeOrder(order) &&
+					bigint::isPerfectPower(num, order)) {
+					return true;
+				}
+
+				// Prevent native counter overflow.
+				if (limit - order < 2) {
+					break;
+				}
+
+				order += 2;
+			}
+
+			return false;
+		};
+
+		if (const auto native =
+			maxOrder.toInt<std::uintmax_t>()) {
+			return testOrders(*native);
+		}
+
+		return testOrders(maxOrder);
+	}
+
 
 	[[nodiscard]] inline BigInt binomial(const BigInt& n, BigInt k) {
 		if (n.isNegative() || k.isNegative()) {
