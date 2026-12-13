@@ -740,8 +740,14 @@ namespace bigint {
 		BigInt previous;
 	};
 
-	// Precondition: n is normalised and nonnegative.
+	// Precondition: n is normalised.
 	[[nodiscard]] inline FibonacciPair fibonacciPair(const BigInt& n) {
+		if (n.isNegative()) {
+			throw std::domain_error{
+				"Fibonacci pair requires a nonnegative index"
+			};
+		}
+
 		if (n.isZero()) {
 			return {0, 1};
 		}
