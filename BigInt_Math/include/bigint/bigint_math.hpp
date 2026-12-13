@@ -1304,6 +1304,30 @@ namespace bigint {
 		}
 	}
 	
+	[[nodiscard]] inline BigInt midpoint( const BigInt& a, const BigInt& b) {
+		const bool negativeA = a.isNegative();
+
+		if (negativeA == b.isNegative()) {
+			return a + (b - a) / 2;
+		}
+
+		const BigInt sum = a + b;
+		BigInt result = sum / 2;
+
+		// Correct truncation if it rounded away from a.
+		if (sum.isOdd() &&
+			sum.isNegative() == negativeA) {
+			if (negativeA) {
+				--result;
+			}
+			else {
+				++result;
+			}
+			}
+
+		return result;
+	}
+	
 }
 
 
