@@ -131,10 +131,10 @@ namespace bigint {
 
 			return result;
 		}
-		
+
 		// Preconditions:
 		// magnitude is normalised and nonzero.
-		template<limb_t Prime>
+		template <limb_t Prime>
 		[[nodiscard]] inline BigInt powerMultiplicity(BigInt magnitude) {
 			static_assert(Prime == 2 || Prime == 5);
 
@@ -163,11 +163,11 @@ namespace bigint {
 					std::size_t count = 0;
 
 					while (count < LIMB_DIGITS &&
-						   low % Prime == 0) {
+						low % Prime == 0) {
 						low /= Prime;
 						divisor *= Prime;
 						++count;
-						   }
+					}
 
 					magnitude /= divisor;
 					multiplicity += count;
@@ -176,7 +176,27 @@ namespace bigint {
 
 			return multiplicity;
 		}
-		
+
+		template <typename Integer>
+		[[nodiscard]] inline bool isPrimeOrder(const Integer& order) {
+			if (order < 2) {
+				return false;
+			}
+
+			if (order % 2 == 0) {
+				return order == 2;
+			}
+
+			for (Integer divisor = 3;
+			     divisor <= order / divisor;
+			     divisor += 2) {
+				if (order % divisor == 0) {
+					return false;
+				}
+			}
+
+			return true;
+		}
 	}
 
 
@@ -955,7 +975,7 @@ namespace bigint {
 		return result;
 	}
 
-	[[nodiscard]] inline BigInt mulmod(const BigInt& a,const BigInt& b,const BigInt& modulus) {
+	[[nodiscard]] inline BigInt mulmod(const BigInt& a, const BigInt& b, const BigInt& modulus) {
 		if (!modulus.isPositive()) {
 			throw std::domain_error{
 				"Modulus must be positive"
@@ -1032,7 +1052,7 @@ namespace bigint {
 			std::countr_zero(STORAGE_MASK);
 
 		constexpr limb_t chunkMask =
-			(limb_t{1} << chunkBits) - 1;
+			( limb_t{1} << chunkBits ) - 1;
 
 		static_assert(chunkBits > 0);
 
@@ -1045,8 +1065,8 @@ namespace bigint {
 			exponent >>= chunkBits;
 
 			const auto bitsToProcess = exponent.isZero()
-				? std::bit_width(bits)
-				: chunkBits;
+				                           ? std::bit_width(bits)
+				                           : chunkBits;
 
 			for (int i = 0; i < bitsToProcess; ++i) {
 				if (bits & limb_t{1}) {
@@ -1063,13 +1083,13 @@ namespace bigint {
 					current = detail::mulmodReduced(
 						current, current, modulus
 					);
-					}
+				}
 			}
 		}
 
 		return result;
 	}
-	
+
 	[[nodiscard]] inline int jacobi(const BigInt& num, BigInt modulus) {
 		if (!modulus.isPositive() || modulus.isEven()) {
 			throw std::domain_error{
