@@ -199,6 +199,40 @@ namespace bigint {
 
 			return true;
 		}
+
+		// Preconditions: n is normalised and nonnegative.
+		// n! >= 10^S, where S = sum(n - 10^j + 1) over 10^j <= n.
+		// Reject only when this lower bound proves that n! cannot fit.
+		[[nodiscard]] inline bool factorialExceedsCapacity(
+			const BigInt& n, const std::size_t maxLimbs
+		) {
+			if (maxLimbs == 0) {
+				return true;
+			}
+			if (n < 10) {
+				return false;
+			}
+
+			BigInt remainingDigits = maxLimbs;
+			remainingDigits *= LIMB_DIGITS;
+
+			// Do not construct a power of ten larger than n.
+			const BigInt lastPower = n / 10;
+			for (BigInt power = 10; power <= n;) {
+				const BigInt contribution = n - power + 1;
+				if (contribution >= remainingDigits) {
+					return true;
+				}
+				remainingDigits -= contribution;
+
+				if (power > lastPower) {
+					break;
+				}
+				power *= 10;
+			}
+
+			return false;
+		}
 	}
 
 
@@ -371,17 +405,23 @@ namespace bigint {
 				"Factorial of negative values is undefined"
 			};
 		}
-		const auto facI = val.toInt<std::size_t>();
-
-		if (!facI || facI.value() > MAX_LIMB_COUNT_ESTIMATE) {
-			throw std::domain_error{
-				"Factorial value is too large, will overflow!"
+		BigInt result = 1;
+		if (detail::factorialExceedsCapacity(val, result.getMaxLimbCount())) {
+			throw std::length_error{
+				"Factorial exceeds maximum limb storage capacity"
 			};
 		}
 
-		BigInt result = 1;
-		for (std::size_t i = facI.value(); i > 1; i--) {
-			result *= i;
+		if (const auto native = val.toInt<std::size_t>()) {
+			for (std::size_t i = *native; i > 1; --i) {
+				result *= i;
+			}
+		}
+		else {
+			// No arbitrary native-width restriction on the argument.
+			for (BigInt i = val; i > 1; --i) {
+				result *= i;
+			}
 		}
 		return result;
 	}
