@@ -1433,6 +1433,43 @@ namespace bigint {
 		return result;
 	}
 	
+	[[nodiscard]] inline BigInt popcount(const BigInt& num) {
+		if (num.isNegative()) {
+			throw std::domain_error{
+				"Population count requires a nonnegative argument"
+			};
+		}
+
+		if (const auto native = num.toInt<std::uintmax_t>()) {
+			return std::popcount(*native);
+		}
+
+		constexpr auto chunkBits =
+			std::countr_zero(STORAGE_MASK);
+
+		constexpr limb_t chunkMask =
+			(limb_t{1} << chunkBits) - 1;
+
+		static_assert(chunkBits > 0);
+
+		BigInt remaining = num;
+		BigInt count = 0;
+
+		while (true) {
+			const limb_t bits =
+				remaining.getFirstLimb() & chunkMask;
+
+			count += std::popcount(bits);
+
+			remaining >>= chunkBits;
+
+			if (const auto native =
+					remaining.toInt<std::uintmax_t>()) {
+				count += std::popcount(*native);
+				return count;
+					}
+		}
+	}
 	
 }
 	
