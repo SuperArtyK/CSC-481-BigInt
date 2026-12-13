@@ -1349,6 +1349,12 @@ namespace bigint {
 		return a + (b - a) * t;
 	}
 	
+	
+	[[nodiscard]] inline BigInt tgamma(const BigInt& num) {
+		return bigint::gamma(num);
+	}
+	
+	
 }
 	
 
