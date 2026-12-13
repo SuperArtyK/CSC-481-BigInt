@@ -1,6 +1,7 @@
 #include <gtest/gtest.h>
 #include <stdexcept>
 #include "bigint/bigint_math.hpp"
+#include "../src/bigint/bigint_math_detail.hpp"
 
 TEST(BigIntMathFactorial, ValuesAndDomain) {
     EXPECT_EQ(bigint::factorial(0), 1);
