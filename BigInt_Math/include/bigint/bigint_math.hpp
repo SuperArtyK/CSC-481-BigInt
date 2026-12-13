@@ -131,6 +131,52 @@ namespace bigint {
 
 			return result;
 		}
+		
+		// Preconditions:
+		// magnitude is normalised and nonzero.
+		template<limb_t Prime>
+		[[nodiscard]] inline BigInt powerMultiplicity(BigInt magnitude) {
+			static_assert(Prime == 2 || Prime == 5);
+
+			if (magnitude.isNegative()) {
+				magnitude.negate();
+			}
+
+			BigInt multiplicity = 0;
+
+			while (magnitude.getFirstLimb() % Prime == 0) {
+				if constexpr (Prime == 2) {
+					constexpr auto chunkBits =
+						std::countr_zero(STORAGE_MASK);
+
+					const auto bits = std::min(
+						std::countr_zero(magnitude.getFirstLimb()),
+						chunkBits
+					);
+
+					magnitude >>= bits;
+					multiplicity += bits;
+				}
+				else {
+					limb_t low = magnitude.getFirstLimb();
+					limb_t divisor = 1;
+					std::size_t count = 0;
+
+					while (count < LIMB_DIGITS &&
+						   low % Prime == 0) {
+						low /= Prime;
+						divisor *= Prime;
+						++count;
+						   }
+
+					magnitude /= divisor;
+					multiplicity += count;
+				}
+			}
+
+			return multiplicity;
+		}
+		
 	}
 
 
