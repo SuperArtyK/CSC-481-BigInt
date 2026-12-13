@@ -1411,6 +1411,28 @@ namespace bigint {
 		return BigInt(1) << (bigint::bitWidth(num) - 1);
 	}
 	
+	[[nodiscard]] inline BigInt bitCeil(
+	const BigInt& num
+) {
+		if (num.isNegative()) {
+			throw std::domain_error{
+				"Binary ceiling requires a nonnegative argument"
+			};
+		}
+
+		if (num.isZero()) {
+			return 1;
+		}
+
+		BigInt result = bigint::bitFloor(num);
+
+		if (result != num) {
+			result <<= 1;
+		}
+
+		return result;
+	}
+	
 	
 }
 	
