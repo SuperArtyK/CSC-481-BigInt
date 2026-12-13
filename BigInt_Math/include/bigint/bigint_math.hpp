@@ -1471,6 +1471,27 @@ namespace bigint {
 		}
 	}
 	
+	[[nodiscard]] inline BigInt countrZero(
+	const BigInt& num
+) {
+		if (!num.isPositive()) {
+			throw std::domain_error{
+				"Trailing zero count requires a positive argument"
+			};
+		}
+
+		if (num.isOdd()) {
+			return 0;
+		}
+
+		if (const auto native = num.toInt<std::uintmax_t>()) {
+			return std::countr_zero(*native);
+		}
+
+		return detail::powerMultiplicity<2>(num);
+	}
+	
+	
 }
 	
 
