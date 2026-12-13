@@ -1328,7 +1328,28 @@ namespace bigint {
 		return result;
 	}
 	
-}
+	[[nodiscard]] inline BigInt lerp(
+	const BigInt& a,
+	const BigInt& b,
+	const BigInt& t
+) {
+		if (t.isZero() || a == b) {
+			return a;
+		}
 
+		if (t == 1) {
+			return b;
+		}
+
+		// Extrapolate from the nearer endpoint.
+		if (t > 1) {
+			return b + (b - a) * (t - 1);
+		}
+
+		return a + (b - a) * t;
+	}
+	
+}
+	
 
 #endif //CSC_481_BIGINT_BIGINT_MATH_HPP
