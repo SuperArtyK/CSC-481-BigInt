@@ -1395,6 +1395,22 @@ namespace bigint {
 		}
 	}
 	
+	[[nodiscard]] inline BigInt bitFloor(
+	const BigInt& num
+) {
+		if (num.isNegative()) {
+			throw std::domain_error{
+				"Binary floor requires a nonnegative argument"
+			};
+		}
+
+		if (const auto native = num.toInt<std::uintmax_t>()) {
+			return std::bit_floor(*native);
+		}
+
+		return BigInt(1) << (bigint::bitWidth(num) - 1);
+	}
+	
 	
 }
 	
