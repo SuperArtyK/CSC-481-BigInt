@@ -18,14 +18,11 @@
 #include <vector>
 
 namespace bigint {
-	
-	
 	namespace detail {
-
-		template<std::size_t Modulus, unsigned int Order>
+		template <std::size_t Modulus, unsigned int Order>
 		consteval auto makePowerResidueTable() {
 			static_assert(Modulus >= 2);
-			static_assert(Modulus <= (limb_t{1} << 32));
+			static_assert(Modulus <= ( limb_t{1} << 32 ));
 			static_assert(STORAGE_MASK % Modulus == 0);
 			static_assert(Order >= 2);
 
@@ -35,7 +32,7 @@ namespace bigint {
 				limb_t residue = 1;
 
 				for (unsigned int i = 0; i < Order; ++i) {
-					residue = (residue * base) % Modulus;
+					residue = ( residue * base ) % Modulus;
 				}
 
 				table[residue] = true;
@@ -44,7 +41,7 @@ namespace bigint {
 			return table;
 		}
 
-		template<unsigned int Order>
+		template <unsigned int Order>
 		[[nodiscard]] inline bool hasPowerResidue(const BigInt& num) {
 			static constexpr auto residues256 = makePowerResidueTable<256, Order>();
 
@@ -54,8 +51,8 @@ namespace bigint {
 
 			return residues256[low % 256] && residues100[low % 100];
 		}
-	
-		
+
+
 		// Preconditions:
 		// modulus > 0
 		// 0 <= a < modulus
@@ -74,10 +71,69 @@ namespace bigint {
 			return a + b;
 		}
 
-		
+
+		// Preconditions:
+		// modulus > 0
+		// 0 <= a < modulus
+		// 0 <= b < modulus
+		[[nodiscard]] inline BigInt mulmodReduced(const BigInt& a, const BigInt& b, const BigInt& modulus
+		) {
+			if (a.isZero() || b.isZero()) {
+				return 0;
+			}
+
+			if (a == 1) {
+				return b;
+			}
+			if (b == 1) {
+				return a;
+			}
+
+			const auto maxProductLimbs = std::min(
+				a.getMaxLimbCount(),
+				std::vector<limb_t>{}.max_size()
+			);
+
+			const auto aLimbs = a.getLimbCount();
+			const auto bLimbs = b.getLimbCount();
+
+			// Prefer ordinary multiplication when its workspace fits.
+			if (aLimbs <= maxProductLimbs &&
+				bLimbs <= maxProductLimbs - aLimbs) {
+				return ( a * b ) % modulus;
+			}
+
+			// Mutable copies are needed only for the fallback.
+			BigInt left = a;
+			BigInt right = b;
+
+			if (left < right) {
+				left.swap(right);
+			}
+
+			BigInt result = 0;
+
+			while (!right.isZero()) {
+				if (right.isOdd()) {
+					result = detail::addmodReduced(
+						result, left, modulus
+					);
+				}
+
+				right >>= 1;
+
+				if (!right.isZero()) {
+					left = detail::addmodReduced(
+						left, left, modulus
+					);
+				}
+			}
+
+			return result;
+		}
 	}
-	
-	
+
+
 	[[nodiscard]] inline BigInt exp10(const BigInt& num) {
 		if (num.isNegative()) {
 			return 0;
@@ -104,7 +160,7 @@ namespace bigint {
 
 		return result;
 	}
-	
+
 	inline BigInt pow(const BigInt& val, const BigInt& exponent) {
 		if (!val) {
 			if (exponent.isNegative()) {
@@ -162,7 +218,7 @@ namespace bigint {
 			throw std::domain_error{
 				"Bounded exponentiation requires nonnegative arguments"
 			};
-			}
+		}
 
 		if (exponent.isZero()) {
 			if (limit.isZero()) {
@@ -319,7 +375,7 @@ namespace bigint {
 		}
 
 		BigInt current = bigint::exp10(
-			(digits - 1) / order + 1
+			( digits - 1 ) / order + 1
 		);
 
 		const BigInt orderMinusOne = order - 1;
@@ -332,20 +388,20 @@ namespace bigint {
 				quotient = num / current;
 			}
 			else if (const auto denominator =
-						 bigint::powBounded(
-							 current, orderMinusOne, num
-						 )) {
+				bigint::powBounded(
+					current, orderMinusOne, num
+				)) {
 				quotient = num / *denominator;
-						 }
+			}
 
 			if (quotient >= current) {
 				return current;
 			}
 
-			current -= (current - quotient - 1) / order + 1;
+			current -= ( current - quotient - 1 ) / order + 1;
 		}
 	}
-	
+
 	[[nodiscard]] inline BigInt sqrt(const BigInt& num) {
 		if (num.isNegative()) {
 			throw std::domain_error{
@@ -355,7 +411,7 @@ namespace bigint {
 
 		return bigint::root(num, 2);
 	}
-	
+
 	[[nodiscard]] inline BigInt cbrt(const BigInt& num) {
 		return bigint::root(num, 3);
 	}
@@ -444,7 +500,7 @@ namespace bigint {
 
 		return result;
 	}
-	
+
 	[[nodiscard]] inline BigInt log2(const BigInt& num) {
 		return bigint::log(num, 2);
 	}
@@ -482,7 +538,7 @@ namespace bigint {
 			modulus
 		);
 	}
-	
+
 	[[nodiscard]] inline BigInt fdim(const BigInt& a, const BigInt& b) {
 		if (a <= b) {
 			return 0;
@@ -650,7 +706,7 @@ namespace bigint {
 			std::move(previous)
 		};
 	}
-	
+
 	[[nodiscard]] inline BigInt fibonacci(const BigInt& n) {
 		BigInt result = bigint::fibonacciPair(bigint::abs(n)).current;
 
@@ -660,7 +716,7 @@ namespace bigint {
 
 		return result;
 	}
-	
+
 	[[nodiscard]] inline BigInt lucas(const BigInt& n) {
 		auto [current, previous] =
 			bigint::fibonacciPair(bigint::abs(n));
@@ -673,8 +729,8 @@ namespace bigint {
 
 		return current;
 	}
-	
-	
+
+
 	[[nodiscard]] inline bool isPowerOfTwo(const BigInt& num) {
 		if (!num.isPositive()) {
 			return false;
@@ -701,11 +757,11 @@ namespace bigint {
 			}
 		}
 	}
-	
+
 	[[nodiscard]] inline bool isCoprime(const BigInt& a, const BigInt& b) {
 		return bigint::gcd(a, b) == 1;
 	}
-	
+
 	[[nodiscard]] inline BigInt hypot(const BigInt& a, const BigInt& b) {
 		if (a.isZero()) {
 			return bigint::abs(b);
@@ -716,7 +772,7 @@ namespace bigint {
 
 		return bigint::sqrt(a * a + b * b);
 	}
-	
+
 	[[nodiscard]] inline BigInt hypot(const BigInt& a, const BigInt& b, const BigInt& c) {
 		if (a.isZero()) {
 			return bigint::hypot(b, c);
@@ -730,8 +786,8 @@ namespace bigint {
 
 		return bigint::sqrt(a * a + b * b + c * c);
 	}
-	
-	[[nodiscard]] inline bool isPerfectSquare( const BigInt& num) {
+
+	[[nodiscard]] inline bool isPerfectSquare(const BigInt& num) {
 		if (num.isNegative()) {
 			return false;
 		}
@@ -748,7 +804,7 @@ namespace bigint {
 
 		return candidate * candidate == num;
 	}
-	
+
 	[[nodiscard]] inline bool isPerfectCube(const BigInt& num) {
 		if (num.isZero() || num == 1 || num == -1) {
 			return true;
@@ -762,7 +818,7 @@ namespace bigint {
 
 		return candidate * candidate * candidate == num;
 	}
-	
+
 	[[nodiscard]] inline bool isPerfectPower(const BigInt& num, const BigInt& order) {
 		if (order <= 1) {
 			throw std::domain_error{
@@ -803,7 +859,7 @@ namespace bigint {
 
 		return power.has_value() && *power == magnitude;
 	}
-	
+
 	[[nodiscard]] inline BigInt binomial(const BigInt& n, BigInt k) {
 		if (n.isNegative() || k.isNegative()) {
 			throw std::domain_error{
@@ -852,8 +908,8 @@ namespace bigint {
 
 		return result;
 	}
-	
-	[[nodiscard]] inline BigInt mulmod(const BigInt& a, const BigInt& b, const BigInt& modulus) {
+
+	[[nodiscard]] inline BigInt mulmod(const BigInt& a,const BigInt& b,const BigInt& modulus) {
 		if (!modulus.isPositive()) {
 			throw std::domain_error{
 				"Modulus must be positive"
@@ -864,63 +920,15 @@ namespace bigint {
 			return 0;
 		}
 
-		BigInt left = bigint::mod(a, modulus);
-		BigInt right = bigint::mod(b, modulus);
-
-		if (left.isZero() || right.isZero()) {
-			return 0;
-		}
-
-		if (left == 1) {
-			return right;
-		}
-		if (right == 1) {
-			return left;
-		}
-
-		const auto maxProductLimbs = std::min(
-			left.getMaxLimbCount(),
-			std::vector<limb_t>{}.max_size()
+		return detail::mulmodReduced(
+			bigint::mod(a, modulus),
+			bigint::mod(b, modulus),
+			modulus
 		);
-
-		const auto leftLimbs = left.getLimbCount();
-		const auto rightLimbs = right.getLimbCount();
-
-		// Prefer ordinary multiplication when its workspace fits.
-		if (leftLimbs <= maxProductLimbs &&
-			rightLimbs <= maxProductLimbs - leftLimbs) {
-			return bigint::mod(left * right, modulus);
-			}
-
-		// Use the smaller operand as the binary multiplier.
-		if (left < right) {
-			left.swap(right);
-		}
-
-		BigInt result = 0;
-
-		// Bounded double-and-add fallback.
-		while (!right.isZero()) {
-			if (right.isOdd()) {
-				result = detail::addmodReduced(
-					result, left, modulus
-				);
-			}
-
-			right >>= 1;
-
-			if (!right.isZero()) {
-				left = detail::addmodReduced(
-					left, left, modulus
-				);
-			}
-		}
-
-		return result;
 	}
-	
-	
-	[[nodiscard]] inline BigInt modInverse(const BigInt& num,const BigInt& modulus) {
+
+
+	[[nodiscard]] inline BigInt modInverse(const BigInt& num, const BigInt& modulus) {
 		if (!modulus.isPositive()) {
 			throw std::domain_error{
 				"Modulus must be positive"
@@ -943,6 +951,77 @@ namespace bigint {
 		}
 
 		return bigint::mod(result.x, modulus);
+	}
+
+	[[nodiscard]] inline BigInt powmod(const BigInt& base, BigInt exponent, const BigInt& modulus) {
+		if (!modulus.isPositive()) {
+			throw std::domain_error{
+				"Modulus must be positive"
+			};
+		}
+
+		if (modulus == 1) {
+			return 0;
+		}
+
+		if (exponent.isZero()) {
+			return 1;
+		}
+
+		BigInt current;
+
+		if (exponent.isNegative()) {
+			current = bigint::modInverse(base, modulus);
+			exponent.negate();
+		}
+		else {
+			current = bigint::mod(base, modulus);
+		}
+
+		if (current.isZero() || current == 1) {
+			return current;
+		}
+
+		constexpr auto chunkBits =
+			std::countr_zero(STORAGE_MASK);
+
+		constexpr limb_t chunkMask =
+			(limb_t{1} << chunkBits) - 1;
+
+		static_assert(chunkBits > 0);
+
+		BigInt result = 1;
+
+		while (!exponent.isZero()) {
+			limb_t bits =
+				exponent.getFirstLimb() & chunkMask;
+
+			exponent >>= chunkBits;
+
+			const auto bitsToProcess = exponent.isZero()
+				? std::bit_width(bits)
+				: chunkBits;
+
+			for (int i = 0; i < bitsToProcess; ++i) {
+				if (bits & limb_t{1}) {
+					result = detail::mulmodReduced(
+						result, current, modulus
+					);
+				}
+
+				bits >>= 1;
+
+				// Do not square after the final exponent bit.
+				if (i + 1 < bitsToProcess ||
+					!exponent.isZero()) {
+					current = detail::mulmodReduced(
+						current, current, modulus
+					);
+					}
+			}
+		}
+
+		return result;
 	}
 	
 	[[nodiscard]] inline int jacobi(const BigInt& num, BigInt modulus) {
@@ -986,7 +1065,7 @@ namespace bigint {
 			if (numerator.getFirstLimb() % 4 == 3 &&
 				modulus.getFirstLimb() % 4 == 3) {
 				sign = -sign;
-				}
+			}
 
 			numerator.swap(modulus);
 			numerator %= modulus;
@@ -994,7 +1073,6 @@ namespace bigint {
 
 		return modulus == 1 ? sign : 0;
 	}
-	
 }
 
 
