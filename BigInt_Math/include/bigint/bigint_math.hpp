@@ -1354,6 +1354,47 @@ namespace bigint {
 		return bigint::gamma(num);
 	}
 	
+	[[nodiscard]] inline BigInt bitWidth(
+	const BigInt& num
+) {
+		if (num.isNegative()) {
+			throw std::domain_error{
+				"Binary width requires a nonnegative argument"
+			};
+		}
+
+		if (const auto native = num.toInt<std::uintmax_t>()) {
+			return std::bit_width(*native);
+		}
+
+		constexpr auto radixBits =
+			std::bit_width(STORAGE_MASK) - 1;
+
+		static_assert(radixBits > 0);
+
+		BigInt remaining = num;
+		BigInt width = 0;
+
+		while (true) {
+			// Derive a lower bound on the binary exponent.
+			BigInt shift = remaining.getLimbCount() - 1;
+
+			shift *= radixBits;
+			shift += std::bit_width(
+				remaining.getLastLimb()
+			) - 1;
+
+			remaining >>= shift;
+			width += shift;
+
+			if (const auto native =
+					remaining.toInt<std::uintmax_t>()) {
+				width += std::bit_width(*native);
+				return width;
+					}
+		}
+	}
+	
 	
 }
 	
