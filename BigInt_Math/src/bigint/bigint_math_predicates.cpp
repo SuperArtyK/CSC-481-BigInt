@@ -16,6 +16,10 @@
 
 namespace bigint::detail {
 
+	/// @brief Builds a compile-time table of attainable power residues.
+	/// @tparam Modulus Residue modulus, at least two, at most 2^32 and dividing STORAGE_MASK.
+	/// @tparam Order Integer power order, at least two.
+	/// @return Boolean table indexed by residue, true for attainable residues.
 	template <std::size_t Modulus, unsigned int Order>
 	consteval auto makePowerResidueTable() {
 		static_assert(Modulus >= 2);
@@ -38,6 +42,12 @@ namespace bigint::detail {
 		return table;
 	}
 
+	/// @brief Rejects impossible power candidates using low-limb residues.
+	/// @tparam Order Integer power order, at least two.
+	/// @param num Integer to test by magnitude.
+	/// @pre num is normalised.
+	/// @return True if both residue filters pass; false if the magnitude cannot be an Order-th power.
+	/// @note Passing the filters does not prove that the value is a perfect power.
 	template <unsigned int Order>
 	[[nodiscard]] inline bool hasPowerResidue(const BigInt& num) {
 		static constexpr auto residues256 = makePowerResidueTable<256, Order>();
@@ -49,6 +59,11 @@ namespace bigint::detail {
 		return residues256[low % 256] && residues100[low % 100];
 	}
 
+	/// @brief Checks whether a candidate exponent is prime using trial division.
+	/// @tparam Integer Native integer or BigInt type.
+	/// @param order Candidate exponent.
+	/// @pre A BigInt argument is normalised.
+	/// @return True if order is prime; false otherwise.
 	template <typename Integer>
 	[[nodiscard]] inline bool isPrimeOrder(const Integer& order) {
 		if (order < 2) {

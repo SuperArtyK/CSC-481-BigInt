@@ -18,6 +18,12 @@ namespace bigint::detail {
 	// modulus > 0
 	// 0 <= a < modulus
 	// 0 <= b < modulus
+	/// @brief Calculates the modular sum of two already reduced residues.
+	/// @param a First canonical residue.
+	/// @param b Second canonical residue.
+	/// @param modulus Positive modulus.
+	/// @pre All operands are normalised, modulus > 0, and both residues lie in [0, modulus).
+	/// @return The canonical residue of the sum modulo modulus.
 	[[nodiscard]] static BigInt addmodReduced(const BigInt& a, const BigInt& b, const BigInt& modulus) {
 		const BigInt gap = modulus - b;
 
@@ -32,6 +38,12 @@ namespace bigint::detail {
 	// modulus > 0
 	// 0 <= a < modulus
 	// 0 <= b < modulus
+	/// @brief Calculates the modular product of two already reduced residues.
+	/// @param a First canonical residue.
+	/// @param b Second canonical residue.
+	/// @param modulus Positive modulus.
+	/// @pre All operands are normalised, modulus > 0, and both residues lie in [0, modulus).
+	/// @return The canonical residue of the product modulo modulus.
 	[[nodiscard]] static BigInt mulmodReduced(const BigInt& a, const BigInt& b, const BigInt& modulus) {
 		if (a.isZero() || b.isZero()) {
 			return 0;
