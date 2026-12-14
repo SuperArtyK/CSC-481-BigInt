@@ -1,0 +1,18 @@
+<map id="bigint::isPowerOfTwo" name="bigint::isPowerOfTwo">
+<area shape="rect" id="Node000001" title="Checks whether an integer is a nonnegative integer power of two." alt="" coords="5,31,151,57"/>
+<area shape="poly" id="edge7_Node000001_Node000001" title=" " alt="" coords="47,30,41,22,45,12,58,6,78,4,100,7,113,15,107,16,98,12,78,9,59,11,49,16,47,21,52,30"/>
+<area shape="rect" id="Node000002" href="$da/d5b/classBigInt.html#ab2a52efd44c2e7057cc5397dba711ef8" title="Returns the first, Least Significant, limb of the Bigint." alt="" coords="545,5,680,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="132,28,198,16,287,10,376,8,532,13,527,14,376,13,287,15,199,21,134,33"/>
+<area shape="rect" id="Node000003" href="$da/d5b/classBigInt.html#a9939bbbc7055680cf2871e897a307b46" title="Checks whether the mathematical value is strictly positive." alt="" coords="199,81,319,108"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="129,55,197,76,191,77,128,61"/>
+<area shape="rect" id="Node000007" href="$da/d5b/classBigInt.html#a39df971483463240fc44eb500225cf83" title="Converts the mathematical value to a native integral type." alt="" coords="214,31,304,57"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="151,41,201,43,196,45,152,47"/>
+<area shape="rect" id="Node000004" href="$da/d5b/classBigInt.html#a95f4a2cafc7ab33729f40d0415831044" title="Inspects the stored sign flag, independently of normalization." alt="" coords="367,31,492,57"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="306,78,365,63,370,62,307,83"/>
+<area shape="rect" id="Node000005" href="$da/d5b/classBigInt.html#ab090d1656a4ea58f01ab2fdf37b3af9c" title="Checks whether a normalized BigInt represents zero." alt="" coords="380,81,479,108"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="319,92,367,95,362,95,319,97"/>
+<area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="464,78,491,67,563,39,568,38,493,72,465,83"/>
+<area shape="rect" id="Node000006" href="$da/d5b/classBigInt.html#a364f902e99cfe9e85fdb8629f1a36393" title="Returns the number of stored limbs." alt="" coords="540,81,685,108"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="480,92,527,95,522,95,480,97"/>
+<area shape="poly" id="edge9_Node000007_Node000004" title=" " alt="" coords="304,41,354,44,348,44,304,47"/>
+</map>

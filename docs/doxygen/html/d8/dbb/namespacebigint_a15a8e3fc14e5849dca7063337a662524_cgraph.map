@@ -1,0 +1,6 @@
+<map id="bigint::abs" name="bigint::abs">
+<area shape="rect" id="Node000001" title="Returns the absolute value of an integer." alt="" coords="5,29,87,56"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="19,29,15,21,18,11,29,5,46,3,64,5,75,14,70,14,63,10,46,8,31,10,22,14,20,20,25,29"/>
+<area shape="rect" id="Node000002" href="$da/d5b/classBigInt.html#a95f4a2cafc7ab33729f40d0415831044" title="Inspects the stored sign flag, independently of normalization." alt="" coords="135,29,260,56"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="87,40,122,42,117,43,87,45"/>
+</map>

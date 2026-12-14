@@ -13,5 +13,19 @@ var searchData=
   ['bigint_5fconversion_2ehpp_10',['bigint_conversion.hpp',['../db/d87/bigint__conversion_8hpp.html',1,'']]],
   ['bigint_5fdecimal_2ehpp_11',['bigint_decimal.hpp',['../d6/d3f/bigint__decimal_8hpp.html',1,'']]],
   ['bigint_5fdeclaration_2ehpp_12',['bigint_declaration.hpp',['../d6/d58/bigint__declaration_8hpp.html',1,'']]],
-  ['bigint_5fformatting_2ecpp_13',['bigint_formatting.cpp',['../d6/dee/bigint__formatting_8cpp.html',1,'']]]
+  ['bigint_5fformatting_2ecpp_13',['bigint_formatting.cpp',['../d6/dee/bigint__formatting_8cpp.html',1,'']]],
+  ['bigint_5fmath_2ehpp_14',['bigint_math.hpp',['../dd/db4/bigint__math_8hpp.html',1,'']]],
+  ['bigint_5fmath_5farithmetic_2ecpp_15',['bigint_math_arithmetic.cpp',['../d5/d7b/bigint__math__arithmetic_8cpp.html',1,'']]],
+  ['bigint_5fmath_5farithmetic_2ehpp_16',['bigint_math_arithmetic.hpp',['../d0/d0d/bigint__math__arithmetic_8hpp.html',1,'']]],
+  ['bigint_5fmath_5fbinary_2ecpp_17',['bigint_math_binary.cpp',['../d4/dc8/bigint__math__binary_8cpp.html',1,'']]],
+  ['bigint_5fmath_5fcombinatorics_2ecpp_18',['bigint_math_combinatorics.cpp',['../d3/d05/bigint__math__combinatorics_8cpp.html',1,'']]],
+  ['bigint_5fmath_5fdeclaration_2ehpp_19',['bigint_math_declaration.hpp',['../d4/d3b/bigint__math__declaration_8hpp.html',1,'']]],
+  ['bigint_5fmath_5fdetail_2ehpp_20',['bigint_math_detail.hpp',['../d6/d0a/bigint__math__detail_8hpp.html',1,'']]],
+  ['bigint_5fmath_5felementary_2ecpp_21',['bigint_math_elementary.cpp',['../da/d7d/bigint__math__elementary_8cpp.html',1,'']]],
+  ['bigint_5fmath_5felementary_2ehpp_22',['bigint_math_elementary.hpp',['../d5/dfa/bigint__math__elementary_8hpp.html',1,'']]],
+  ['bigint_5fmath_5fmodular_2ecpp_23',['bigint_math_modular.cpp',['../da/d32/bigint__math__modular_8cpp.html',1,'']]],
+  ['bigint_5fmath_5fnumber_5ftheory_2ecpp_24',['bigint_math_number_theory.cpp',['../db/d7d/bigint__math__number__theory_8cpp.html',1,'']]],
+  ['bigint_5fmath_5fpredicates_2ecpp_25',['bigint_math_predicates.cpp',['../d2/d77/bigint__math__predicates_8cpp.html',1,'']]],
+  ['bigint_5fmath_5frandom_2ehpp_26',['bigint_math_random.hpp',['../dc/dca/bigint__math__random_8hpp.html',1,'']]],
+  ['bigint_5fmath_5fsequences_2ecpp_27',['bigint_math_sequences.cpp',['../df/d03/bigint__math__sequences_8cpp.html',1,'']]]
 ];

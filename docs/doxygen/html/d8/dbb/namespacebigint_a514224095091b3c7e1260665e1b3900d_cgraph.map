@@ -1,0 +1,12 @@
+<map id="bigint::midpoint" name="bigint::midpoint">
+<area shape="rect" id="Node000001" title="Calculates the integer midpoint between two values." alt="" coords="5,31,115,57"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="31,31,26,22,30,12,41,6,60,4,80,7,92,15,87,16,78,12,60,9,43,11,34,16,32,21,36,30"/>
+<area shape="rect" id="Node000002" href="$da/d5b/classBigInt.html#a95f4a2cafc7ab33729f40d0415831044" title="Inspects the stored sign flag, independently of normalization." alt="" coords="163,5,288,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="114,33,150,30,145,31,116,38"/>
+<area shape="rect" id="Node000003" href="$da/d5b/classBigInt.html#ab67f4a248880a10a2c83505b276e380a" title="Checks whether the mathematical value is odd." alt="" coords="177,56,274,83"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="115,50,164,59,159,60,115,55"/>
+<area shape="rect" id="Node000004" href="$da/d5b/classBigInt.html#a8bb7d29dccf2529490a97b7e25beec98" title="Checks whether the mathematical value is even." alt="" coords="336,56,439,83"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="275,67,323,69,318,69,275,72"/>
+<area shape="rect" id="Node000005" href="$da/d5b/classBigInt.html#ab2a52efd44c2e7057cc5397dba711ef8" title="Returns the first, Least Significant, limb of the Bigint." alt="" coords="487,56,623,83"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="440,67,474,69,469,69,440,72"/>
+</map>

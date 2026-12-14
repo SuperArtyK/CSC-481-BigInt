@@ -1,0 +1,32 @@
+<map id="bigint::fibonacciPair" name="bigint::fibonacciPair">
+<area shape="rect" id="Node000001" title="Calculates consecutive Fibonacci values using fast doubling." alt="" coords="5,95,141,121"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="44,95,39,86,43,76,54,70,73,68,93,71,105,79,100,80,91,76,73,73,56,75,47,80,45,85,49,94"/>
+<area shape="rect" id="Node000002" href="$da/d5b/classBigInt.html#a95f4a2cafc7ab33729f40d0415831044" title="Inspects the stored sign flag, independently of normalization." alt="" coords="346,5,471,32"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="87,92,130,59,158,42,188,29,223,20,260,14,332,12,327,15,260,20,224,25,190,35,160,47,133,64,91,96"/>
+<area shape="rect" id="Node000003" href="$da/d5b/classBigInt.html#ab67f4a248880a10a2c83505b276e380a" title="Checks whether the mathematical value is odd." alt="" coords="190,95,287,121"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="140,106,176,107,172,109,142,110"/>
+<area shape="rect" id="Node000006" href="$da/d5b/classBigInt.html#ab090d1656a4ea58f01ab2fdf37b3af9c" title="Checks whether a normalized BigInt represents zero." alt="" coords="189,145,288,172"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="119,119,180,139,176,142,119,125"/>
+<area shape="rect" id="Node000008" href="$da/d5b/classBigInt.html#a0654e632fbea2a72041be15b8602684b" title="Exchanges the stored representations of two BigInt objects." alt="" coords="191,196,286,223"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="94,119,190,182,199,188,194,188,187,186,93,124"/>
+<area shape="rect" id="Node000013" href="$da/d5b/classBigInt.html#a39df971483463240fc44eb500225cf83" title="Converts the mathematical value to a native integral type." alt="" coords="194,44,283,71"/>
+<area shape="poly" id="edge16_Node000001_Node000013" title=" " alt="" coords="118,92,181,74,177,77,121,96"/>
+<area shape="rect" id="Node000004" href="$da/d5b/classBigInt.html#a8bb7d29dccf2529490a97b7e25beec98" title="Checks whether the mathematical value is even." alt="" coords="356,81,460,108"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="287,102,343,99,338,101,288,107"/>
+<area shape="rect" id="Node000005" href="$da/d5b/classBigInt.html#ab2a52efd44c2e7057cc5397dba711ef8" title="Returns the first, Least Significant, limb of the Bigint." alt="" coords="528,107,664,133"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="460,99,516,108,510,109,460,104"/>
+<area shape="poly" id="edge7_Node000006_Node000005" title=" " alt="" coords="288,151,515,127,511,130,289,156"/>
+<area shape="rect" id="Node000007" href="$da/d5b/classBigInt.html#a364f902e99cfe9e85fdb8629f1a36393" title="Returns the number of stored limbs." alt="" coords="336,183,480,209"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="288,167,333,178,327,179,289,172"/>
+<area shape="rect" id="Node000009" href="$da/d5b/classBigInt.html#af677021c0987fc2a48da06837ed29c58" title="Constructs canonical zero." alt="" coords="360,233,457,260"/>
+<area shape="poly" id="edge10_Node000008_Node000009" title=" " alt="" coords="286,217,347,233,342,233,286,222"/>
+<area shape="rect" id="Node000010" href="$da/d5b/classBigInt.html#aed7862704019b417cb9754feb5e5edec" title="Replaces the representation with canonical zero." alt="" coords="535,233,657,260"/>
+<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="457,244,522,247,517,247,457,249"/>
+<area shape="rect" id="Node000011" href="$d8/dbb/namespacebigint.html#aef61d15f52231184508cb7493f5ae603" title="Converts a boolean to its lowercase text representation." alt="" coords="851,233,983,260"/>
+<area shape="poly" id="edge12_Node000010_Node000011" title=" " alt="" coords="657,244,838,247,833,247,657,249"/>
+<area shape="rect" id="Node000012" href="$da/d5b/classBigInt.html#a8edccd25a50ff5ea287c7697973f8f1f" title="Clears all stored limbs and resets the sign flag." alt="" coords="712,259,803,285"/>
+<area shape="poly" id="edge14_Node000010_Node000012" title=" " alt="" coords="657,254,699,263,694,262,657,259"/>
+<area shape="poly" id="edge13_Node000011_Node000011" title=" " alt="" coords="889,232,885,225,888,215,899,209,917,207,937,209,948,219,943,217,935,214,917,212,901,214,892,219,890,224,894,234"/>
+<area shape="poly" id="edge15_Node000012_Node000011" title=" " alt="" coords="803,262,833,260,838,259,804,267"/>
+<area shape="poly" id="edge17_Node000013_Node000002" title=" " alt="" coords="283,45,335,35,330,37,285,50"/>
+</map>

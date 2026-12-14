@@ -28,7 +28,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">CSC_481-BigInt<span id="projectnumber">&#160;v0.8</span>
+   <div id="projectname">CSC_481-BigInt<span id="projectnumber">&#160;v1.0</span>
    </div>
    <div id="projectbrief">Arbitrary precision arithmetics implementation using standard C++ tools</div>
   </td>
@@ -124,11 +124,11 @@ Project components</h1>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Component  </th><th class="markdownTableHeadNone">Purpose  </th><th class="markdownTableHeadNone">Status  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="da/d5b/classBigInt.html" title="Signed arbitrary-precision integer backed by decimal magnitude limbs.">BigInt</a></span>  </td><td class="markdownTableBodyNone">Reusable signed integer arithmetic and conversion library.  </td><td class="markdownTableBodyNone">Core implementation available; validation and review are ongoing.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="da/d5b/classBigInt.html" title="Signed arbitrary-precision integer backed by decimal magnitude limbs.">BigInt</a></span>  </td><td class="markdownTableBodyNone">Reusable signed integer arithmetic and conversion library.  </td><td class="markdownTableBodyNone">Implemented, with automated tests and API documentation.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">BigInt_Math</span>  </td><td class="markdownTableBodyNone">Optional higher-level integer mathematics built on Core.  </td><td class="markdownTableBodyNone">Build scaffolding and placeholder executable; mathematical functions are not yet implemented.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">BigInt_Math</span>  </td><td class="markdownTableBodyNone">Optional higher-level integer mathematics built on Core.  </td><td class="markdownTableBodyNone">Integer mathematics implemented, with automated tests and documented API contracts.  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">EvaluatorDemo</span> (<span class="tt">demo/</span>)  </td><td class="markdownTableBodyNone">Interactive calculator intended to demonstrate the library.  </td><td class="markdownTableBodyNone">In development; the current evaluator uses native <span class="tt">int</span> arithmetic, not arbitrary-precision evaluation.  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">EvaluatorDemo</span> (<span class="tt">demo/</span>)  </td><td class="markdownTableBodyNone">Interactive calculator demonstrating the library.  </td><td class="markdownTableBodyNone">BigInt-based arithmetic, variables, display commands and factorials; see the current limitations below.  </td></tr>
 </table>
 <p>The full project configures all three modules, but consumers of the Core library do not need to depend on the mathematical extensions or evaluator.</p>
 <h1 class="doxsection"><a class="anchor" id="core-functionality"></a>
@@ -142,6 +142,30 @@ Core functionality</h1>
 <li>Representation inspection, limb mutation, normalization, digit counting, and numerical predicates.</li>
 </ul>
 <p>Numerical operations require normalized <a class="el" href="da/d5b/classBigInt.html" title="Signed arbitrary-precision integer backed by decimal magnitude limbs.">BigInt</a> operands unless otherwise documented. Use <span class="tt">normalise()</span> after raw representation edits when necessary. Division truncates toward zero; right shift implements floor division by a power of two. Consult the API reference and SRS for the precise preconditions, input grammar and exception guarantees.</p>
+<h1 class="doxsection"><a class="anchor" id="math-functionality"></a>
+Math functionality</h1>
+<p>BigInt_Math provides integer-domain operations in namespace <span class="tt"><a class="el" href="d8/dbb/namespacebigint.html" title="Namespace for the BigInt library&#39;s free functions and supporting types.">bigint</a></span>, including:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Category  </th><th class="markdownTableHeadNone">Functions  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">General arithmetic  </td><td class="markdownTableBodyNone"><span class="tt">abs</span>, <span class="tt">fdim</span>, <span class="tt">fma</span>, <span class="tt">copysign</span>, <span class="tt">midpoint</span>, <span class="tt">lerp</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Powers, roots and logarithms  </td><td class="markdownTableBodyNone"><span class="tt">pow</span>, <span class="tt">powBounded</span>, <span class="tt">exp2</span>, <span class="tt">exp10</span>, <span class="tt">root</span>, <span class="tt">sqrt</span>, <span class="tt">cbrt</span>, <span class="tt">hypot</span>, <span class="tt">log</span> (explicit integer base), <span class="tt">log2</span>, <span class="tt">log10</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Number theory  </td><td class="markdownTableBodyNone"><span class="tt">gcd</span>, <span class="tt">lcm</span>, <span class="tt">extendedGcd</span>, <span class="tt">isCoprime</span>, <span class="tt">jacobi</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Modular arithmetic  </td><td class="markdownTableBodyNone"><span class="tt">mod</span>, <span class="tt">addmod</span>, <span class="tt">mulmod</span>, <span class="tt">modInverse</span>, <span class="tt">powmod</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Combinatorics and sequences  </td><td class="markdownTableBodyNone"><span class="tt">factorial</span>, <span class="tt">gamma</span>, <span class="tt">tgamma</span>, <span class="tt">binomial</span>, <span class="tt">fibonacciPair</span>, <span class="tt">fibonacci</span>, <span class="tt">lucas</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Perfect-power predicates  </td><td class="markdownTableBodyNone"><span class="tt">isPerfectSquare</span>, <span class="tt">isPerfectCube</span>, <span class="tt">isPerfectPower</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Binary utilities  </td><td class="markdownTableBodyNone"><span class="tt">isPowerOfTwo</span>, <span class="tt">bitWidth</span>, <span class="tt">bitFloor</span>, <span class="tt">bitCeil</span>, <span class="tt">popcount</span>, <span class="tt">countrZero</span>, <span class="tt">countrOne</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Random generation  </td><td class="markdownTableBodyNone"><span class="tt">randomBelow</span> with a caller-supplied uniform random bit generator  </td></tr>
+</table>
+<p>The square-root and general root functions proposed in the SRS as <span class="tt">isqrt</span> and <span class="tt">iroot</span> are available as <span class="tt">sqrt</span> and <span class="tt">root</span>. Math operates on normalized <a class="el" href="da/d5b/classBigInt.html" title="Signed arbitrary-precision integer backed by decimal magnitude limbs.">BigInt</a> operands. Results are exact integers or specified integer truncations; domain restrictions are documented in the API reference. Intermediate calculations may require more storage than their final results. There is no arbitrary-precision fractional type or general transcendental mathematics implementation. Random generation does not provide cryptographic security guarantees.</p>
 <h1 class="doxsection"><a class="anchor" id="requirements"></a>
 Requirements</h1>
 <ul>
@@ -208,7 +232,15 @@ Run the executables</h1>
 <div class="fragment"><div class="line">.\build\msvc-native-debug\BigInt\BigInt.exe</div>
 <div class="line">.\build\msvc-native-debug\BigInt_Math\BigInt_Math.exe</div>
 <div class="line">.\build\msvc-native-debug\demo\EvaluatorDemo.exe</div>
-</div><!-- fragment --><p>The Core playground demonstrates representative operations. The Math playground currently prints a placeholder message. The evaluator is interactive and can be exited with <span class="tt">@exit</span> or end-of-input; it is not yet a demonstration of arbitrary-precision arithmetic.</p>
+</div><!-- fragment --><p>The Core and Math playgrounds are separate executables for experimenting with their respective APIs. The evaluator uses <a class="el" href="da/d5b/classBigInt.html" title="Signed arbitrary-precision integer backed by decimal magnitude limbs.">BigInt</a> for stored values and arithmetic, and BigInt_Math for factorials.</p>
+<p>Example evaluator inputs (without prompts):</p>
+<div class="fragment"><div class="line">n = 25</div>
+<div class="line">n!</div>
+<div class="line">@showdigits ans</div>
+<div class="line">@showscientific ans</div>
+<div class="line">@exit</div>
+</div><!-- fragment --><p>The factorial result is exactly <span class="tt">15511210043330985984000000</span>, displayed in full by <span class="tt">@showdigits ans</span>.</p>
+<p>The current evaluator supports single operands, arithmetic with one of <span class="tt">+</span>, <span class="tt">-</span>, <span class="tt">*</span>, <span class="tt">/</span>, <span class="tt">%</span>, assignment from a single operand, postfix factorial (<span class="tt">!</span>), and the display/session commands. It is not a general expression parser. In particular, shift syntax and assignment of a binary expression are not implemented in the evaluator, although Core supports shifts. Ordinary variable names are normalized to lowercase. Decimal-point literals are converted to integers rather than evaluated using a separate fractional arithmetic mode. The evaluator exposes factorials, not the complete Math API; use the C++ library directly for other Math operations.</p>
 <h1 class="doxsection"><a class="anchor" id="use-the-library"></a>
 Use the library</h1>
 <p>Include the umbrella header <span class="tt"><a class="el" href="d8/d09/bigint_8hpp.html" title="Public umbrella header for the BigInt library.">bigint/bigint.hpp</a></span> and compile the Core sources into the consuming target. For example:</p>
@@ -229,7 +261,25 @@ Use the library</h1>
 <div class="fragment"><div class="line">add_executable(my_app main.cpp)</div>
 <div class="line">target_link_libraries(my_app PRIVATE BigInt_sources)</div>
 </div><!-- fragment --><p><span class="tt">BigInt_sources</span> must already be defined (for example, by adding the repository as a CMake subdirectory). For an external project using the repository as a subdirectory, configure with <span class="tt">BUILD_TESTING=OFF</span> if you do not need its development tests. Avoid separately adding the same Core implementation files to a consuming target. The Core executable's <span class="tt">main.cpp</span>, <span class="tt">private/</span>, and test directories are not propagated by <span class="tt">BigInt_sources</span>.</p>
-<p>The optional <span class="tt">BigInt_Math_sources</span> target inherits Core; <span class="tt">EvaluatorDemo_sources</span> inherits the library targets. There is no installed-package or prebuilt binary distribution workflow defined by the current build configuration.</p>
+<h2 class="doxsection"><a class="anchor" id="use-bigint_math"></a>
+Use BigInt_Math</h2>
+<p>Include the Math umbrella header and link the consuming target against <span class="tt">BigInt_Math_sources</span>, which supplies Math and its Core dependency:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &quot;<a class="code" href="dd/db4/bigint__math_8hpp.html">bigint/bigint_math.hpp</a>&quot;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">    <span class="keyword">const</span> <a class="code hl_class" href="da/d5b/classBigInt.html">BigInt</a> n = <a class="code hl_function" href="d8/dbb/namespacebigint.html#acb68027e4f2dbd3dcb300e1e5c013c5b">bigint::factorial</a>(25);</div>
+<div class="line">    std::cout &lt;&lt; n.<a class="code hl_function" href="da/d5b/classBigInt.html#a94a494aca7e98d925bbb81de5cc4d9df">toStringDec</a>() &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="abigint__math_8hpp_html"><div class="ttname"><a href="dd/db4/bigint__math_8hpp.html">bigint_math.hpp</a></div><div class="ttdoc">Public umbrella header for BigInt_Math.</div></div>
+<div class="ttc" id="anamespacebigint_html_acb68027e4f2dbd3dcb300e1e5c013c5b"><div class="ttname"><a href="d8/dbb/namespacebigint.html#acb68027e4f2dbd3dcb300e1e5c013c5b">bigint::factorial</a></div><div class="ttdeci">BigInt factorial(const BigInt &amp;val)</div><div class="ttdoc">Calculates the factorial of a nonnegative integer.</div><div class="ttdef"><b>Definition</b> <a href="d3/d05/bigint__math__combinatorics_8cpp_source.html#l00051">bigint_math_combinatorics.cpp:51</a></div></div>
+</div><!-- fragment --><p>Expected output: <span class="tt">15511210043330985984000000</span>.</p>
+<div class="fragment"><div class="line">add_executable(my_math_app main.cpp)</div>
+<div class="line">target_link_libraries(my_math_app PRIVATE BigInt_Math_sources)</div>
+</div><!-- fragment --><p>For manual builds, compile both the Core and Math implementation sources, with both include directories and consistent Core configuration settings. The Math playground and test sources are not part of the reusable library.</p>
+<p>To run only the Math tests after building with testing enabled:</p>
+<div class="fragment"><div class="line">ctest --preset gcc-native-debug-asan -L &#39;^BigInt_Math$&#39; --output-on-failure</div>
+</div><!-- fragment --><p><span class="tt">EvaluatorDemo_sources</span> inherits the library targets. There is no installed-package or prebuilt binary distribution workflow defined by the current build configuration.</p>
 <h1 class="doxsection"><a class="anchor" id="documentation-and-contributing"></a>
 Documentation and contributing</h1>
 <ul>

@@ -1,0 +1,23 @@
+<map id="bigint::gamma" name="bigint::gamma">
+<area shape="rect" id="Node000001" title="Calculates the gamma function on positive integer arguments." alt="" coords="5,132,109,159"/>
+<area shape="poly" id="edge7_Node000001_Node000001" title=" " alt="" coords="29,132,24,123,28,114,39,108,57,105,76,108,88,116,83,118,75,113,57,111,41,113,32,117,30,123,34,131"/>
+<area shape="rect" id="Node000002" href="$d8/dbb/namespacebigint.html#acb68027e4f2dbd3dcb300e1e5c013c5b" title="Calculates the factorial of a nonnegative integer." alt="" coords="164,81,270,108"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,129,160,111,156,115,103,134"/>
+<area shape="rect" id="Node000006" href="$da/d5b/classBigInt.html#a9939bbbc7055680cf2871e897a307b46" title="Checks whether the mathematical value is strictly positive." alt="" coords="157,157,277,184"/>
+<area shape="poly" id="edge8_Node000001_Node000006" title=" " alt="" coords="108,151,144,158,139,160,109,156"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="189,81,184,73,188,63,199,57,217,55,236,57,248,66,242,66,234,62,217,60,200,62,192,67,190,72,194,81"/>
+<area shape="rect" id="Node000003" href="$da/d5b/classBigInt.html#a1d27e00f7e1a7ad40c07033e89b89201" title="Returns the maximum supported limb count." alt="" coords="325,5,494,32"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="250,78,324,48,360,37,355,39,326,53,252,83"/>
+<area shape="rect" id="Node000004" href="$da/d5b/classBigInt.html#a95f4a2cafc7ab33729f40d0415831044" title="Inspects the stored sign flag, independently of normalization." alt="" coords="552,107,677,133"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="270,89,374,86,495,92,548,103,542,103,494,97,374,92,271,94"/>
+<area shape="rect" id="Node000005" href="$da/d5b/classBigInt.html#a39df971483463240fc44eb500225cf83" title="Converts the mathematical value to a native integral type." alt="" coords="365,107,454,133"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="270,99,352,111,347,113,271,104"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="455,117,539,120,534,120,455,123"/>
+<area shape="poly" id="edge9_Node000006_Node000004" title=" " alt="" coords="277,165,379,157,494,143,543,136,537,138,495,148,379,162,278,170"/>
+<area shape="rect" id="Node000007" href="$da/d5b/classBigInt.html#ab090d1656a4ea58f01ab2fdf37b3af9c" title="Checks whether a normalized BigInt represents zero." alt="" coords="360,208,459,235"/>
+<area shape="poly" id="edge10_Node000006_Node000007" title=" " alt="" coords="271,182,348,204,343,205,270,187"/>
+<area shape="rect" id="Node000008" href="$da/d5b/classBigInt.html#ab2a52efd44c2e7057cc5397dba711ef8" title="Returns the first, Least Significant, limb of the Bigint." alt="" coords="547,183,682,209"/>
+<area shape="poly" id="edge11_Node000007_Node000008" title=" " alt="" coords="460,213,529,207,534,206,460,218"/>
+<area shape="rect" id="Node000009" href="$da/d5b/classBigInt.html#a364f902e99cfe9e85fdb8629f1a36393" title="Returns the number of stored limbs." alt="" coords="542,233,687,260"/>
+<area shape="poly" id="edge12_Node000007_Node000009" title=" " alt="" coords="460,225,530,236,524,236,460,230"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="bigint::detail::hasPowerResidue" name="bigint::detail::hasPowerResidue">
+<area shape="rect" id="Node000001" title="Rejects impossible power candidates using low&#45;limb residues." alt="" coords="5,5,211,32"/>
+<area shape="rect" id="Node000002" href="$da/d5b/classBigInt.html#ab2a52efd44c2e7057cc5397dba711ef8" title="Returns the first, Least Significant, limb of the Bigint." alt="" coords="259,5,394,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="211,16,246,19,241,19,211,21"/>
+</map>

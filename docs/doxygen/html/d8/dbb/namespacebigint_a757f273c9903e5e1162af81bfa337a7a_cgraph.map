@@ -1,0 +1,37 @@
+<map id="bigint::bitCeil" name="bigint::bitCeil">
+<area shape="rect" id="Node000001" title="Calculates the least power of two not less than an integer." alt="" coords="5,152,103,179"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="28,152,24,143,27,134,37,128,54,125,72,128,83,136,78,138,70,133,54,131,39,133,31,137,29,143,33,151"/>
+<area shape="rect" id="Node000002" href="$d8/dbb/namespacebigint.html#a8bffbe6dc344b9f30a793e7c5a98ed6b" title="Calculates the greatest power of two not exceeding an integer." alt="" coords="151,152,254,179"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="102,163,137,164,133,167,104,168"/>
+<area shape="rect" id="Node000010" href="$da/d5b/classBigInt.html#a95f4a2cafc7ab33729f40d0415831044" title="Inspects the stored sign flag, independently of normalization." alt="" coords="678,51,803,77"/>
+<area shape="poly" id="edge19_Node000001_Node000010" title=" " alt="" coords="79,149,150,114,240,72,312,44,387,24,485,11,558,3,590,4,630,11,669,24,706,43,701,43,667,29,629,16,589,9,558,8,486,16,388,30,314,49,242,77,152,119,83,154"/>
+<area shape="rect" id="Node000012" href="$da/d5b/classBigInt.html#ab090d1656a4ea58f01ab2fdf37b3af9c" title="Checks whether a normalized BigInt represents zero." alt="" coords="153,279,252,305"/>
+<area shape="poly" id="edge20_Node000001_Node000012" title=" " alt="" coords="72,177,176,267,171,270,70,181"/>
+<area shape="poly" id="edge9_Node000002_Node000002" title=" " alt="" coords="176,151,172,143,175,134,185,128,202,125,220,128,231,137,226,137,218,133,202,131,187,133,179,137,177,143,181,152"/>
+<area shape="rect" id="Node000003" href="$da/d5b/classBigInt.html#af677021c0987fc2a48da06837ed29c58" title="Constructs canonical zero." alt="" coords="321,228,418,255"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="234,177,327,221,322,222,234,182"/>
+<area shape="rect" id="Node000007" href="$d8/dbb/namespacebigint.html#a3d955ae77e0afdb248b1f13376cb77ed" title="Calculates the number of bits in the mathematical binary representation." alt="" coords="316,127,424,153"/>
+<area shape="poly" id="edge10_Node000002_Node000007" title=" " alt="" coords="254,155,303,150,298,152,255,160"/>
+<area shape="poly" id="edge17_Node000002_Node000010" title=" " alt="" coords="254,174,330,186,425,193,476,193,528,188,580,178,629,163,656,149,680,129,718,91,723,89,684,133,659,153,631,168,581,184,529,193,477,198,425,199,329,192,255,180"/>
+<area shape="rect" id="Node000011" href="$da/d5b/classBigInt.html#a39df971483463240fc44eb500225cf83" title="Converts the mathematical value to a native integral type." alt="" coords="513,25,602,52"/>
+<area shape="poly" id="edge18_Node000002_Node000011" title=" " alt="" coords="216,149,252,118,301,88,351,70,403,56,500,42,495,44,404,61,353,75,303,93,256,123,219,154"/>
+<area shape="rect" id="Node000004" href="$da/d5b/classBigInt.html#aed7862704019b417cb9754feb5e5edec" title="Replaces the representation with canonical zero." alt="" coords="497,228,618,255"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="418,239,484,241,479,242,419,244"/>
+<area shape="rect" id="Node000005" href="$d8/dbb/namespacebigint.html#aef61d15f52231184508cb7493f5ae603" title="Converts a boolean to its lowercase text representation." alt="" coords="851,228,983,255"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="618,239,838,241,832,242,619,244"/>
+<area shape="rect" id="Node000006" href="$da/d5b/classBigInt.html#a8edccd25a50ff5ea287c7697973f8f1f" title="Clears all stored limbs and resets the sign flag." alt="" coords="695,203,786,229"/>
+<area shape="poly" id="edge7_Node000004_Node000006" title=" " alt="" coords="618,230,682,224,676,225,619,236"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="887,227,881,219,885,210,897,204,917,201,938,204,951,213,946,212,937,209,917,207,899,209,889,213,887,219,891,229"/>
+<area shape="poly" id="edge8_Node000006_Node000005" title=" " alt="" coords="787,220,839,230,833,230,786,225"/>
+<area shape="poly" id="edge11_Node000007_Node000007" title=" " alt="" coords="340,126,336,118,339,108,351,102,370,100,390,103,402,112,397,112,388,108,370,105,352,107,343,112,341,118,346,127"/>
+<area shape="rect" id="Node000008" href="$da/d5b/classBigInt.html#ac0ea695e4944c59e97187943df8cf449" title="Retrieves the last, Most Significant, limb of the Bigint." alt="" coords="490,127,625,153"/>
+<area shape="poly" id="edge12_Node000007_Node000008" title=" " alt="" coords="424,137,478,139,472,141,425,143"/>
+<area shape="rect" id="Node000009" href="$da/d5b/classBigInt.html#a364f902e99cfe9e85fdb8629f1a36393" title="Returns the number of stored limbs." alt="" coords="485,304,630,331"/>
+<area shape="poly" id="edge13_Node000007_Node000009" title=" " alt="" coords="384,151,487,265,524,296,519,295,484,269,382,156"/>
+<area shape="poly" id="edge14_Node000007_Node000010" title=" " alt="" coords="424,125,485,112,665,78,660,80,486,117,425,131"/>
+<area shape="poly" id="edge15_Node000007_Node000011" title=" " alt="" coords="391,124,484,68,512,58,507,60,487,73,393,129"/>
+<area shape="poly" id="edge16_Node000011_Node000010" title=" " alt="" coords="602,42,665,53,660,54,603,48"/>
+<area shape="poly" id="edge22_Node000012_Node000009" title=" " alt="" coords="248,303,302,315,389,321,473,323,468,323,388,326,302,320,247,309"/>
+<area shape="rect" id="Node000013" href="$da/d5b/classBigInt.html#ab2a52efd44c2e7057cc5397dba711ef8" title="Returns the first, Least Significant, limb of the Bigint." alt="" coords="302,279,437,305"/>
+<area shape="poly" id="edge21_Node000012_Node000013" title=" " alt="" coords="252,289,289,292,284,292,253,295"/>
+</map>

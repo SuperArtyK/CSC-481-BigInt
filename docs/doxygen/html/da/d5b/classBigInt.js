@@ -24,6 +24,7 @@ var classBigInt =
     [ "getLastLimb", "da/d5b/classBigInt.html#ac0ea695e4944c59e97187943df8cf449", null ],
     [ "getLimb", "da/d5b/classBigInt.html#ab1daffa824bd573240330ea9aea5dbbc", null ],
     [ "getLimbCount", "da/d5b/classBigInt.html#a364f902e99cfe9e85fdb8629f1a36393", null ],
+    [ "getMaxLimbCount", "da/d5b/classBigInt.html#a1d27e00f7e1a7ad40c07033e89b89201", null ],
     [ "isEven", "da/d5b/classBigInt.html#a8bb7d29dccf2529490a97b7e25beec98", null ],
     [ "isNegative", "da/d5b/classBigInt.html#a95f4a2cafc7ab33729f40d0415831044", null ],
     [ "isNormalised", "da/d5b/classBigInt.html#a6f7132b05022dfd943a8d1836308886c", null ],

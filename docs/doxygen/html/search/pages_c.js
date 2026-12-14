@@ -5,5 +5,5 @@ var searchData=
   ['formatting_2',['4.3 Output and formatting',['../d9/df7/md_docs_2SRS.html#autotoc_md43-output-and-formatting',1,'']]],
   ['formatting_20and_20limb_20access_3',['3.5 Additional operations, formatting, and limb access',['../d9/df7/md_docs_2SRS.html#autotoc_md35-additional-operations-formatting-and-limb-access',1,'']]],
   ['fractional_20literal_20calculator_20mode_4',['5.2 Fractional-literal calculator mode',['../d9/df7/md_docs_2SRS.html#autotoc_md52-fractional-literal-calculator-mode',1,'']]],
-  ['functionality_5',['Core functionality',['../index.html#core-functionality',1,'']]]
+  ['functionality_5',['functionality',['../index.html#core-functionality',1,'Core functionality'],['../index.html#math-functionality',1,'Math functionality']]]
 ];

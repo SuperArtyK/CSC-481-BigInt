@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['m_5fbnegative_0',['m_bNegative',['../da/d5b/classBigInt.html#ad969c3da1bc62b1e653121e8e4f7a825',1,'BigInt']]],
-  ['m_5flstdigits_1',['m_lstDigits',['../da/d5b/classBigInt.html#abfe4710e84fd55a5335570273aaeab08',1,'BigInt']]]
+  ['limb_0',['limb',['../da/dd9/structbigint_1_1LimbShiftResult.html#a621d164ba15101f0606d62570f620869',1,'bigint::LimbShiftResult']]],
+  ['limb_5fdigits_1',['LIMB_DIGITS',['../de/dd5/bigint__config_8hpp.html#adace4e53cc742cf9f5c1566198cbaae7',1,'bigint_config.hpp']]],
+  ['low_2',['low',['../dd/df6/structbigint_1_1LimbProduct.html#a305e5cfd6d88ae0006027a1b811f4ba7',1,'bigint::LimbProduct']]]
 ];

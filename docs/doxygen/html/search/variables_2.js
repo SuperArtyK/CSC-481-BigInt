@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['high_0',['high',['../dd/df6/structbigint_1_1LimbProduct.html#a8c143976aea48719c35cc22e3f799b0d',1,'bigint::LimbProduct']]]
+  ['gcd_0',['gcd',['../d6/d98/structbigint_1_1ExtendedGcdResult.html#af3be5db1e930952f7960ea57df59f9c0',1,'bigint::ExtendedGcdResult']]]
 ];
