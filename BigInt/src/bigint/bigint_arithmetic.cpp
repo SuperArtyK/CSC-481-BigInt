@@ -225,30 +225,7 @@ BigInt BigInt::operator*(const BigInt& rhs) const {
 	result.m_bNegative = negative;
 	return result;
 }
-//--------------------------Factorial----------------------------------
-BigInt BigInt::factorial() const
-{
-	if (isNegative()) {
-		throw std::domain_error(
-			"UNDEFINED"
-		);
-	}
-	if (*this > std::numeric_limits<std::uint64_t>::max()) {
-		throw std::length_error(
-			"Factorial overflow, bigint too big"
-		);
-	}
 
-	BigInt result = 1;
-	//BigInt current = *this;
-	std::uint64_t current = toInt<std::uint64_t>().value();
-	//while (!current.isZero()) {
-	while (current) {
-		result = result * current;
-		--current;
-	}
-	return result;
-}
 //------------------------Division------------------------------------
 
 void BigInt::validateDivisor(const BigInt& rhs) {
@@ -410,7 +387,17 @@ bigint::DivModResult BigInt::divmod(const BigInt& rhs) const {
 
 BigInt BigInt::operator%(const BigInt& rhs) const {
 	BigInt::validateDivisor(rhs);
-
+	
+	if (rhs == 1) {
+		return 0;
+	}
+	if (rhs == 2) {
+		if (this->isEven()) {
+			return 0;
+		}
+		return this->isNegative() ? -1 : 1;
+	}
+	
 	BigInt remainder;
 
 	this->divide(rhs, nullptr, &remainder);

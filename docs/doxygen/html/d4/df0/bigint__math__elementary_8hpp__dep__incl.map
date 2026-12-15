@@ -1,0 +1,49 @@
+<map id="BigInt_Math/include/bigint/bigint_math_elementary.hpp" name="BigInt_Math/include/bigint/bigint_math_elementary.hpp">
+<area shape="rect" id="Node000001" title="Inline elementary mathematics definitions." alt="" coords="3278,5,3615,32"/>
+<area shape="rect" id="Node000002" href="$dd/db4/bigint__math_8hpp.html" title="Public umbrella header for BigInt_Math." alt="" coords="3312,80,3580,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="3448,46,3448,81,3444,78,3444,50"/>
+<area shape="rect" id="Node000003" href="$de/d78/BigInt__Math_2main_8cpp_source.html" title=" " alt="" coords="5,155,154,181"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="3294,95,2660,101,1755,110,838,127,455,141,165,157,154,158,154,153,165,152,455,135,838,122,1755,104,2660,95,3299,95"/>
+<area shape="rect" id="Node000004" href="$d5/d7b/bigint__math__arithmetic_8cpp.html" title="Arithmetic mathematics implementation." alt="" coords="177,155,486,181"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="3294,95,2828,101,2137,110,1327,127,909,141,498,157,486,158,486,153,498,152,908,135,1327,122,2137,104,2828,95,3300,95"/>
+<area shape="rect" id="Node000005" href="$d4/dc8/bigint__math__binary_8cpp.html" title="Binary mathematics implementation." alt="" coords="510,155,796,181"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="3294,95,2871,101,2256,111,1539,128,808,157,796,158,796,153,807,152,1539,123,2256,105,2871,96,3299,95"/>
+<area shape="rect" id="Node000006" href="$d3/d05/bigint__math__combinatorics_8cpp.html" title="Combinatorics mathematics implementation." alt="" coords="820,155,1152,181"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="3294,97,2396,116,1786,133,1165,157,1153,158,1152,153,1165,152,1786,128,2396,111,3300,96"/>
+<area shape="rect" id="Node000007" href="$da/d7d/bigint__math__elementary_8cpp.html" title="Elementary mathematics implementation." alt="" coords="1177,155,1491,181"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="3295,97,2529,118,2019,135,1502,157,1492,158,1492,153,1502,152,2019,129,2528,113,3300,97"/>
+<area shape="rect" id="Node000008" href="$da/d32/bigint__math__modular_8cpp.html" title="Modular mathematics implementation." alt="" coords="1515,155,1812,181"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="3300,98,2657,121,2243,137,1825,157,1813,158,1812,153,1825,152,2243,132,2657,115,3294,98"/>
+<area shape="rect" id="Node000009" href="$db/d7d/bigint__math__number__theory_8cpp.html" title="Number theory mathematics implementation." alt="" coords="1837,155,2173,181"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="3300,101,2803,126,2185,157,2174,158,2173,153,2185,152,2803,120,3294,101"/>
+<area shape="rect" id="Node000010" href="$d2/d77/bigint__math__predicates_8cpp.html" title="Predicates mathematics implementation." alt="" coords="2197,155,2508,181"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="3300,104,2521,157,2509,158,2509,153,2521,152,3294,104"/>
+<area shape="rect" id="Node000011" href="$df/d03/bigint__math__sequences_8cpp.html" title="Sequences mathematics implementation." alt="" coords="2533,155,2847,181"/>
+<area shape="poly" id="edge10_Node000002_Node000011" title=" " alt="" coords="3301,109,2823,157,2823,151,3295,109"/>
+<area shape="rect" id="Node000012" href="$d2/dfa/test__math__arithmetic_8cpp_source.html" title=" " alt="" coords="2871,155,3146,181"/>
+<area shape="poly" id="edge11_Node000002_Node000012" title=" " alt="" coords="3357,110,3086,157,3085,151,3352,110"/>
+<area shape="rect" id="Node000013" href="$d0/da7/test__math__binary_8cpp_source.html" title=" " alt="" coords="3171,155,3423,181"/>
+<area shape="poly" id="edge12_Node000002_Node000013" title=" " alt="" coords="3409,113,3324,157,3322,151,3404,114"/>
+<area shape="rect" id="Node000014" href="$de/da7/test__math__combinatorics_8cpp_source.html" title=" " alt="" coords="3447,155,3746,181"/>
+<area shape="poly" id="edge13_Node000002_Node000014" title=" " alt="" coords="3487,111,3573,155,3568,153,3485,116"/>
+<area shape="rect" id="Node000015" href="$d2/d77/test__math__elementary_8cpp_source.html" title=" " alt="" coords="3771,155,4052,181"/>
+<area shape="poly" id="edge14_Node000002_Node000015" title=" " alt="" coords="3543,107,3833,154,3827,154,3542,112"/>
+<area shape="rect" id="Node000016" href="$d4/da0/test__math__factorial_8cpp_source.html" title=" " alt="" coords="4077,155,4341,181"/>
+<area shape="poly" id="edge15_Node000002_Node000016" title=" " alt="" coords="3595,106,4079,154,4073,154,3595,111"/>
+<area shape="rect" id="Node000017" href="$da/db8/test__math__modular_8cpp_source.html" title=" " alt="" coords="4365,155,4629,181"/>
+<area shape="poly" id="edge16_Node000002_Node000017" title=" " alt="" coords="3595,101,4353,152,4367,156,4362,155,4353,157,3595,106"/>
+<area shape="rect" id="Node000018" href="$d8/d43/test__math__number__theory_8cpp_source.html" title=" " alt="" coords="4653,155,4956,181"/>
+<area shape="poly" id="edge17_Node000002_Node000018" title=" " alt="" coords="3595,98,4062,120,4641,152,4655,155,4650,155,4641,157,4062,126,3595,104"/>
+<area shape="rect" id="Node000019" href="$db/d0b/test__math__predicates_8cpp_source.html" title=" " alt="" coords="4980,155,5259,181"/>
+<area shape="poly" id="edge18_Node000002_Node000019" title=" " alt="" coords="3595,96,4196,116,4580,132,4969,152,4983,155,4977,155,4969,157,4580,137,4196,121,3595,101"/>
+<area shape="rect" id="Node000020" href="$d6/d1a/test__math__random_8cpp_source.html" title=" " alt="" coords="5282,155,5544,181"/>
+<area shape="poly" id="edge19_Node000002_Node000020" title=" " alt="" coords="3595,94,4316,112,4790,128,5270,152,5285,155,5279,155,5270,157,4790,134,4316,117,3595,100"/>
+<area shape="rect" id="Node000021" href="$df/db4/test__math__regressions_8cpp_source.html" title=" " alt="" coords="5568,155,5853,181"/>
+<area shape="poly" id="edge20_Node000002_Node000021" title=" " alt="" coords="3595,94,4429,110,4988,127,5556,152,5570,155,5564,155,5555,157,4988,132,4429,115,3595,99"/>
+<area shape="rect" id="Node000022" href="$d9/d15/test__math__sequence__values_8cpp_source.html" title=" " alt="" coords="5877,155,6196,181"/>
+<area shape="poly" id="edge21_Node000002_Node000022" title=" " alt="" coords="3595,93,4550,109,5201,126,5865,152,5879,155,5874,155,5865,157,5201,132,4550,114,3595,99"/>
+<area shape="rect" id="Node000023" href="$d8/db6/test__math__sequences_8cpp_source.html" title=" " alt="" coords="6220,155,6502,181"/>
+<area shape="poly" id="edge22_Node000002_Node000023" title=" " alt="" coords="3595,92,4038,95,4684,104,5438,122,5827,135,6209,152,6222,155,6217,155,6209,157,5827,140,5438,127,4684,109,4038,100,3595,98"/>
+<area shape="rect" id="Node000024" href="$dc/d69/demo__handler_8cpp_source.html" title=" " alt="" coords="6525,155,6746,181"/>
+<area shape="poly" id="edge23_Node000002_Node000024" title=" " alt="" coords="3595,93,5038,112,5889,129,6245,140,6514,152,6528,155,6522,155,6514,157,6245,145,5889,134,5038,117,3595,99"/>
+</map>

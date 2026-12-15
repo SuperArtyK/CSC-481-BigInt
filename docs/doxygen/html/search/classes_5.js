@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['strvalidation_0',['StrValidation',['../de/d09/structbigint_1_1StrValidation.html',1,'bigint']]]
+  ['inspector_0',['Inspector',['../dc/d6d/structbigint__test_1_1Inspector.html',1,'bigint_test::Inspector'],['../db/d9c/structInspector.html',1,'Inspector']]]
 ];

@@ -145,4 +145,8 @@ inline BigInt BigInt::getDigitCountExact() const {
 	return count;
 }
 
+inline std::size_t BigInt::getMaxLimbCount() const noexcept {
+	return this->m_lstDigits.max_size();
+}
+
 #endif //CSC_481_BIGINT_BIGINT_ACCESSORS_HPP

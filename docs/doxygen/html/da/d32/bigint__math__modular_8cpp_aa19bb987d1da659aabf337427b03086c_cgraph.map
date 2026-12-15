@@ -1,0 +1,29 @@
+<map id="bigint::detail::mulmodReduced" name="bigint::detail::mulmodReduced">
+<area shape="rect" id="Node000001" title="Calculates the modular product of two already reduced residues." alt="" coords="5,82,203,109"/>
+<area shape="rect" id="Node000002" href="$da/d5b/classBigInt.html#a364f902e99cfe9e85fdb8629f1a36393" title="Returns the number of stored limbs." alt="" coords="468,6,612,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="123,80,178,46,213,29,250,17,302,8,355,4,455,8,450,10,355,9,302,13,251,22,215,34,180,51,126,84"/>
+<area shape="rect" id="Node000003" href="$da/d5b/classBigInt.html#a1d27e00f7e1a7ad40c07033e89b89201" title="Returns the maximum supported limb count." alt="" coords="251,32,420,58"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="167,79,259,61,254,64,169,84"/>
+<area shape="rect" id="Node000004" href="$da/d5b/classBigInt.html#ab67f4a248880a10a2c83505b276e380a" title="Checks whether the mathematical value is odd." alt="" coords="287,133,384,160"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="168,107,274,131,269,134,168,112"/>
+<area shape="rect" id="Node000007" href="$da/d5b/classBigInt.html#ab090d1656a4ea58f01ab2fdf37b3af9c" title="Checks whether a normalized BigInt represents zero." alt="" coords="286,82,385,109"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="202,93,272,95,267,97,204,98"/>
+<area shape="rect" id="Node000008" href="$da/d5b/classBigInt.html#a0654e632fbea2a72041be15b8602684b" title="Exchanges the stored representations of two BigInt objects." alt="" coords="288,184,382,210"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="129,107,184,137,252,169,276,180,270,180,250,174,182,142,128,112"/>
+<area shape="rect" id="Node000005" href="$da/d5b/classBigInt.html#a8bb7d29dccf2529490a97b7e25beec98" title="Checks whether the mathematical value is even." alt="" coords="488,133,592,160"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="384,144,476,146,470,147,385,149"/>
+<area shape="rect" id="Node000006" href="$da/d5b/classBigInt.html#ab2a52efd44c2e7057cc5397dba711ef8" title="Returns the first, Least Significant, limb of the Bigint." alt="" coords="660,108,796,134"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="592,137,648,132,642,133,592,142"/>
+<area shape="poly" id="edge8_Node000007_Node000002" title=" " alt="" coords="385,79,419,68,493,41,498,39,421,73,386,84"/>
+<area shape="poly" id="edge7_Node000007_Node000006" title=" " alt="" coords="386,96,647,115,642,117,386,102"/>
+<area shape="rect" id="Node000009" href="$da/d5b/classBigInt.html#af677021c0987fc2a48da06837ed29c58" title="Constructs canonical zero." alt="" coords="492,184,589,210"/>
+<area shape="poly" id="edge10_Node000008_Node000009" title=" " alt="" coords="383,194,478,197,473,197,383,200"/>
+<area shape="rect" id="Node000010" href="$da/d5b/classBigInt.html#aed7862704019b417cb9754feb5e5edec" title="Replaces the representation with canonical zero." alt="" coords="667,184,789,210"/>
+<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="589,194,654,197,649,197,589,200"/>
+<area shape="rect" id="Node000011" href="$d8/dbb/namespacebigint.html#aef61d15f52231184508cb7493f5ae603" title="Converts a boolean to its lowercase text representation." alt="" coords="983,184,1115,210"/>
+<area shape="poly" id="edge12_Node000010_Node000011" title=" " alt="" coords="789,194,970,197,965,197,789,200"/>
+<area shape="rect" id="Node000012" href="$da/d5b/classBigInt.html#a8edccd25a50ff5ea287c7697973f8f1f" title="Clears all stored limbs and resets the sign flag." alt="" coords="844,209,935,236"/>
+<area shape="poly" id="edge14_Node000010_Node000012" title=" " alt="" coords="790,204,831,213,826,213,789,209"/>
+<area shape="poly" id="edge13_Node000011_Node000011" title=" " alt="" coords="1021,182,1017,175,1020,165,1031,159,1049,157,1069,160,1080,169,1075,168,1067,165,1049,162,1033,164,1024,169,1022,174,1026,185"/>
+<area shape="poly" id="edge15_Node000012_Node000011" title=" " alt="" coords="935,212,965,210,970,210,936,218"/>
+</map>

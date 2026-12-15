@@ -28,7 +28,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">CSC_481-BigInt<span id="projectnumber">&#160;v0.8</span>
+   <div id="projectname">CSC_481-BigInt<span id="projectnumber">&#160;v1.0</span>
    </div>
    <div id="projectbrief">Arbitrary precision arithmetics implementation using standard C++ tools</div>
   </td>
@@ -125,13 +125,13 @@ Collaboration diagram for BigInt:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dd/dec/classBigInt__coll__graph.png" border="0" usemap="#aBigInt_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="aBigInt_coll__map" id="aBigInt_coll__map">
-<area shape="rect" title="Signed arbitrary&#45;precision integer backed by decimal magnitude limbs." alt="" coords="5,288,515,2331"/>
+<area shape="rect" title="Signed arbitrary&#45;precision integer backed by decimal magnitude limbs." alt="" coords="5,288,515,2352"/>
 <area shape="rect" title=" " alt="" coords="140,147,271,216"/>
 <area shape="poly" title=" " alt="" coords="206,213,210,264,211,271,205,271,205,264,206,219"/>
 <area shape="rect" title=" " alt="" coords="183,5,228,75"/>
 <area shape="poly" title=" " alt="" coords="206,72,208,130,203,130,206,77"/>
 <area shape="rect" title=" " alt="" coords="298,147,332,216"/>
-<area shape="poly" title=" " alt="" coords="314,213,313,272,308,271,313,218"/>
+<area shape="poly" title=" " alt="" coords="314,213,313,271,308,271,313,218"/>
 </map>
 </div>
 <table class="memberdecls">
@@ -195,6 +195,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:aed7862704019b417cb9754feb5e5edec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the representation with canonical zero.  <br /></td></tr>
 <tr class="memitem:a364f902e99cfe9e85fdb8629f1a36393" id="r_a364f902e99cfe9e85fdb8629f1a36393"><td class="memItemLeft">std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#a364f902e99cfe9e85fdb8629f1a36393">getLimbCount</a> () const noexcept</td></tr>
 <tr class="memdesc:a364f902e99cfe9e85fdb8629f1a36393"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of stored limbs.  <br /></td></tr>
+<tr class="memitem:a1d27e00f7e1a7ad40c07033e89b89201" id="r_a1d27e00f7e1a7ad40c07033e89b89201"><td class="memItemLeft">std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#a1d27e00f7e1a7ad40c07033e89b89201">getMaxLimbCount</a> () const noexcept</td></tr>
+<tr class="memdesc:a1d27e00f7e1a7ad40c07033e89b89201"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the maximum supported limb count.  <br /></td></tr>
 <tr class="memitem:a52a3dd47c689978179bc84b233c1145e" id="r_a52a3dd47c689978179bc84b233c1145e"><td class="memItemLeft">std::uintmax_t&#160;</td><td class="memItemRight"><a class="el" href="#a52a3dd47c689978179bc84b233c1145e">getDigitCount</a> () const noexcept</td></tr>
 <tr class="memdesc:a52a3dd47c689978179bc84b233c1145e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Counts the decimal digits of the magnitude, excluding the sign.  <br /></td></tr>
 <tr class="memitem:aac64e3a1cc93bd17f255d7851cfce471" id="r_aac64e3a1cc93bd17f255d7851cfce471"><td class="memItemLeft"><a class="el" href="../../da/d5b/classBigInt.html">BigInt</a>&#160;</td><td class="memItemRight"><a class="el" href="#aac64e3a1cc93bd17f255d7851cfce471">getDigitCountExact</a> () const</td></tr>
@@ -1083,7 +1085,7 @@ Here is the call graph for this function:</div>
 <dl class="section return"><dt>Returns</dt><dd>Number of consumed bits. </dd></dl>
 <dl class="section note"><dt>Note</dt><dd>Preserves normalization and nonnegativity on success. Consumes min(remaining, bigint::SHIFT_CHUNK_BITS) exactly; a positive count always makes progress. Only the consumed chunk is converted to a native count. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../da/dff/bigint__arithmetic_8cpp_source.html#l00441">441</a> of file <a class="el" href="../../da/dff/bigint__arithmetic_8cpp_source.html">bigint_arithmetic.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/dff/bigint__arithmetic_8cpp_source.html#l00451">451</a> of file <a class="el" href="../../da/dff/bigint__arithmetic_8cpp_source.html">bigint_arithmetic.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1876,6 +1878,38 @@ Here is the call graph for this function:</div>
 
 </div>
 </div>
+<a id="a1d27e00f7e1a7ad40c07033e89b89201" name="a1d27e00f7e1a7ad40c07033e89b89201"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d27e00f7e1a7ad40c07033e89b89201">&#9670;&#160;</a></span>getMaxLimbCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t BigInt::getMaxLimbCount </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the maximum supported limb count. </p>
+<dl class="section return"><dt>Returns</dt><dd>Maximum number of limbs supported by the underlying container. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Does not guarantee that sufficient memory is available. </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#a364f902e99cfe9e85fdb8629f1a36393" title="Returns the number of stored limbs.">BigInt::getLimbCount()</a> </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="../../d6/dab/bigint__accessors_8hpp_source.html#l00148">148</a> of file <a class="el" href="../../d6/dab/bigint__accessors_8hpp_source.html">bigint_accessors.hpp</a>.</p>
+
+</div>
+</div>
 <a id="a8bb7d29dccf2529490a97b7e25beec98" name="a8bb7d29dccf2529490a97b7e25beec98"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8bb7d29dccf2529490a97b7e25beec98">&#9670;&#160;</a></span>isEven()</h2>
 
@@ -2404,62 +2438,67 @@ Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../da/d5b/classBigInt_adcd8478f2df0b1b503163cb5f93e9b46_cgraph.png" border="0" usemap="#ada/d5b/classBigInt_adcd8478f2df0b1b503163cb5f93e9b46_cgraph" loading="lazy" alt=""/></div>
 <map name="ada/d5b/classBigInt_adcd8478f2df0b1b503163cb5f93e9b46_cgraph" id="ada/d5b/classBigInt_adcd8478f2df0b1b503163cb5f93e9b46_cgraph">
-<area shape="rect" title="Calculates the integer remainder after division by rhs." alt="" coords="5,253,128,280"/>
-<area shape="rect" href="../../da/d5b/classBigInt.html#af677021c0987fc2a48da06837ed29c58" title="Constructs canonical zero." alt="" coords="603,190,700,217"/>
-<area shape="poly" title=" " alt="" coords="126,250,175,239,247,219,321,205,392,199,464,196,590,200,585,202,464,202,392,204,321,210,248,224,176,244,129,255"/>
-<area shape="rect" href="../../da/d5b/classBigInt.html#acca124a3ac36b14d88f50d6e31224479" title="Calculates the requested results using shared integer division." alt="" coords="176,253,273,280"/>
-<area shape="poly" title=" " alt="" coords="127,264,162,265,158,268,130,269"/>
-<area shape="rect" href="../../da/d5b/classBigInt.html#a313d8b9c56dc173ad6f3e5796d272af9" title="Validates the mathematical domain of a divisor." alt="" coords="352,456,502,482"/>
-<area shape="poly" title=" " alt="" coords="85,278,183,351,250,395,322,435,357,451,352,451,320,440,248,400,180,356,84,283"/>
-<area shape="rect" href="../../da/d5b/classBigInt.html#aed7862704019b417cb9754feb5e5edec" title="Replaces the representation with canonical zero." alt="" coords="781,114,902,141"/>
-<area shape="poly" title=" " alt="" coords="691,187,721,176,798,147,793,149,723,181,693,192"/>
-<area shape="rect" href="../../d8/dbb/namespacebigint.html#aef61d15f52231184508cb7493f5ae603" title="Converts a boolean to its lowercase text representation." alt="" coords="1143,64,1276,90"/>
-<area shape="poly" title=" " alt="" coords="901,111,962,100,1131,82,1125,84,962,105,903,116"/>
-<area shape="rect" href="../../da/d5b/classBigInt.html#a8edccd25a50ff5ea287c7697973f8f1f" title="Clears all stored limbs and resets the sign flag." alt="" coords="983,114,1074,141"/>
-<area shape="poly" title=" " alt="" coords="902,125,970,127,965,128,903,130"/>
-<area shape="poly" title=" " alt="" coords="1178,63,1173,55,1177,45,1189,39,1210,37,1231,40,1244,49,1239,48,1230,45,1209,42,1191,44,1181,49,1178,55,1183,64"/>
-<area shape="poly" title=" " alt="" coords="1074,112,1147,94,1142,96,1076,118"/>
-<area shape="poly" title=" " alt="" coords="271,250,320,239,463,217,590,207,585,209,464,223,322,244,274,255"/>
-<area shape="rect" href="../../da/d5b/classBigInt.html#a7ec047426d5832ef7721a14f15f4e2b1" title="Compares two magnitudes independently of their signs." alt="" coords="340,253,514,280"/>
-<area shape="poly" title=" " alt="" coords="273,264,327,265,323,268,274,269"/>
-<area shape="rect" href="../../da/d5b/classBigInt.html#a364f902e99cfe9e85fdb8629f1a36393" title="Returns the number of stored limbs." alt="" coords="770,266,914,293"/>
-<area shape="poly" title=" " alt="" coords="268,278,321,289,438,299,556,299,664,294,757,289,752,290,665,300,556,305,438,304,321,294,269,283"/>
-<area shape="rect" href="../../da/d5b/classBigInt.html#ab2a52efd44c2e7057cc5397dba711ef8" title="Returns the first, Least Significant, limb of the Bigint." alt="" coords="774,468,910,494"/>
-<area shape="poly" title=" " alt="" coords="228,278,235,323,250,383,262,414,278,443,298,470,323,492,379,523,442,540,507,547,572,545,636,538,695,525,788,501,793,500,696,531,637,543,573,551,507,552,441,545,377,528,319,497,294,474,273,446,257,416,245,384,230,324,226,283"/>
-<area shape="rect" href="../../da/d5b/classBigInt.html#ab1daffa824bd573240330ea9aea5dbbc" title="Retrieves the limb value at the given index, 0&#45;based." alt="" coords="597,140,706,166"/>
-<area shape="poly" title=" " alt="" coords="242,250,277,227,320,205,388,184,458,170,584,156,579,158,459,175,389,190,322,210,280,231,245,255"/>
-<area shape="rect" href="../../da/d5b/classBigInt.html#ab090d1656a4ea58f01ab2fdf37b3af9c" title="Checks whether a normalized BigInt represents zero." alt="" coords="602,468,701,494"/>
-<area shape="poly" title=" " alt="" coords="233,278,267,334,292,365,323,391,351,407,376,417,423,426,472,430,534,441,598,463,592,463,533,446,472,435,422,431,375,422,348,412,319,395,288,369,263,337,231,283"/>
-<area shape="rect" href="../../da/d5b/classBigInt.html#a25071fc5f19ae58c77b2bcfceab85eec" title="Writes the unsigned product of this magnitude and a single limb into result." alt="" coords="321,354,533,381"/>
-<area shape="poly" title=" " alt="" coords="241,277,278,306,322,333,356,349,351,350,320,338,275,310,241,283"/>
-<area shape="rect" href="../../da/d5b/classBigInt.html#ad796e56e198962b2799c30ac66e755fa" title="Restores a canonical magnitude and sign representation." alt="" coords="592,38,711,65"/>
-<area shape="poly" title=" " alt="" coords="224,252,229,209,244,149,256,117,272,86,293,59,320,36,354,19,390,8,428,3,467,3,540,14,603,32,598,34,539,19,467,9,429,9,391,13,355,24,322,41,297,62,277,89,261,119,249,150,235,210,229,254"/>
-<area shape="rect" href="../../da/d5b/classBigInt.html#a74daf884ce6d80068e20f23082639e3c" title="Replaces this magnitude with the absolute difference of the magnitudes." alt="" coords="342,50,512,77"/>
-<area shape="poly" title=" " alt="" coords="227,251,238,220,256,177,283,132,319,94,342,82,338,85,323,98,288,136,261,179,243,221,232,254"/>
-<area shape="poly" title=" " alt="" coords="477,250,590,220,585,223,479,255"/>
-<area shape="poly" title=" " alt="" coords="514,267,757,276,752,278,515,272"/>
-<area shape="poly" title=" " alt="" coords="701,465,720,454,756,419,786,379,826,309,831,306,790,382,760,423,723,458,702,470"/>
-<area shape="poly" title=" " alt="" coords="702,478,761,481,756,481,702,484"/>
-<area shape="poly" title=" " alt="" coords="446,352,532,290,618,228,622,225,535,294,449,356"/>
-<area shape="poly" title=" " alt="" coords="533,355,625,341,721,321,792,300,797,299,722,326,626,347,534,360"/>
-<area shape="poly" title=" " alt="" coords="495,379,535,398,551,412,560,426,568,440,583,454,591,461,586,460,580,458,564,443,555,429,547,415,532,402,494,384"/>
-<area shape="rect" href="../../d8/dbb/namespacebigint.html#afc77093cdb95ceadf24d87cbe5d19c2e" title="Multiplies two magnitude limbs without a wider native integer type." alt="" coords="581,417,722,444"/>
-<area shape="poly" title=" " alt="" coords="478,379,589,412,584,413,478,384"/>
-<area shape="poly" title=" " alt="" coords="619,416,613,408,617,399,630,393,652,390,674,393,688,402,682,402,673,398,651,396,632,398,621,402,619,408,624,418"/>
-<area shape="poly" title=" " alt="" coords="683,63,771,100,789,108,783,109,769,105,683,68"/>
-<area shape="poly" title=" " alt="" coords="693,63,724,82,770,153,828,254,823,252,766,156,720,86,693,68"/>
-<area shape="poly" title=" " alt="" coords="669,63,698,91,724,126,745,174,753,214,759,254,772,304,802,385,831,455,826,452,797,387,767,306,754,255,748,215,739,176,719,129,694,94,669,68"/>
-<area shape="rect" href="../../da/d5b/classBigInt.html#ac0ea695e4944c59e97187943df8cf449" title="Retrieves the last, Most Significant, limb of the Bigint." alt="" coords="775,64,909,90"/>
-<area shape="poly" title=" " alt="" coords="711,57,762,66,757,67,712,62"/>
-<area shape="rect" href="../../da/d5b/classBigInt.html#ae66e5ab12ec81c5066a3d23207c500f7" title="Sets the stored sign flag without changing the magnitude." alt="" coords="962,13,1095,40"/>
-<area shape="poly" title=" " alt="" coords="711,45,949,31,944,33,712,50"/>
-<area shape="poly" title=" " alt="" coords="1079,38,1147,59,1142,59,1079,43"/>
-<area shape="poly" title=" " alt="" coords="446,75,517,130,583,176,595,184,590,184,580,181,514,134,445,80"/>
-<area shape="poly" title=" " alt="" coords="512,73,633,95,686,110,723,126,758,154,788,187,830,253,824,252,784,190,754,157,720,130,684,115,631,101,513,78"/>
-<area shape="poly" title=" " alt="" coords="480,75,534,93,583,119,609,133,603,133,580,124,532,98,481,80"/>
-<area shape="poly" title=" " alt="" coords="512,57,579,55,574,57,514,62"/>
-<area shape="poly" title=" " alt="" coords="452,453,491,427,531,391,565,350,594,306,636,233,640,229,598,309,569,353,535,395,494,431,454,458"/>
-<area shape="poly" title=" " alt="" coords="502,470,589,477,583,478,502,476"/>
+<area shape="rect" title="Calculates the integer remainder after division by rhs." alt="" coords="5,137,128,164"/>
+<area shape="rect" href="../../da/d5b/classBigInt.html#af677021c0987fc2a48da06837ed29c58" title="Constructs canonical zero." alt="" coords="631,164,728,190"/>
+<area shape="poly" title=" " alt="" coords="128,150,617,172,614,177,128,156"/>
+<area shape="rect" href="../../da/d5b/classBigInt.html#acca124a3ac36b14d88f50d6e31224479" title="Calculates the requested results using shared integer division." alt="" coords="190,289,287,316"/>
+<area shape="poly" title=" " alt="" coords="83,161,213,278,208,280,83,167"/>
+<area shape="rect" href="../../da/d5b/classBigInt.html#a8bb7d29dccf2529490a97b7e25beec98" title="Checks whether the mathematical value is even." alt="" coords="187,10,290,37"/>
+<area shape="poly" title=" " alt="" coords="84,135,208,44,206,49,88,139"/>
+<area shape="rect" href="../../da/d5b/classBigInt.html#a95f4a2cafc7ab33729f40d0415831044" title="Inspects the stored sign flag, independently of normalization." alt="" coords="176,340,301,366"/>
+<area shape="poly" title=" " alt="" coords="72,161,89,195,110,239,140,285,177,326,183,331,178,332,174,330,136,288,106,242,84,198,73,167"/>
+<area shape="rect" href="../../da/d5b/classBigInt.html#a313d8b9c56dc173ad6f3e5796d272af9" title="Validates the mathematical domain of a divisor." alt="" coords="380,86,530,113"/>
+<area shape="poly" title=" " alt="" coords="127,137,175,129,367,107,363,111,176,134,130,141"/>
+<area shape="rect" href="../../da/d5b/classBigInt.html#aed7862704019b417cb9754feb5e5edec" title="Replaces the representation with canonical zero." alt="" coords="809,200,930,226"/>
+<area shape="poly" title=" " alt="" coords="728,184,796,198,791,199,729,189"/>
+<area shape="rect" href="../../d8/dbb/namespacebigint.html#aef61d15f52231184508cb7493f5ae603" title="Converts a boolean to its lowercase text representation." alt="" coords="1171,250,1304,277"/>
+<area shape="poly" title=" " alt="" coords="931,214,1022,223,1124,236,1168,246,1163,247,1123,241,1022,228,931,220"/>
+<area shape="rect" href="../../da/d5b/classBigInt.html#a8edccd25a50ff5ea287c7697973f8f1f" title="Clears all stored limbs and resets the sign flag." alt="" coords="1011,250,1102,277"/>
+<area shape="poly" title=" " alt="" coords="922,224,998,247,993,248,922,230"/>
+<area shape="poly" title=" " alt="" coords="1206,249,1201,242,1205,232,1217,226,1238,224,1259,226,1272,235,1267,235,1258,231,1237,229,1219,231,1209,236,1206,241,1211,251"/>
+<area shape="poly" title=" " alt="" coords="1103,261,1158,263,1153,264,1103,266"/>
+<area shape="poly" title=" " alt="" coords="286,288,561,217,629,195,624,197,562,222,288,293"/>
+<area shape="rect" href="../../da/d5b/classBigInt.html#a7ec047426d5832ef7721a14f15f4e2b1" title="Compares two magnitudes independently of their signs." alt="" coords="368,390,542,417"/>
+<area shape="poly" title=" " alt="" coords="279,314,302,326,317,337,327,348,336,359,350,369,380,385,375,385,348,374,333,363,323,352,313,341,300,330,279,319"/>
+<area shape="rect" href="../../da/d5b/classBigInt.html#a364f902e99cfe9e85fdb8629f1a36393" title="Returns the number of stored limbs." alt="" coords="798,377,942,404"/>
+<area shape="poly" title=" " alt="" coords="287,314,303,326,320,354,326,381,326,409,323,436,320,461,322,486,331,509,351,531,401,566,449,588,495,598,541,599,588,591,638,576,748,528,783,505,812,476,836,444,853,419,857,416,840,447,816,479,786,510,751,533,640,581,590,596,541,604,494,604,447,593,398,570,347,535,326,512,316,487,315,461,318,435,321,409,321,382,315,356,299,329,287,319"/>
+<area shape="rect" href="../../da/d5b/classBigInt.html#ab2a52efd44c2e7057cc5397dba711ef8" title="Returns the first, Least Significant, limb of the Bigint." alt="" coords="802,74,938,101"/>
+<area shape="poly" title=" " alt="" coords="239,288,247,244,265,184,279,152,298,122,320,94,348,72,382,58,429,51,485,48,546,48,674,58,789,74,784,76,674,64,546,54,485,53,429,56,384,64,350,77,324,98,302,125,284,154,270,186,252,246,244,290"/>
+<area shape="rect" href="../../da/d5b/classBigInt.html#ab1daffa824bd573240330ea9aea5dbbc" title="Retrieves the limb value at the given index, 0&#45;based." alt="" coords="625,492,734,518"/>
+<area shape="poly" title=" " alt="" coords="286,314,303,326,317,346,324,367,325,407,327,444,335,461,351,478,380,496,411,510,445,519,480,524,548,525,612,520,607,521,549,530,479,529,444,524,410,515,377,501,347,482,331,464,322,445,319,407,318,368,312,349,299,330,286,319"/>
+<area shape="rect" href="../../da/d5b/classBigInt.html#ab090d1656a4ea58f01ab2fdf37b3af9c" title="Checks whether a normalized BigInt represents zero." alt="" coords="630,113,729,140"/>
+<area shape="poly" title=" " alt="" coords="255,287,296,256,348,225,417,196,489,171,617,138,613,141,490,176,419,201,350,230,299,261,258,291"/>
+<area shape="rect" href="../../da/d5b/classBigInt.html#a25071fc5f19ae58c77b2bcfceab85eec" title="Writes the unsigned product of this magnitude and a single limb into result." alt="" coords="349,289,561,316"/>
+<area shape="poly" title=" " alt="" coords="286,300,336,301,331,304,288,305"/>
+<area shape="rect" href="../../da/d5b/classBigInt.html#ad796e56e198962b2799c30ac66e755fa" title="Restores a canonical magnitude and sign representation." alt="" coords="620,289,739,316"/>
+<area shape="poly" title=" " alt="" coords="287,313,349,325,455,333,561,325,613,319,608,320,562,330,455,338,349,330,288,319"/>
+<area shape="rect" href="../../da/d5b/classBigInt.html#a74daf884ce6d80068e20f23082639e3c" title="Replaces this magnitude with the absolute difference of the magnitudes." alt="" coords="370,441,540,468"/>
+<area shape="poly" title=" " alt="" coords="284,314,303,326,314,339,321,353,327,379,333,404,339,415,351,427,359,435,354,434,347,431,335,419,328,406,321,380,316,355,310,342,299,330,284,319"/>
+<area shape="poly" title=" " alt="" coords="482,388,522,362,559,326,570,309,576,293,580,263,587,232,594,216,607,201,615,198,619,194,611,204,599,219,592,234,586,264,581,295,574,312,563,329,525,366,485,392"/>
+<area shape="poly" title=" " alt="" coords="542,398,785,392,780,394,543,404"/>
+<area shape="poly" title=" " alt="" coords="730,135,751,150,766,167,775,184,782,216,787,249,800,288,825,329,850,366,845,364,820,332,795,290,782,250,777,217,770,186,761,170,748,154,730,141"/>
+<area shape="poly" title=" " alt="" coords="729,114,789,104,784,106,731,119"/>
+<area shape="poly" title=" " alt="" coords="524,286,560,268,575,252,583,236,591,218,608,200,615,199,619,196,611,204,596,221,588,238,580,255,563,273,527,291"/>
+<area shape="poly" title=" " alt="" coords="522,314,791,372,786,374,522,319"/>
+<area shape="poly" title=" " alt="" coords="476,286,516,257,559,218,573,200,582,183,591,166,608,150,618,146,614,149,611,154,595,170,586,185,578,202,563,222,520,261,479,291"/>
+<area shape="rect" href="../../d8/dbb/namespacebigint.html#afc77093cdb95ceadf24d87cbe5d19c2e" title="Multiplies two magnitude limbs without a wider native integer type." alt="" coords="609,238,750,265"/>
+<area shape="poly" title=" " alt="" coords="517,286,605,268,600,270,519,291"/>
+<area shape="poly" title=" " alt="" coords="647,237,641,230,645,220,658,214,680,212,702,214,716,223,710,223,701,219,679,217,660,219,649,224,647,229,652,239"/>
+<area shape="poly" title=" " alt="" coords="724,286,748,275,772,256,796,236,806,234,811,232,799,241,775,260,751,279,726,291"/>
+<area shape="poly" title=" " alt="" coords="711,314,751,332,829,370,823,370,749,337,711,319"/>
+<area shape="poly" title=" " alt="" coords="730,286,748,275,766,255,775,235,782,213,795,186,847,116,851,112,800,189,787,215,780,237,770,257,751,279,733,291"/>
+<area shape="rect" href="../../da/d5b/classBigInt.html#ac0ea695e4944c59e97187943df8cf449" title="Retrieves the last, Most Significant, limb of the Bigint." alt="" coords="803,250,937,277"/>
+<area shape="poly" title=" " alt="" coords="739,288,791,280,785,281,740,293"/>
+<area shape="rect" href="../../da/d5b/classBigInt.html#ae66e5ab12ec81c5066a3d23207c500f7" title="Sets the stored sign flag without changing the magnitude." alt="" coords="990,301,1123,328"/>
+<area shape="poly" title=" " alt="" coords="739,302,977,311,972,313,740,307"/>
+<area shape="poly" title=" " alt="" coords="1106,298,1170,283,1175,281,1108,303"/>
+<area shape="poly" title=" " alt="" coords="540,441,559,427,579,400,587,373,588,346,584,318,581,289,581,260,588,230,607,201,616,196,620,193,611,204,593,233,586,261,586,289,590,317,593,345,592,374,584,403,563,431,542,446"/>
+<area shape="poly" title=" " alt="" coords="540,439,785,403,780,405,541,444"/>
+<area shape="poly" title=" " alt="" coords="518,466,612,489,607,490,518,471"/>
+<area shape="poly" title=" " alt="" coords="535,438,560,427,590,405,618,379,659,330,663,327,622,382,594,409,563,431,537,443"/>
+<area shape="poly" title=" " alt="" coords="289,15,378,7,493,3,622,8,687,16,750,28,796,44,837,66,831,66,794,48,749,33,686,21,621,13,493,8,378,12,292,20"/>
+<area shape="poly" title=" " alt="" coords="505,111,562,129,610,149,628,157,623,158,608,154,560,134,506,116"/>
+<area shape="poly" title=" " alt="" coords="530,106,617,118,612,120,531,111"/>
 </map>
 </div>
 
@@ -2497,7 +2536,7 @@ Here is the call graph for this function:</div>
 </dl>
 <dl class="section note"><dt>Note</dt><dd>A nonzero remainder has the sign of the original dividend. Self-remainder of a nonzero value produces zero. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../da/dff/bigint__arithmetic_8cpp_source.html#l00398">398</a> of file <a class="el" href="../../da/dff/bigint__arithmetic_8cpp_source.html">bigint_arithmetic.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/dff/bigint__arithmetic_8cpp_source.html#l00408">408</a> of file <a class="el" href="../../da/dff/bigint__arithmetic_8cpp_source.html">bigint_arithmetic.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -3451,7 +3490,7 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../da/dff/bigint__arithmetic_8cpp_source.html#l00484">484</a> of file <a class="el" href="../../da/dff/bigint__arithmetic_8cpp_source.html">bigint_arithmetic.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/dff/bigint__arithmetic_8cpp_source.html#l00494">494</a> of file <a class="el" href="../../da/dff/bigint__arithmetic_8cpp_source.html">bigint_arithmetic.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -3569,7 +3608,7 @@ Zero remains zero for any nonnegative count. </dd>
 <dd>
 Resource failures may leave this <a class="el" href="../../da/d5b/classBigInt.html" title="Signed arbitrary-precision integer backed by decimal magnitude limbs.">BigInt</a> changed or non-normalized. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../da/dff/bigint__arithmetic_8cpp_source.html#l00462">462</a> of file <a class="el" href="../../da/dff/bigint__arithmetic_8cpp_source.html">bigint_arithmetic.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/dff/bigint__arithmetic_8cpp_source.html#l00472">472</a> of file <a class="el" href="../../da/dff/bigint__arithmetic_8cpp_source.html">bigint_arithmetic.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -4641,7 +4680,7 @@ Here is the call graph for this function:</div>
 </dl>
 <dl class="section note"><dt>Note</dt><dd>Sufficiently large counts produce zero or negative one. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../da/dff/bigint__arithmetic_8cpp_source.html#l00544">544</a> of file <a class="el" href="../../da/dff/bigint__arithmetic_8cpp_source.html">bigint_arithmetic.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/dff/bigint__arithmetic_8cpp_source.html#l00554">554</a> of file <a class="el" href="../../da/dff/bigint__arithmetic_8cpp_source.html">bigint_arithmetic.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -4922,7 +4961,7 @@ Sufficiently large counts produce zero or negative one, depending on the origina
 <dd>
 Resource failures may leave this <a class="el" href="../../da/d5b/classBigInt.html" title="Signed arbitrary-precision integer backed by decimal magnitude limbs.">BigInt</a> changed or non-normalized. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../da/dff/bigint__arithmetic_8cpp_source.html#l00494">494</a> of file <a class="el" href="../../da/dff/bigint__arithmetic_8cpp_source.html">bigint_arithmetic.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/dff/bigint__arithmetic_8cpp_source.html#l00504">504</a> of file <a class="el" href="../../da/dff/bigint__arithmetic_8cpp_source.html">bigint_arithmetic.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -5399,7 +5438,7 @@ Here is the call graph for this function:</div>
 <dl class="section pre"><dt>Precondition</dt><dd>This <a class="el" href="../../da/d5b/classBigInt.html" title="Signed arbitrary-precision integer backed by decimal magnitude limbs.">BigInt</a> is normalized. </dd></dl>
 <dl class="section note"><dt>Note</dt><dd>Preserves the sign and normalization on success. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../da/dff/bigint__arithmetic_8cpp_source.html#l00407">407</a> of file <a class="el" href="../../da/dff/bigint__arithmetic_8cpp_source.html">bigint_arithmetic.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/dff/bigint__arithmetic_8cpp_source.html#l00417">417</a> of file <a class="el" href="../../da/dff/bigint__arithmetic_8cpp_source.html">bigint_arithmetic.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -5448,7 +5487,7 @@ Here is the call graph for this function:</div>
 <dl class="section return"><dt>Returns</dt><dd>True if the discarded remainder is nonzero. </dd></dl>
 <dl class="section note"><dt>Note</dt><dd>Normalizes the result without performing signed floor rounding. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../da/dff/bigint__arithmetic_8cpp_source.html#l00423">423</a> of file <a class="el" href="../../da/dff/bigint__arithmetic_8cpp_source.html">bigint_arithmetic.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/dff/bigint__arithmetic_8cpp_source.html#l00433">433</a> of file <a class="el" href="../../da/dff/bigint__arithmetic_8cpp_source.html">bigint_arithmetic.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -6537,7 +6576,7 @@ The destination need not be normalized. Successful extraction produces a normali
 
 <p>Stored negative-sign flag, independent of magnitude. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d6/d58/bigint__declaration_8hpp_source.html#l00860">860</a> of file <a class="el" href="../../d6/d58/bigint__declaration_8hpp_source.html">bigint_declaration.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d6/d58/bigint__declaration_8hpp_source.html#l00866">866</a> of file <a class="el" href="../../d6/d58/bigint__declaration_8hpp_source.html">bigint_declaration.hpp</a>.</p>
 
 </div>
 </div>
@@ -6562,7 +6601,7 @@ The destination need not be normalized. Successful extraction produces a normali
 </div><div class="memdoc">
 <p>Magnitude limbs stored least significant first. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="../../de/dd5/bigint__config_8hpp.html#a042d6b4da3f9c82306b490bd23b24aeb" title="Unsigned integer type used to store a decimal magnitude limb.">limb_t</a> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d6/d58/bigint__declaration_8hpp_source.html#l00857">857</a> of file <a class="el" href="../../d6/d58/bigint__declaration_8hpp_source.html">bigint_declaration.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d6/d58/bigint__declaration_8hpp_source.html#l00863">863</a> of file <a class="el" href="../../d6/d58/bigint__declaration_8hpp_source.html">bigint_declaration.hpp</a>.</p>
 
 </div>
 </div>

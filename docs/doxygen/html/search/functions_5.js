@@ -1,11 +1,9 @@
 var searchData=
 [
-  ['getdigitcount_0',['getDigitCount',['../da/d5b/classBigInt.html#a52a3dd47c689978179bc84b233c1145e',1,'BigInt']]],
-  ['getdigitcountexact_1',['getDigitCountExact',['../da/d5b/classBigInt.html#aac64e3a1cc93bd17f255d7851cfce471',1,'BigInt']]],
-  ['getfirstlimb_2',['getFirstLimb',['../da/d5b/classBigInt.html#ab2a52efd44c2e7057cc5397dba711ef8',1,'BigInt']]],
-  ['getlastlimb_3',['getLastLimb',['../da/d5b/classBigInt.html#ac0ea695e4944c59e97187943df8cf449',1,'BigInt']]],
-  ['getlimb_4',['getLimb',['../da/d5b/classBigInt.html#ab1daffa824bd573240330ea9aea5dbbc',1,'BigInt']]],
-  ['getlimbcount_5',['getLimbCount',['../da/d5b/classBigInt.html#a364f902e99cfe9e85fdb8629f1a36393',1,'BigInt']]],
-  ['getlimbs_6',['getLimbs',['../dc/d6d/structbigint__test_1_1Inspector.html#a619484ef6d15d98c6486e08c9e8e839d',1,'bigint_test::Inspector::getLimbs()'],['../db/d9c/structInspector.html#a619484ef6d15d98c6486e08c9e8e839d',1,'Inspector::getLimbs()']]],
-  ['getnegative_7',['getNegative',['../dc/d6d/structbigint__test_1_1Inspector.html#a514a3a70e55e44d933e6378f5bcfb9a4',1,'bigint_test::Inspector::getNegative()'],['../db/d9c/structInspector.html#a514a3a70e55e44d933e6378f5bcfb9a4',1,'Inspector::getNegative()']]]
+  ['factorial_0',['factorial',['../d8/dbb/namespacebigint.html#acb68027e4f2dbd3dcb300e1e5c013c5b',1,'bigint']]],
+  ['factorialexceedscapacity_1',['factorialExceedsCapacity',['../d3/d05/bigint__math__combinatorics_8cpp.html#af38679b1a582010daa9c5442197857ad',1,'bigint::detail']]],
+  ['fdim_2',['fdim',['../d8/dbb/namespacebigint.html#a21163c69500d39f861ecfa6a50302917',1,'bigint']]],
+  ['fibonacci_3',['fibonacci',['../d8/dbb/namespacebigint.html#ab06ea1c0e9ea5be7d0f26c3a27e74852',1,'bigint']]],
+  ['fibonaccipair_4',['fibonacciPair',['../d8/dbb/namespacebigint.html#a3ec159de3988749be5fe4bd6b6ed5388',1,'bigint']]],
+  ['fma_5',['fma',['../d8/dbb/namespacebigint.html#a14b1b3aff7c1b4aea790e85b09f9c5ff',1,'bigint']]]
 ];

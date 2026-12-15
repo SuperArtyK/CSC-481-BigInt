@@ -1,0 +1,14 @@
+<map id="bigint::countrOne" name="bigint::countrOne">
+<area shape="rect" id="Node000001" title="Counts consecutive one bits starting at the least significant bit." alt="" coords="5,56,126,83"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="37,56,33,47,36,38,47,32,66,29,85,32,96,40,91,41,83,37,65,35,49,37,40,41,38,47,43,55"/>
+<area shape="rect" id="Node000002" href="$da/d5b/classBigInt.html#ab2a52efd44c2e7057cc5397dba711ef8" title="Returns the first, Least Significant, limb of the Bigint." alt="" coords="325,5,460,32"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="87,53,126,33,173,16,242,7,312,9,307,11,243,13,174,21,128,37,90,58"/>
+<area shape="rect" id="Node000003" href="$da/d5b/classBigInt.html#a8bb7d29dccf2529490a97b7e25beec98" title="Checks whether the mathematical value is even." alt="" coords="174,31,277,57"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="125,57,160,53,156,56,127,62"/>
+<area shape="rect" id="Node000004" href="$da/d5b/classBigInt.html#a95f4a2cafc7ab33729f40d0415831044" title="Inspects the stored sign flag, independently of normalization." alt="" coords="330,107,455,133"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="126,76,316,106,313,110,126,81"/>
+<area shape="rect" id="Node000005" href="$da/d5b/classBigInt.html#a39df971483463240fc44eb500225cf83" title="Converts the mathematical value to a native integral type." alt="" coords="181,132,270,159"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="96,81,184,124,180,126,95,86"/>
+<area shape="poly" id="edge4_Node000003_Node000002" title=" " alt="" coords="277,34,312,30,307,32,278,39"/>
+<area shape="poly" id="edge7_Node000005_Node000004" title=" " alt="" coords="270,136,312,132,317,132,271,141"/>
+</map>

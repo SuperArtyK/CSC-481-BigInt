@@ -1,0 +1,22 @@
+<map id="bigint::pow" name="bigint::pow">
+<area shape="rect" id="Node000001" title="Calculates an integer power, truncating toward zero if necessary." alt="" coords="5,80,90,107"/>
+<area shape="poly" id="edge11_Node000001_Node000001" title=" " alt="" coords="21,80,16,71,19,62,30,56,48,53,66,56,77,64,72,65,64,61,47,59,32,61,24,65,22,71,26,79"/>
+<area shape="rect" id="Node000002" href="$da/d5b/classBigInt.html#af677021c0987fc2a48da06837ed29c58" title="Constructs canonical zero." alt="" coords="152,29,249,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,77,145,60,141,63,91,82"/>
+<area shape="rect" id="Node000006" href="$da/d5b/classBigInt.html#a95f4a2cafc7ab33729f40d0415831044" title="Inspects the stored sign flag, independently of normalization." alt="" coords="138,80,263,107"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="90,91,125,92,120,94,91,96"/>
+<area shape="rect" id="Node000007" href="$da/d5b/classBigInt.html#ab67f4a248880a10a2c83505b276e380a" title="Checks whether the mathematical value is odd." alt="" coords="152,131,249,157"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="91,105,146,124,141,126,90,110"/>
+<area shape="rect" id="Node000003" href="$da/d5b/classBigInt.html#aed7862704019b417cb9754feb5e5edec" title="Replaces the representation with canonical zero." alt="" coords="311,29,432,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="249,40,299,42,293,43,250,45"/>
+<area shape="rect" id="Node000004" href="$d8/dbb/namespacebigint.html#aef61d15f52231184508cb7493f5ae603" title="Converts a boolean to its lowercase text representation." alt="" coords="664,29,796,56"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="433,40,651,42,646,43,433,45"/>
+<area shape="rect" id="Node000005" href="$da/d5b/classBigInt.html#a8edccd25a50ff5ea287c7697973f8f1f" title="Clears all stored limbs and resets the sign flag." alt="" coords="502,55,594,81"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="433,49,490,59,485,60,433,54"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="698,28,693,21,697,11,710,5,730,3,752,5,765,14,759,14,750,10,730,8,711,10,701,15,698,20,703,30"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="594,59,651,54,646,54,594,64"/>
+<area shape="rect" id="Node000008" href="$da/d5b/classBigInt.html#a8bb7d29dccf2529490a97b7e25beec98" title="Checks whether the mathematical value is even." alt="" coords="320,131,423,157"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="249,141,307,144,302,144,250,147"/>
+<area shape="rect" id="Node000009" href="$da/d5b/classBigInt.html#ab2a52efd44c2e7057cc5397dba711ef8" title="Returns the first, Least Significant, limb of the Bigint." alt="" coords="480,131,616,157"/>
+<area shape="poly" id="edge10_Node000008_Node000009" title=" " alt="" coords="424,141,468,144,462,144,424,147"/>
+</map>

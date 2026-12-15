@@ -28,7 +28,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">CSC_481-BigInt<span id="projectnumber">&#160;v0.8</span>
+   <div id="projectname">CSC_481-BigInt<span id="projectnumber">&#160;v1.0</span>
    </div>
    <div id="projectbrief">Arbitrary precision arithmetics implementation using standard C++ tools</div>
   </td>
@@ -117,10 +117,19 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('de/d78/BigInt_
 <div class="contents">
 <div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="keywordtype">int</span> main() {</div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;Hello from BigInt_Math!\n&quot;</span>;</div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span>    <span class="keywordflow">return</span> 0;</div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span>}</div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &quot;<a class="code" href="../../dd/db4/bigint__math_8hpp.html">bigint/bigint_math.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="keywordtype">int</span> main() {</div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;Hello from BigInt_Math!\n&quot;</span>;</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span>    std::cout &lt;&lt; <a class="code hl_function" href="../../d8/dbb/namespacebigint.html#a0a4f6d9a5a6e2996c868e00e8d3c8bd2">bigint::log</a>(<a class="code hl_function" href="../../d8/dbb/namespacebigint.html#a394f11ab64edc05717fb014718fd1d03">bigint::pow</a>(14,3) ,14)&lt;&lt;<a class="code hl_define" href="../../df/d93/utils_8hpp.html#a9732970f9ca82af5d3e94cf069402340">NLC</a>;</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span>    </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span>    </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>}</div>
+<div class="ttc" id="abigint__math_8hpp_html"><div class="ttname"><a href="../../dd/db4/bigint__math_8hpp.html">bigint_math.hpp</a></div><div class="ttdoc">Public umbrella header for BigInt_Math.</div></div>
+<div class="ttc" id="anamespacebigint_html_a0a4f6d9a5a6e2996c868e00e8d3c8bd2"><div class="ttname"><a href="../../d8/dbb/namespacebigint.html#a0a4f6d9a5a6e2996c868e00e8d3c8bd2">bigint::log</a></div><div class="ttdeci">BigInt log(const BigInt &amp;num, const BigInt &amp;base)</div><div class="ttdoc">Calculates the integer logarithm in a specified integer base.</div><div class="ttdef"><b>Definition</b> <a href="../../da/d7d/bigint__math__elementary_8cpp_source.html#l00269">bigint_math_elementary.cpp:269</a></div></div>
+<div class="ttc" id="anamespacebigint_html_a394f11ab64edc05717fb014718fd1d03"><div class="ttname"><a href="../../d8/dbb/namespacebigint.html#a394f11ab64edc05717fb014718fd1d03">bigint::pow</a></div><div class="ttdeci">BigInt pow(const BigInt &amp;val, const BigInt &amp;exponent)</div><div class="ttdoc">Calculates an integer power, truncating toward zero if necessary.</div><div class="ttdef"><b>Definition</b> <a href="../../da/d7d/bigint__math__elementary_8cpp_source.html#l00041">bigint_math_elementary.cpp:41</a></div></div>
+<div class="ttc" id="autils_8hpp_html_a9732970f9ca82af5d3e94cf069402340"><div class="ttname"><a href="../../df/d93/utils_8hpp.html#a9732970f9ca82af5d3e94cf069402340">NLC</a></div><div class="ttdeci">#define NLC</div><div class="ttdoc">Newline character literal.</div><div class="ttdef"><b>Definition</b> <a href="../../df/d93/utils_8hpp_source.html#l00023">utils.hpp:23</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

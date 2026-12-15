@@ -8,26 +8,26 @@
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="3082,46,3083,81,3079,78,3079,50"/>
 <area shape="rect" id="Node000005" href="$d6/d58/bigint__declaration_8hpp.html" title="BigInt class declaration." alt="" coords="2251,80,2516,107"/>
 <area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="2968,32,2506,82,2505,77,2974,31"/>
-<area shape="rect" id="Node000060" href="$db/db5/test__digitcount_8cpp_source.html" title=" " alt="" coords="3276,80,3506,107"/>
-<area shape="poly" id="edge71_Node000001_Node000060" title=" " alt="" coords="3150,33,3340,79,3334,79,3150,39"/>
-<area shape="rect" id="Node000061" href="$d4/dac/test__string__validation_8cpp_source.html" title=" " alt="" coords="3530,80,3799,107"/>
-<area shape="poly" id="edge72_Node000001_Node000061" title=" " alt="" coords="3190,31,3565,79,3559,79,3190,36"/>
-<area shape="rect" id="Node000062" href="$d1/d17/test__utils__macros_8cpp_source.html" title=" " alt="" coords="3823,80,4072,107"/>
-<area shape="poly" id="edge73_Node000001_Node000062" title=" " alt="" coords="3190,26,3812,77,3825,81,3820,81,3811,83,3190,31"/>
+<area shape="rect" id="Node000090" href="$db/db5/test__digitcount_8cpp_source.html" title=" " alt="" coords="3276,80,3506,107"/>
+<area shape="poly" id="edge71_Node000001_Node000090" title=" " alt="" coords="3150,33,3340,79,3334,79,3150,39"/>
+<area shape="rect" id="Node000091" href="$d4/dac/test__string__validation_8cpp_source.html" title=" " alt="" coords="3530,80,3799,107"/>
+<area shape="poly" id="edge72_Node000001_Node000091" title=" " alt="" coords="3190,31,3565,79,3559,79,3190,36"/>
+<area shape="rect" id="Node000092" href="$d1/d17/test__utils__macros_8cpp_source.html" title=" " alt="" coords="3823,80,4072,107"/>
+<area shape="poly" id="edge73_Node000001_Node000092" title=" " alt="" coords="3190,26,3812,77,3825,81,3820,81,3811,83,3190,31"/>
 <area shape="rect" id="Node000006" href="$d8/d09/bigint_8hpp.html" title="Public umbrella header for the BigInt library." alt="" coords="2658,304,2853,331"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="2267,109,2165,132,2118,146,2077,162,2046,181,2027,203,2024,214,2025,226,2030,240,2041,254,2052,262,2071,269,2127,281,2294,298,2488,308,2660,315,2655,315,2488,313,2294,304,2127,286,2069,274,2050,266,2037,258,2026,242,2020,228,2019,214,2022,200,2042,177,2075,157,2116,141,2164,127,2261,110"/>
-<area shape="rect" id="Node000054" href="$d6/dab/bigint__accessors_8hpp.html" title="Inline BigInt accessors and unary operators." alt="" coords="2051,229,2313,256"/>
-<area shape="poly" id="edge59_Node000005_Node000054" title=" " alt="" coords="2287,110,2214,131,2186,143,2169,156,2163,173,2164,193,2177,230,2172,227,2158,194,2157,172,2165,153,2184,139,2212,126,2282,111"/>
-<area shape="rect" id="Node000055" href="$d7/d41/bigint__arithmetic_8hpp.html" title="Inline implementations of BigInt arithmetic operators." alt="" coords="2338,229,2597,256"/>
-<area shape="poly" id="edge61_Node000005_Node000055" title=" " alt="" coords="2410,115,2442,153,2459,193,2467,230,2463,227,2454,195,2437,156,2408,120"/>
-<area shape="rect" id="Node000056" href="$da/d61/bigint__comparison_8hpp.html" title="Template implementations of BigInt numerical comparisons." alt="" coords="2621,229,2890,256"/>
-<area shape="poly" id="edge63_Node000005_Node000056" title=" " alt="" coords="2416,113,2474,146,2542,179,2622,206,2699,229,2694,229,2620,212,2540,184,2471,151,2415,118"/>
-<area shape="rect" id="Node000057" href="$dd/dcf/bigint__construction_8hpp.html" title="Template implementations of BigInt construction and assignment." alt="" coords="2553,155,2827,181"/>
-<area shape="poly" id="edge65_Node000005_Node000057" title=" " alt="" coords="2452,108,2639,154,2634,154,2452,113"/>
-<area shape="rect" id="Node000058" href="$db/d87/bigint__conversion_8hpp.html" title="Implementations of BigInt conversions to native numeric types." alt="" coords="2851,155,3116,181"/>
-<area shape="poly" id="edge67_Node000005_Node000058" title=" " alt="" coords="2504,106,2881,154,2875,154,2504,112"/>
-<area shape="rect" id="Node000059" href="$d6/d3f/bigint__decimal_8hpp.html" title="Shared inline decimal parsing, display and stream operations." alt="" coords="2180,155,2427,181"/>
-<area shape="poly" id="edge69_Node000005_Node000059" title=" " alt="" coords="2361,116,2318,157,2316,152,2356,118"/>
+<area shape="rect" id="Node000084" href="$d6/dab/bigint__accessors_8hpp.html" title="Inline BigInt accessors and unary operators." alt="" coords="2051,229,2313,256"/>
+<area shape="poly" id="edge59_Node000005_Node000084" title=" " alt="" coords="2287,110,2214,131,2186,143,2169,156,2163,173,2164,193,2177,230,2172,227,2158,194,2157,172,2165,153,2184,139,2212,126,2282,111"/>
+<area shape="rect" id="Node000085" href="$d7/d41/bigint__arithmetic_8hpp.html" title="Inline implementations of BigInt arithmetic operators." alt="" coords="2338,229,2597,256"/>
+<area shape="poly" id="edge61_Node000005_Node000085" title=" " alt="" coords="2410,115,2442,153,2459,193,2467,230,2463,227,2454,195,2437,156,2408,120"/>
+<area shape="rect" id="Node000086" href="$da/d61/bigint__comparison_8hpp.html" title="Template implementations of BigInt numerical comparisons." alt="" coords="2621,229,2890,256"/>
+<area shape="poly" id="edge63_Node000005_Node000086" title=" " alt="" coords="2416,113,2474,146,2542,179,2622,206,2699,229,2694,229,2620,212,2540,184,2471,151,2415,118"/>
+<area shape="rect" id="Node000087" href="$dd/dcf/bigint__construction_8hpp.html" title="Template implementations of BigInt construction and assignment." alt="" coords="2553,155,2827,181"/>
+<area shape="poly" id="edge65_Node000005_Node000087" title=" " alt="" coords="2452,108,2639,154,2634,154,2452,113"/>
+<area shape="rect" id="Node000088" href="$db/d87/bigint__conversion_8hpp.html" title="Implementations of BigInt conversions to native numeric types." alt="" coords="2851,155,3116,181"/>
+<area shape="poly" id="edge67_Node000005_Node000088" title=" " alt="" coords="2504,106,2881,154,2875,154,2504,112"/>
+<area shape="rect" id="Node000089" href="$d6/d3f/bigint__decimal_8hpp.html" title="Shared inline decimal parsing, display and stream operations." alt="" coords="2180,155,2427,181"/>
+<area shape="poly" id="edge69_Node000005_Node000089" title=" " alt="" coords="2361,116,2318,157,2316,152,2356,118"/>
 <area shape="poly" id="edge7_Node000006_Node000002" title=" " alt="" coords="2640,320,2304,326,1812,336,1235,353,646,381,635,382,635,377,646,376,1235,348,1811,330,2304,321,2645,319"/>
 <area shape="rect" id="Node000007" href="$d3/d91/core__main_8cpp_source.html" title=" " alt="" coords="6014,379,6257,405"/>
 <area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="2869,317,4387,335,5317,353,5707,364,6002,376,6016,379,6011,379,6002,381,5707,369,5317,358,4387,341,2869,322"/>
@@ -116,10 +116,10 @@
 <area shape="poly" id="edge52_Node000037_Node000043" title=" " alt="" coords="2632,395,3544,423,4294,451,4307,454,4302,454,4294,456,3544,429,2632,400"/>
 <area shape="poly" id="edge53_Node000037_Node000044" title=" " alt="" coords="2632,394,3689,422,4575,451,4589,454,4584,454,4575,456,3689,428,2632,399"/>
 <area shape="poly" id="edge54_Node000037_Node000045" title=" " alt="" coords="2632,394,3835,422,4861,451,4876,454,4870,454,4861,456,3835,427,2632,399"/>
-<area shape="poly" id="edge60_Node000054_Node000006" title=" " alt="" coords="2298,256,2660,304,2655,304,2298,261"/>
-<area shape="poly" id="edge62_Node000055_Node000006" title=" " alt="" coords="2533,258,2707,304,2702,303,2532,263"/>
-<area shape="poly" id="edge64_Node000056_Node000006" title=" " alt="" coords="2757,270,2757,305,2753,302,2753,274"/>
-<area shape="poly" id="edge66_Node000057_Node000006" title=" " alt="" coords="2786,182,2858,201,2886,213,2904,228,2911,242,2910,255,2903,267,2891,277,2858,294,2819,306,2818,301,2856,289,2888,273,2899,264,2905,254,2906,243,2900,231,2883,218,2856,206,2786,188"/>
-<area shape="poly" id="edge68_Node000058_Node000006" title=" " alt="" coords="2974,194,2954,229,2926,258,2902,274,2875,288,2821,306,2819,301,2873,283,2899,270,2923,254,2950,225,2969,197"/>
-<area shape="poly" id="edge70_Node000059_Node000054" title=" " alt="" coords="2272,189,2204,231,2202,226,2267,190"/>
+<area shape="poly" id="edge60_Node000084_Node000006" title=" " alt="" coords="2298,256,2660,304,2655,304,2298,261"/>
+<area shape="poly" id="edge62_Node000085_Node000006" title=" " alt="" coords="2533,258,2707,304,2702,303,2532,263"/>
+<area shape="poly" id="edge64_Node000086_Node000006" title=" " alt="" coords="2757,270,2757,305,2753,302,2753,274"/>
+<area shape="poly" id="edge66_Node000087_Node000006" title=" " alt="" coords="2786,182,2858,201,2886,213,2904,228,2911,242,2910,255,2903,267,2891,277,2858,294,2819,306,2818,301,2856,289,2888,273,2899,264,2905,254,2906,243,2900,231,2883,218,2856,206,2786,188"/>
+<area shape="poly" id="edge68_Node000088_Node000006" title=" " alt="" coords="2974,194,2954,229,2926,258,2902,274,2875,288,2821,306,2819,301,2873,283,2899,270,2923,254,2950,225,2969,197"/>
+<area shape="poly" id="edge70_Node000089_Node000084" title=" " alt="" coords="2272,189,2204,231,2202,226,2267,190"/>
 </map>

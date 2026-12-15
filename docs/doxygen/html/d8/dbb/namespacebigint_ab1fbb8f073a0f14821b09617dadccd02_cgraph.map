@@ -1,0 +1,97 @@
+<map id="bigint::cbrt" name="bigint::cbrt">
+<area shape="rect" id="Node000001" title="Calculates the integer cube root." alt="" coords="5,369,88,395"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="23,369,19,360,22,351,32,344,47,342,63,345,72,352,67,355,60,350,46,347,33,349,26,354,25,360,28,368"/>
+<area shape="rect" id="Node000002" href="$d8/dbb/namespacebigint.html#a2b0fea70fa916a39f572eeb00a27b100" title="Calculates an integer&#45;order real root, truncated toward zero." alt="" coords="136,369,218,395"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="87,380,122,380,118,384,90,384"/>
+<area shape="poly" id="edge67_Node000002_Node000002" title=" " alt="" coords="153,369,150,360,153,351,162,344,177,342,193,345,202,353,197,354,191,350,177,347,164,349,157,354,155,360,159,368"/>
+<area shape="rect" id="Node000003" href="$d8/dbb/namespacebigint.html#a915820283cf2b2f6aa958fd71422d7e7" title="Calculates ten raised to an integer power." alt="" coords="286,406,381,433"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="217,389,274,403,269,406,219,394"/>
+<area shape="rect" id="Node000014" href="$da/d5b/classBigInt.html#ab090d1656a4ea58f01ab2fdf37b3af9c" title="Checks whether a normalized BigInt represents zero." alt="" coords="1056,203,1156,230"/>
+<area shape="poly" id="edge58_Node000002_Node000014" title=" " alt="" coords="180,368,190,339,207,301,232,262,264,229,325,190,379,171,437,164,511,163,676,163,776,167,876,177,1044,204,1039,205,876,182,776,173,676,169,511,169,438,169,380,176,327,195,268,234,236,266,212,304,195,341,185,369"/>
+<area shape="rect" id="Node000022" href="$da/d5b/classBigInt.html#a95f4a2cafc7ab33729f40d0415831044" title="Inspects the stored sign flag, independently of normalization." alt="" coords="449,355,575,382"/>
+<area shape="poly" id="edge57_Node000002_Node000022" title=" " alt="" coords="217,373,266,367,353,364,436,365,431,368,353,369,266,373,220,378"/>
+<area shape="rect" id="Node000023" href="$da/d5b/classBigInt.html#aac64e3a1cc93bd17f255d7851cfce471" title="Counts the decimal digits without native integer range limitations." alt="" coords="792,811,969,838"/>
+<area shape="poly" id="edge45_Node000002_Node000023" title=" " alt="" coords="187,393,221,439,268,490,396,597,451,637,504,671,621,731,775,797,796,807,791,806,773,802,618,736,502,675,448,641,393,601,264,493,217,442,187,399"/>
+<area shape="rect" id="Node000026" href="$da/d5b/classBigInt.html#a8bb7d29dccf2529490a97b7e25beec98" title="Checks whether the mathematical value is even." alt="" coords="623,507,726,534"/>
+<area shape="poly" id="edge55_Node000002_Node000026" title=" " alt="" coords="193,393,227,419,267,442,356,473,449,494,535,507,609,516,604,518,534,513,448,499,355,478,265,447,224,424,194,399"/>
+<area shape="rect" id="Node000027" href="$d8/dbb/namespacebigint.html#a143bea2a21d9b42123a58fe4af364215" title="Calculates a nonnegative integer power only if it does not exceed a limit." alt="" coords="266,267,401,294"/>
+<area shape="poly" id="edge59_Node000002_Node000027" title=" " alt="" coords="197,367,300,301,297,305,201,370"/>
+<area shape="poly" id="edge43_Node000003_Node000003" title=" " alt="" coords="306,406,302,397,305,388,316,382,334,379,353,382,364,390,359,391,351,387,334,385,318,387,309,391,307,397,311,406"/>
+<area shape="rect" id="Node000004" href="$da/d5b/classBigInt.html#a664a4c72e1f0385872cd3c05008b583f" title="Calculates the integer quotient and remainder simultaneously." alt="" coords="459,406,565,433"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="381,417,446,418,442,421,383,422"/>
+<area shape="poly" id="edge44_Node000003_Node000022" title=" " alt="" coords="380,404,450,385,446,389,383,408"/>
+<area shape="rect" id="Node000005" href="$da/d5b/classBigInt.html#af677021c0987fc2a48da06837ed29c58" title="Constructs canonical zero." alt="" coords="1057,355,1155,382"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="565,412,1044,372,1040,376,566,418"/>
+<area shape="rect" id="Node000009" href="$da/d5b/classBigInt.html#acca124a3ac36b14d88f50d6e31224479" title="Calculates the requested results using shared integer division." alt="" coords="626,457,723,483"/>
+<area shape="poly" id="edge11_Node000004_Node000009" title=" " alt="" coords="557,431,618,451,612,452,558,436"/>
+<area shape="rect" id="Node000021" href="$da/d5b/classBigInt.html#a313d8b9c56dc173ad6f3e5796d272af9" title="Validates the mathematical domain of a divisor." alt="" coords="806,305,955,331"/>
+<area shape="poly" id="edge40_Node000004_Node000021" title=" " alt="" coords="551,403,573,392,587,381,596,369,606,358,621,348,663,332,706,322,793,315,788,317,707,327,664,337,624,353,609,362,600,373,591,384,576,396,554,408"/>
+<area shape="rect" id="Node000006" href="$da/d5b/classBigInt.html#aed7862704019b417cb9754feb5e5edec" title="Replaces the representation with canonical zero." alt="" coords="1237,583,1358,610"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="1123,380,1152,409,1180,443,1195,472,1203,496,1211,519,1228,544,1261,575,1256,574,1224,548,1206,521,1198,497,1190,474,1175,446,1148,412,1122,385"/>
+<area shape="rect" id="Node000007" href="$d8/dbb/namespacebigint.html#aef61d15f52231184508cb7493f5ae603" title="Converts a boolean to its lowercase text representation." alt="" coords="1599,609,1732,635"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="1359,590,1450,589,1552,594,1601,605,1596,605,1551,599,1450,594,1359,596"/>
+<area shape="rect" id="Node000008" href="$da/d5b/classBigInt.html#a8edccd25a50ff5ea287c7697973f8f1f" title="Clears all stored limbs and resets the sign flag." alt="" coords="1439,609,1530,635"/>
+<area shape="poly" id="edge9_Node000006_Node000008" title=" " alt="" coords="1359,602,1426,614,1421,614,1359,608"/>
+<area shape="poly" id="edge8_Node000007_Node000007" title=" " alt="" coords="1634,607,1629,600,1633,590,1645,584,1666,582,1687,585,1700,594,1695,593,1686,590,1665,587,1647,589,1637,594,1634,600,1639,609"/>
+<area shape="poly" id="edge10_Node000008_Node000007" title=" " alt="" coords="1531,619,1586,622,1581,622,1531,625"/>
+<area shape="poly" id="edge12_Node000009_Node000005" title=" " alt="" coords="723,455,773,442,1045,381,1040,384,775,447,725,460"/>
+<area shape="rect" id="Node000010" href="$da/d5b/classBigInt.html#a7ec047426d5832ef7721a14f15f4e2b1" title="Compares two magnitudes independently of their signs." alt="" coords="794,457,967,483"/>
+<area shape="poly" id="edge13_Node000009_Node000010" title=" " alt="" coords="723,468,780,469,775,471,724,473"/>
+<area shape="rect" id="Node000011" href="$da/d5b/classBigInt.html#a364f902e99cfe9e85fdb8629f1a36393" title="Returns the number of stored limbs." alt="" coords="1226,507,1370,534"/>
+<area shape="poly" id="edge18_Node000009_Node000011" title=" " alt="" coords="711,481,728,494,739,508,745,522,750,549,756,574,763,584,775,594,811,607,862,610,922,606,988,597,1124,567,1240,538,1234,540,1125,572,989,602,923,612,862,616,810,612,773,599,759,588,751,576,745,550,740,523,734,510,724,497,711,487"/>
+<area shape="rect" id="Node000012" href="$da/d5b/classBigInt.html#ab2a52efd44c2e7057cc5397dba711ef8" title="Returns the first, Least Significant, limb of the Bigint." alt="" coords="1230,710,1366,737"/>
+<area shape="poly" id="edge16_Node000009_Node000012" title=" " alt="" coords="713,481,728,494,744,521,750,549,748,601,745,626,747,650,756,673,776,695,807,712,852,724,908,731,970,735,1100,734,1217,730,1212,731,1100,740,970,740,907,736,851,729,805,717,772,699,752,676,742,651,740,626,742,601,745,549,739,523,724,497,712,487"/>
+<area shape="rect" id="Node000013" href="$da/d5b/classBigInt.html#ab1daffa824bd573240330ea9aea5dbbc" title="Retrieves the limb value at the given index, 0&#45;based." alt="" coords="1051,457,1161,483"/>
+<area shape="poly" id="edge17_Node000009_Node000013" title=" " alt="" coords="719,481,774,493,880,501,986,493,1039,486,1034,488,987,498,880,506,774,498,720,487"/>
+<area shape="poly" id="edge19_Node000009_Node000014" title=" " alt="" coords="677,455,687,422,706,377,734,330,752,309,772,291,804,270,838,254,909,231,980,219,1043,216,1038,217,980,224,911,236,840,259,806,275,776,295,756,313,738,333,711,379,692,424,681,458"/>
+<area shape="rect" id="Node000015" href="$da/d5b/classBigInt.html#a25071fc5f19ae58c77b2bcfceab85eec" title="Writes the unsigned product of this magnitude and a single limb into result." alt="" coords="774,102,986,129"/>
+<area shape="poly" id="edge22_Node000009_Node000015" title=" " alt="" coords="676,455,685,410,703,343,731,268,750,231,772,196,805,162,844,135,840,139,808,166,776,200,755,234,736,270,708,345,690,411,680,458"/>
+<area shape="rect" id="Node000017" href="$da/d5b/classBigInt.html#ad796e56e198962b2799c30ac66e755fa" title="Restores a canonical magnitude and sign representation." alt="" coords="1046,659,1166,686"/>
+<area shape="poly" id="edge28_Node000009_Node000017" title=" " alt="" coords="712,481,728,494,741,514,747,533,749,571,753,607,761,623,776,639,804,657,835,671,868,681,903,686,970,689,1034,686,1029,687,970,695,902,692,867,686,834,676,802,662,772,643,756,626,748,608,744,572,742,534,736,516,724,497,712,487"/>
+<area shape="rect" id="Node000020" href="$da/d5b/classBigInt.html#a74daf884ce6d80068e20f23082639e3c" title="Replaces this magnitude with the absolute difference of the magnitudes." alt="" coords="795,558,965,585"/>
+<area shape="poly" id="edge35_Node000009_Node000020" title=" " alt="" coords="707,481,728,493,751,516,761,527,775,537,805,553,800,553,773,542,757,531,748,520,724,498,707,487"/>
+<area shape="poly" id="edge14_Node000010_Node000005" title=" " alt="" coords="940,454,985,436,1009,418,1033,399,1054,390,1059,388,1036,403,1012,422,988,440,942,459"/>
+<area shape="poly" id="edge15_Node000010_Node000011" title=" " alt="" coords="926,454,978,442,1042,432,1110,431,1145,435,1179,442,1230,466,1273,498,1267,497,1227,470,1177,447,1144,440,1110,436,1042,438,979,447,928,459"/>
+<area shape="poly" id="edge21_Node000014_Node000011" title=" " alt="" coords="1117,228,1282,494,1277,494,1115,233"/>
+<area shape="poly" id="edge20_Node000014_Node000012" title=" " alt="" coords="1118,228,1150,278,1180,343,1192,384,1199,420,1202,483,1207,546,1214,581,1228,621,1250,662,1277,699,1272,697,1246,665,1223,623,1209,582,1201,547,1197,484,1193,421,1187,385,1175,344,1145,280,1116,233"/>
+<area shape="poly" id="edge23_Node000015_Node000005" title=" " alt="" coords="895,127,1085,344,1080,344,893,132"/>
+<area shape="poly" id="edge24_Node000015_Node000011" title=" " alt="" coords="973,127,1093,153,1145,170,1179,189,1210,224,1235,263,1255,304,1270,348,1290,429,1297,493,1292,491,1284,430,1265,349,1250,307,1231,265,1206,227,1176,194,1143,175,1092,158,974,132"/>
+<area shape="poly" id="edge25_Node000015_Node000014" title=" " alt="" coords="940,127,988,145,1012,163,1036,183,1059,196,1054,197,1033,187,1009,168,985,150,941,132"/>
+<area shape="rect" id="Node000016" href="$d8/dbb/namespacebigint.html#afc77093cdb95ceadf24d87cbe5d19c2e" title="Multiplies two magnitude limbs without a wider native integer type." alt="" coords="1036,102,1176,129"/>
+<area shape="poly" id="edge26_Node000015_Node000016" title=" " alt="" coords="986,113,1023,115,1018,116,987,118"/>
+<area shape="poly" id="edge27_Node000016_Node000016" title=" " alt="" coords="1073,101,1067,93,1071,84,1085,78,1106,75,1129,78,1143,87,1137,87,1127,83,1106,81,1086,83,1075,87,1073,93,1078,102"/>
+<area shape="poly" id="edge34_Node000017_Node000006" title=" " alt="" coords="1141,656,1245,617,1251,615,1143,661"/>
+<area shape="poly" id="edge31_Node000017_Node000011" title=" " alt="" coords="1147,656,1176,639,1191,622,1200,606,1209,589,1224,570,1258,544,1263,542,1228,573,1213,592,1205,608,1196,625,1179,643,1149,661"/>
+<area shape="poly" id="edge29_Node000017_Node000012" title=" " alt="" coords="1160,684,1232,706,1227,706,1159,689"/>
+<area shape="rect" id="Node000018" href="$da/d5b/classBigInt.html#ac0ea695e4944c59e97187943df8cf449" title="Retrieves the last, Most Significant, limb of the Bigint." alt="" coords="1231,811,1365,838"/>
+<area shape="poly" id="edge30_Node000017_Node000018" title=" " alt="" coords="1125,684,1270,802,1265,801,1123,689"/>
+<area shape="rect" id="Node000019" href="$da/d5b/classBigInt.html#ae66e5ab12ec81c5066a3d23207c500f7" title="Sets the stored sign flag without changing the magnitude." alt="" coords="1418,659,1551,686"/>
+<area shape="poly" id="edge32_Node000017_Node000019" title=" " alt="" coords="1166,670,1405,672,1400,673,1166,675"/>
+<area shape="poly" id="edge33_Node000019_Node000007" title=" " alt="" coords="1535,656,1598,641,1603,640,1536,661"/>
+<area shape="poly" id="edge36_Node000020_Node000005" title=" " alt="" coords="902,555,941,528,985,494,1080,395,1084,392,988,497,944,532,904,560"/>
+<area shape="poly" id="edge38_Node000020_Node000011" title=" " alt="" coords="965,559,1034,550,1213,531,1208,532,1035,555,967,564"/>
+<area shape="poly" id="edge37_Node000020_Node000013" title=" " alt="" coords="940,555,985,537,1009,519,1033,500,1054,491,1059,489,1036,504,1012,523,988,542,942,560"/>
+<area shape="poly" id="edge39_Node000020_Node000017" title=" " alt="" coords="912,583,1063,652,1057,653,912,588"/>
+<area shape="poly" id="edge41_Node000021_Node000005" title=" " alt="" coords="943,329,1045,354,1039,355,943,335"/>
+<area shape="poly" id="edge42_Node000021_Node000014" title=" " alt="" coords="911,302,1062,236,1058,238,913,307"/>
+<area shape="poly" id="edge46_Node000023_Node000005" title=" " alt="" coords="887,809,930,721,984,596,997,553,1004,518,1013,484,1032,443,1053,415,1075,394,1080,391,1057,418,1037,446,1018,486,1009,520,1002,554,989,598,934,723,890,813"/>
+<area shape="poly" id="edge54_Node000023_Node000011" title=" " alt="" coords="889,809,943,733,985,687,1033,645,1071,623,1103,613,1136,604,1177,588,1260,543,1265,541,1179,593,1138,609,1105,618,1073,628,1036,650,988,690,947,736,892,813"/>
+<area shape="poly" id="edge53_Node000023_Node000018" title=" " alt="" coords="951,836,1035,847,1106,852,1177,847,1226,842,1231,842,1178,853,1106,857,1034,853,951,841"/>
+<area shape="rect" id="Node000024" href="$d8/dbb/namespacebigint.html#a55abf4d8ce9a144ff4c6b227f24bad4d" title="Counts the decimal digits needed to represent an integer&#39;s magnitude." alt="" coords="1238,899,1358,926"/>
+<area shape="poly" id="edge47_Node000023_Node000024" title=" " alt="" coords="942,836,1035,857,1225,898,1220,898,1034,862,941,841"/>
+<area shape="rect" id="Node000025" href="$da/d5b/classBigInt.html#a52a3dd47c689978179bc84b233c1145e" title="Counts the decimal digits of the magnitude, excluding the sign." alt="" coords="1034,811,1178,838"/>
+<area shape="poly" id="edge49_Node000023_Node000025" title=" " alt="" coords="969,822,1021,825,1016,825,969,827"/>
+<area shape="poly" id="edge48_Node000024_Node000024" title=" " alt="" coords="1266,898,1260,891,1264,881,1277,875,1298,873,1320,875,1333,885,1328,884,1319,880,1298,878,1278,880,1268,885,1266,890,1270,900"/>
+<area shape="poly" id="edge52_Node000025_Node000011" title=" " alt="" coords="1114,809,1142,761,1175,697,1188,661,1195,632,1204,603,1224,570,1255,544,1260,541,1228,573,1209,605,1200,633,1193,663,1180,699,1147,763,1117,813"/>
+<area shape="poly" id="edge51_Node000025_Node000018" title=" " alt="" coords="1178,822,1218,825,1212,825,1178,827"/>
+<area shape="poly" id="edge50_Node000025_Node000024" title=" " alt="" coords="1138,836,1256,893,1250,892,1137,841"/>
+<area shape="poly" id="edge56_Node000026_Node000012" title=" " alt="" coords="682,532,729,650,756,710,776,740,834,769,897,785,963,791,1029,789,1093,780,1152,768,1245,743,1250,742,1154,773,1094,786,1030,794,963,796,896,790,832,774,772,744,751,712,724,652,679,537"/>
+<area shape="poly" id="edge60_Node000027_Node000005" title=" " alt="" coords="400,268,514,256,662,249,743,251,825,258,908,271,987,290,1038,314,1081,345,1075,345,1035,319,985,295,907,276,825,263,742,257,662,255,515,261,403,273"/>
+<area shape="poly" id="edge61_Node000027_Node000011" title=" " alt="" coords="341,265,383,203,417,161,457,118,503,77,555,44,612,20,642,14,673,11,881,11,970,7,1043,4,1077,7,1110,17,1144,36,1180,64,1203,96,1224,144,1242,202,1258,267,1282,395,1295,493,1291,491,1276,396,1252,268,1237,204,1219,146,1198,99,1176,68,1141,40,1108,22,1075,12,1043,9,970,12,882,17,673,17,643,19,614,25,558,48,507,82,461,122,421,165,388,206,345,268"/>
+<area shape="poly" id="edge65_Node000027_Node000014" title=" " alt="" coords="356,265,424,226,525,175,645,125,709,104,773,88,833,74,882,66,930,69,988,88,1084,192,1079,192,985,92,929,74,882,71,834,79,775,93,711,109,647,130,527,180,427,231,359,269"/>
+<area shape="poly" id="edge62_Node000027_Node000022" title=" " alt="" coords="358,292,451,341,464,348,459,350,448,346,359,297"/>
+<area shape="poly" id="edge66_Node000027_Node000027" title=" " alt="" coords="306,267,302,259,305,249,316,243,334,241,353,243,364,252,359,253,351,248,334,246,318,248,309,253,307,258,311,267"/>
+<area shape="rect" id="Node000028" href="$da/d5b/classBigInt.html#ab67f4a248880a10a2c83505b276e380a" title="Checks whether the mathematical value is odd." alt="" coords="463,305,561,331"/>
+<area shape="poly" id="edge63_Node000027_Node000028" title=" " alt="" coords="400,292,450,304,445,306,401,297"/>
+<area shape="poly" id="edge64_Node000028_Node000026" title=" " alt="" coords="560,329,577,342,591,361,599,381,602,419,605,456,612,474,625,494,627,498,622,497,621,497,607,477,600,457,597,419,593,382,586,364,573,345,560,335"/>
+</map>

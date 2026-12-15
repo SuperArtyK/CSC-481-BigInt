@@ -1,10 +1,14 @@
 var searchData=
 [
-  ['iseven_0',['isEven',['../da/d5b/classBigInt.html#a8bb7d29dccf2529490a97b7e25beec98',1,'BigInt']]],
-  ['isinrange_1',['isInRange',['../d8/dbb/namespacebigint.html#a8a39ebed90891e542a4d444d5defa044',1,'bigint']]],
-  ['isnegative_2',['isNegative',['../da/d5b/classBigInt.html#a95f4a2cafc7ab33729f40d0415831044',1,'BigInt']]],
-  ['isnormalised_3',['isNormalised',['../da/d5b/classBigInt.html#a6f7132b05022dfd943a8d1836308886c',1,'BigInt']]],
-  ['isodd_4',['isOdd',['../da/d5b/classBigInt.html#ab67f4a248880a10a2c83505b276e380a',1,'BigInt']]],
-  ['ispositive_5',['isPositive',['../da/d5b/classBigInt.html#a9939bbbc7055680cf2871e897a307b46',1,'BigInt']]],
-  ['iszero_6',['isZero',['../da/d5b/classBigInt.html#ab090d1656a4ea58f01ab2fdf37b3af9c',1,'BigInt']]]
+  ['gamma_0',['gamma',['../d8/dbb/namespacebigint.html#a35ca61d8d0db8ca994fe02397fd038de',1,'bigint']]],
+  ['gcd_1',['gcd',['../d8/dbb/namespacebigint.html#a22825034cfbd019cf755686bb5d439b0',1,'bigint']]],
+  ['getdigitcount_2',['getDigitCount',['../da/d5b/classBigInt.html#a52a3dd47c689978179bc84b233c1145e',1,'BigInt']]],
+  ['getdigitcountexact_3',['getDigitCountExact',['../da/d5b/classBigInt.html#aac64e3a1cc93bd17f255d7851cfce471',1,'BigInt']]],
+  ['getfirstlimb_4',['getFirstLimb',['../da/d5b/classBigInt.html#ab2a52efd44c2e7057cc5397dba711ef8',1,'BigInt']]],
+  ['getlastlimb_5',['getLastLimb',['../da/d5b/classBigInt.html#ac0ea695e4944c59e97187943df8cf449',1,'BigInt']]],
+  ['getlimb_6',['getLimb',['../da/d5b/classBigInt.html#ab1daffa824bd573240330ea9aea5dbbc',1,'BigInt']]],
+  ['getlimbcount_7',['getLimbCount',['../da/d5b/classBigInt.html#a364f902e99cfe9e85fdb8629f1a36393',1,'BigInt']]],
+  ['getlimbs_8',['getLimbs',['../dc/d6d/structbigint__test_1_1Inspector.html#a619484ef6d15d98c6486e08c9e8e839d',1,'bigint_test::Inspector::getLimbs()'],['../db/d9c/structInspector.html#a619484ef6d15d98c6486e08c9e8e839d',1,'Inspector::getLimbs()']]],
+  ['getmaxlimbcount_9',['getMaxLimbCount',['../da/d5b/classBigInt.html#a1d27e00f7e1a7ad40c07033e89b89201',1,'BigInt']]],
+  ['getnegative_10',['getNegative',['../dc/d6d/structbigint__test_1_1Inspector.html#a514a3a70e55e44d933e6378f5bcfb9a4',1,'bigint_test::Inspector::getNegative()'],['../db/d9c/structInspector.html#a514a3a70e55e44d933e6378f5bcfb9a4',1,'Inspector::getNegative()']]]
 ];

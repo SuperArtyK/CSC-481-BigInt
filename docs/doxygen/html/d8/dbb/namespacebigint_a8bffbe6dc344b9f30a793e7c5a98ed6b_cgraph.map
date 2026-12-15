@@ -1,0 +1,28 @@
+<map id="bigint::bitFloor" name="bigint::bitFloor">
+<area shape="rect" id="Node000001" title="Calculates the greatest power of two not exceeding an integer." alt="" coords="5,207,109,233"/>
+<area shape="poly" id="edge7_Node000001_Node000001" title=" " alt="" coords="30,207,26,198,29,188,40,182,57,180,76,183,87,191,82,192,74,188,57,185,41,187,33,192,31,197,35,206"/>
+<area shape="rect" id="Node000002" href="$da/d5b/classBigInt.html#af677021c0987fc2a48da06837ed29c58" title="Constructs canonical zero." alt="" coords="162,68,260,95"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="72,204,182,103,185,107,75,208"/>
+<area shape="rect" id="Node000006" href="$d8/dbb/namespacebigint.html#a3d955ae77e0afdb248b1f13376cb77ed" title="Calculates the number of bits in the mathematical binary representation." alt="" coords="157,181,265,208"/>
+<area shape="poly" id="edge8_Node000001_Node000006" title=" " alt="" coords="108,209,143,205,139,207,110,214"/>
+<area shape="rect" id="Node000009" href="$da/d5b/classBigInt.html#a95f4a2cafc7ab33729f40d0415831044" title="Inspects the stored sign flag, independently of normalization." alt="" coords="505,232,631,259"/>
+<area shape="poly" id="edge15_Node000001_Node000009" title=" " alt="" coords="108,231,177,247,264,262,360,271,457,268,500,263,506,262,458,273,360,276,263,268,176,253,107,237"/>
+<area shape="rect" id="Node000010" href="$da/d5b/classBigInt.html#a39df971483463240fc44eb500225cf83" title="Converts the mathematical value to a native integral type." alt="" coords="340,232,430,259"/>
+<area shape="poly" id="edge16_Node000001_Node000010" title=" " alt="" coords="109,221,326,238,324,243,109,227"/>
+<area shape="rect" id="Node000003" href="$da/d5b/classBigInt.html#aed7862704019b417cb9754feb5e5edec" title="Replaces the representation with canonical zero." alt="" coords="324,29,446,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="259,68,312,58,307,61,261,73"/>
+<area shape="rect" id="Node000004" href="$d8/dbb/namespacebigint.html#aef61d15f52231184508cb7493f5ae603" title="Converts a boolean to its lowercase text representation." alt="" coords="679,29,811,56"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="446,40,665,42,660,44,447,45"/>
+<area shape="rect" id="Node000005" href="$da/d5b/classBigInt.html#a8edccd25a50ff5ea287c7697973f8f1f" title="Clears all stored limbs and resets the sign flag." alt="" coords="522,55,614,81"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="446,48,509,59,504,60,447,54"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="714,28,709,21,713,11,725,5,745,3,766,5,779,14,773,14,764,10,745,8,727,10,717,15,714,20,719,30"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="614,59,666,54,661,55,615,64"/>
+<area shape="poly" id="edge9_Node000006_Node000006" title=" " alt="" coords="184,180,179,173,183,163,193,157,211,155,230,157,241,166,235,166,228,162,211,160,195,162,187,166,185,172,189,182"/>
+<area shape="rect" id="Node000007" href="$da/d5b/classBigInt.html#ac0ea695e4944c59e97187943df8cf449" title="Retrieves the last, Most Significant, limb of the Bigint." alt="" coords="318,80,452,107"/>
+<area shape="poly" id="edge10_Node000006_Node000007" title=" " alt="" coords="226,178,264,148,312,116,327,112,322,114,314,121,267,152,229,183"/>
+<area shape="rect" id="Node000008" href="$da/d5b/classBigInt.html#a364f902e99cfe9e85fdb8629f1a36393" title="Returns the number of stored limbs." alt="" coords="313,131,457,157"/>
+<area shape="poly" id="edge11_Node000006_Node000008" title=" " alt="" coords="259,178,325,161,320,163,260,183"/>
+<area shape="poly" id="edge12_Node000006_Node000009" title=" " alt="" coords="265,196,356,204,458,217,500,228,495,228,457,223,355,209,266,201"/>
+<area shape="poly" id="edge13_Node000006_Node000010" title=" " alt="" coords="260,206,328,228,323,228,259,211"/>
+<area shape="poly" id="edge14_Node000010_Node000009" title=" " alt="" coords="430,243,492,245,487,245,430,248"/>
+</map>

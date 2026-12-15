@@ -1,0 +1,15 @@
+<map id="bigint::mod" name="bigint::mod">
+<area shape="rect" id="Node000001" title="Calculates the canonical modular residue of a signed integer." alt="" coords="5,31,91,57"/>
+<area shape="poly" id="edge7_Node000001_Node000001" title=" " alt="" coords="21,31,17,22,20,12,31,6,48,4,66,7,77,15,72,16,64,12,48,9,33,11,24,16,22,21,27,30"/>
+<area shape="rect" id="Node000002" href="$da/d5b/classBigInt.html#a95f4a2cafc7ab33729f40d0415831044" title="Inspects the stored sign flag, independently of normalization." alt="" coords="307,5,432,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,38,292,22,291,27,91,43"/>
+<area shape="rect" id="Node000003" href="$da/d5b/classBigInt.html#a9939bbbc7055680cf2871e897a307b46" title="Checks whether the mathematical value is strictly positive." alt="" coords="139,56,259,83"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="91,48,126,56,121,58,91,54"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="246,53,305,38,310,36,247,58"/>
+<area shape="rect" id="Node000004" href="$da/d5b/classBigInt.html#ab090d1656a4ea58f01ab2fdf37b3af9c" title="Checks whether a normalized BigInt represents zero." alt="" coords="320,56,419,83"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="259,67,307,69,302,70,260,72"/>
+<area shape="rect" id="Node000005" href="$da/d5b/classBigInt.html#ab2a52efd44c2e7057cc5397dba711ef8" title="Returns the first, Least Significant, limb of the Bigint." alt="" coords="485,31,620,57"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="419,60,467,56,472,55,420,65"/>
+<area shape="rect" id="Node000006" href="$da/d5b/classBigInt.html#a364f902e99cfe9e85fdb8629f1a36393" title="Returns the number of stored limbs." alt="" coords="480,81,625,108"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="420,74,468,83,462,82,420,79"/>
+</map>
